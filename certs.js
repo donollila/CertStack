@@ -11777,5 +11777,1648 @@ window.CERTS = [
     "src": "CertStack practice set"
    }
   ]
+ },
+ {
+  "id": "ai-associate",
+  "vendor": "Salesforce",
+  "name": "AI Associate",
+  "full": "Salesforce Certified AI Associate",
+  "examQuestions": 40,
+  "examMinutes": 70,
+  "passPct": 65,
+  "outline": "current exam guide",
+  "sections": [
+   {
+    "id": "fund",
+    "name": "AI Fundamentals",
+    "weight": 17
+   },
+   {
+    "id": "crm",
+    "name": "AI Capabilities in CRM",
+    "weight": 8
+   },
+   {
+    "id": "ethics",
+    "name": "Ethical Considerations of AI",
+    "weight": 39
+   },
+   {
+    "id": "data",
+    "name": "Data for AI",
+    "weight": 36
+   }
+  ],
+  "questions": [
+   {
+    "id": "ai-associate-001",
+    "s": "fund",
+    "q": "What is the main difference between predictive AI and generative AI?",
+    "o": [
+     "Predictive AI forecasts outcomes or classifies data; generative AI creates new content such as text or images",
+     "Predictive AI only works on images",
+     "They are the same thing",
+     "Generative AI can't use data"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Predictive AI estimates outcomes (like the chance a lead converts). Generative AI produces new content (like an email draft).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-002",
+    "s": "fund",
+    "q": "A model learns from historical records where each example is labeled with the correct outcome. What type of machine learning is this?",
+    "o": [
+     "Supervised learning",
+     "Rule-based automation",
+     "Unsupervised learning",
+     "Reinforcement learning"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Supervised learning trains on labeled examples so it can predict labels for new data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-003",
+    "s": "fund",
+    "q": "A company wants to group customers into segments without predefined labels. Which type of learning fits?",
+    "o": [
+     "A validation rule",
+     "Supervised classification",
+     "Unsupervised learning, such as clustering",
+     "Regression"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Unsupervised learning finds patterns or groups in unlabeled data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-004",
+    "s": "fund",
+    "q": "A model predicts whether an email is 'spam' or 'not spam'. What kind of prediction is this?",
+    "o": [
+     "Regression",
+     "Clustering",
+     "Translation",
+     "Classification"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Classification predicts a category. Regression predicts a number.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-005",
+    "s": "fund",
+    "q": "A model predicts the dollar amount of next month's sales. What kind of prediction is this?",
+    "o": [
+     "Classification",
+     "Image recognition",
+     "Clustering",
+     "Regression (numeric prediction)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Predicting a continuous number, such as revenue, is regression.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-006",
+    "s": "fund",
+    "q": "What is natural language processing (NLP)?",
+    "o": [
+     "A way to store data in tables",
+     "AI that understands and works with human language in text or speech",
+     "A type of database index",
+     "A reporting tool"
+    ],
+    "a": [
+     1
+    ],
+    "e": "NLP lets computers interpret and generate human language, as in chatbots and sentiment analysis.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-007",
+    "s": "fund",
+    "q": "What is a large language model (LLM)?",
+    "o": [
+     "A type of report",
+     "A model trained on very large amounts of text that predicts and generates language",
+     "A spreadsheet of language rules",
+     "A database of translations only"
+    ],
+    "a": [
+     1
+    ],
+    "e": "LLMs learn patterns from huge text datasets and generate text by predicting likely next words (tokens).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-008",
+    "s": "fund",
+    "q": "A generative AI tool gives a confident answer that is false. What is this called?",
+    "o": [
+     "Overfitting",
+     "Data masking",
+     "Grounding",
+     "A hallucination"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Hallucinations are plausible-sounding but incorrect outputs. Grounding in trusted data helps reduce them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-009",
+    "s": "fund",
+    "q": "How does grounding help generative AI in a business setting?",
+    "o": [
+     "It removes the need for prompts",
+     "It hides all data from the model",
+     "It adds relevant, trusted company data to the prompt so answers are accurate and specific",
+     "It makes the model larger"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Grounding gives the model real context, such as CRM records or knowledge articles, which improves relevance and accuracy.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-010",
+    "s": "fund",
+    "q": "What is a prompt?",
+    "o": [
+     "A database field",
+     "A type of dashboard",
+     "The instructions and context given to a generative AI model to produce an output",
+     "The model's training data"
+    ],
+    "a": [
+     2
+    ],
+    "e": "A prompt tells the model what to do and gives the context it needs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-011",
+    "s": "fund",
+    "q": "Which statement best describes deep learning?",
+    "o": [
+     "Machine learning that uses multi-layered neural networks to learn complex patterns",
+     "Storing data in deep folders",
+     "Simple if-then rules written by hand",
+     "A type of data backup"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Deep learning uses layered neural networks and powers things like image recognition and LLMs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-012",
+    "s": "fund",
+    "q": "How is AI different from traditional rule-based automation?",
+    "o": [
+     "Rule-based automation always learns on its own",
+     "AI never uses data",
+     "There is no difference",
+     "AI learns patterns from data, while rule-based automation follows fixed rules written by people"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Rules do exactly what they're told. AI models learn from examples and can handle new situations.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-013",
+    "s": "fund",
+    "q": "Which task is an example of computer vision?",
+    "o": [
+     "Calculating a total in a report",
+     "Identifying damaged products from photos",
+     "Translating text",
+     "Predicting churn from CRM fields"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Computer vision interprets images and video.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-014",
+    "s": "fund",
+    "q": "Why is a model tested on data it did not see during training?",
+    "o": [
+     "To check how well it performs on new, real-world data",
+     "To make training faster",
+     "Testing isn't needed",
+     "To reduce storage costs"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Holding out test data shows whether the model generalizes rather than just memorizing training data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-015",
+    "s": "fund",
+    "q": "A model performs very well on training data but poorly on new data. What is this called?",
+    "o": [
+     "Underfitting",
+     "Grounding",
+     "Data masking",
+     "Overfitting"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Overfitting means the model learned the training data too closely, including noise, and doesn't generalize.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-016",
+    "s": "fund",
+    "q": "Which TWO are common business uses of generative AI?",
+    "o": [
+     "Drafting personalized sales emails",
+     "Replacing all data governance",
+     "Summarizing long case histories",
+     "Encrypting a database"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "Generative AI is often used to draft content and summarize information.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-017",
+    "s": "fund",
+    "q": "What is a 'token' in the context of LLMs?",
+    "o": [
+     "A Salesforce license",
+     "A security password",
+     "A type of report",
+     "A small unit of text (such as a word or part of a word) the model processes"
+    ],
+    "a": [
+     3
+    ],
+    "e": "LLMs break text into tokens. Prompts and responses are measured in tokens.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-018",
+    "s": "crm",
+    "q": "A sales team wants to know which leads are most likely to convert, based on past conversions. Which capability fits?",
+    "o": [
+     "A validation rule",
+     "A dashboard filter",
+     "Predictive lead scoring",
+     "Web-to-Lead"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Lead scoring uses historical data to rank leads by their likelihood of converting.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-019",
+    "s": "crm",
+    "q": "Service agents want new cases to arrive with fields like Priority and Reason suggested automatically. Which AI capability fits?",
+    "o": [
+     "Data masking",
+     "Opportunity scoring",
+     "Case classification",
+     "Forecasting"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Case classification predicts case field values from past cases.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-020",
+    "s": "crm",
+    "q": "A business wants customers to get answers and complete simple tasks 24/7 in chat, with handoff to humans when needed. Which capability fits?",
+    "o": [
+     "A sharing rule",
+     "An AI agent (such as an Agentforce Service Agent)",
+     "A report subscription",
+     "A roll-up summary"
+    ],
+    "a": [
+     1
+    ],
+    "e": "AI agents handle routine conversations and actions, escalating to people when needed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-021",
+    "s": "crm",
+    "q": "Reps want AI to suggest the best next step for each customer, such as an offer or action, based on rules and predictions. Which capability fits?",
+    "o": [
+     "Lead assignment rules",
+     "Data export",
+     "Next best action recommendations",
+     "Field history tracking"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Recommendation features suggest offers or actions tailored to each customer.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-022",
+    "s": "crm",
+    "q": "A sales manager wants a prediction of which opportunities are most likely to close. Which capability fits?",
+    "o": [
+     "Email-to-Case",
+     "Opportunity scoring",
+     "Case classification",
+     "Duplicate rules"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Opportunity scoring ranks open deals by their predicted likelihood to close.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-023",
+    "s": "crm",
+    "q": "Which TWO are examples of generative AI features in a CRM?",
+    "o": [
+     "Calculating a roll-up summary",
+     "Drafting a reply to a customer email",
+     "Summarizing a call or case",
+     "Enforcing a validation rule"
+    ],
+    "a": [
+     1,
+     2
+    ],
+    "e": "Generating replies and summaries are typical generative AI features. Roll-ups and validation rules are not AI.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-024",
+    "s": "crm",
+    "q": "Marketing wants AI to suggest the best time to send an email to each subscriber. What kind of AI is this?",
+    "o": [
+     "Predictive AI that learns from past engagement",
+     "Data masking",
+     "A report filter",
+     "Rule-based routing"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Predicting the best send time uses patterns in each person's past engagement.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-025",
+    "s": "crm",
+    "q": "How do AI features in Salesforce typically benefit users?",
+    "o": [
+     "They only work outside Salesforce",
+     "They remove the need for data",
+     "They save time and help people make better decisions within their normal work",
+     "They replace all users"
+    ],
+    "a": [
+     2
+    ],
+    "e": "AI in CRM aims to boost productivity and decision-making in the flow of work.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-026",
+    "s": "ethics",
+    "q": "A hiring model trained on past hiring decisions favors one group because past decisions did. What is this an example of?",
+    "o": [
+     "Bias in training data that reflects historical inequities",
+     "Good model accuracy",
+     "Overfitting to test data",
+     "Data masking"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Models learn from history. If past decisions were biased, the model can repeat that bias.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-027",
+    "s": "ethics",
+    "q": "A loan model doesn't use race, but uses ZIP code, which correlates strongly with race. What risk does this create?",
+    "o": [
+     "ZIP code can act as a proxy for a sensitive attribute and lead to unfair outcomes",
+     "No risk, since race isn't used",
+     "It improves fairness automatically",
+     "The model will run slower"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Fields that correlate with sensitive attributes (proxies) can reintroduce bias even when the sensitive field is removed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-028",
+    "s": "ethics",
+    "q": "Users accept every AI recommendation without checking, even when it's clearly wrong. What bias is this?",
+    "o": [
+     "Survivorship bias",
+     "Measurement bias",
+     "Automation bias",
+     "Sampling bias"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Automation bias is over-trusting automated systems. Keeping a human reviewing important decisions helps.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-029",
+    "s": "ethics",
+    "q": "A survey used to train a model only included customers who answered online, missing many who didn't use the internet. What problem is this?",
+    "o": [
+     "Sampling (selection) bias",
+     "Data masking",
+     "Overfitting",
+     "Hallucination"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Sampling bias happens when the training data doesn't represent the whole population.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-030",
+    "s": "ethics",
+    "q": "Which TWO practices help reduce bias in an AI model?",
+    "o": [
+     "Remove all human review",
+     "Train only on the most recent week of data",
+     "Regularly test outcomes for different groups",
+     "Use training data that represents all relevant groups"
+    ],
+    "a": [
+     2,
+     3
+    ],
+    "e": "Representative data and testing results across groups help find and reduce bias.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-031",
+    "s": "ethics",
+    "q": "What does transparency mean for AI systems?",
+    "o": [
+     "Hiding how AI works to protect it",
+     "Making all data public",
+     "Being clear about when AI is used and explaining how it reaches outcomes where possible",
+     "Only using open-source models"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Transparency means people know when AI is involved and can understand the basis for its outputs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-032",
+    "s": "ethics",
+    "q": "A customer chats with an AI agent on a website. What is a responsible practice?",
+    "o": [
+     "Prevent handoff to a person",
+     "Tell the customer they are talking with an AI",
+     "Pretend the agent is a human",
+     "Hide the chat history"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Disclosing AI involvement builds trust and is part of responsible AI use.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-033",
+    "s": "ethics",
+    "q": "What does 'human in the loop' mean?",
+    "o": [
+     "AI replaces all human decisions",
+     "Humans are blocked from changing results",
+     "A person reviews or approves AI outputs, especially for high-impact decisions",
+     "Humans train every token by hand"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Keeping people involved helps catch errors and keeps accountability with humans.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-034",
+    "s": "ethics",
+    "q": "Which decision most needs human review before acting on an AI recommendation?",
+    "o": [
+     "Sorting a list of tasks",
+     "Denying someone a loan",
+     "Recommending a help article",
+     "Suggesting a subject line for a newsletter"
+    ],
+    "a": [
+     1
+    ],
+    "e": "High-impact decisions that affect people's lives need human oversight.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-035",
+    "s": "ethics",
+    "q": "What does accountability mean in responsible AI?",
+    "o": [
+     "The AI is responsible for its own mistakes",
+     "Nobody is responsible",
+     "Only the data provider is responsible",
+     "People and organizations remain responsible for the outcomes of AI systems they build and use"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Accountability means humans own the results of AI and have processes to address problems.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-036",
+    "s": "ethics",
+    "q": "Which is one of Salesforce's guidelines for responsible generative AI?",
+    "o": [
+     "Collect as much personal data as possible",
+     "Never disclose AI use",
+     "Accuracy: deliver verifiable results and communicate uncertainty",
+     "Speed above all else"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Salesforce's generative AI guidelines include accuracy, safety, honesty, empowerment and sustainability.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-037",
+    "s": "ethics",
+    "q": "Under the 'honesty' guideline for generative AI, what should a company do?",
+    "o": [
+     "Hide model limitations",
+     "Use any data found online",
+     "Present AI content as human-written",
+     "Respect data provenance and consent, and be clear when content is AI-generated"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Honesty covers consent for data use and transparency about AI-generated content.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-038",
+    "s": "ethics",
+    "q": "What does the 'sustainability' guideline for generative AI encourage?",
+    "o": [
+     "Ignoring energy use",
+     "Running models nonstop",
+     "Always using the largest model",
+     "Using appropriately sized models and efficient practices to reduce environmental impact"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Right-sizing models and reducing unnecessary compute lowers carbon footprint.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-039",
+    "s": "ethics",
+    "q": "Under the 'safety' guideline, which practice is expected?",
+    "o": [
+     "Releasing models without testing",
+     "Removing all guardrails",
+     "Testing for bias, toxicity and harmful outputs, and protecting privacy",
+     "Sharing customer PII publicly"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Safety means working to prevent harmful, biased or toxic outputs and protecting personal data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-040",
+    "s": "ethics",
+    "q": "What does the 'empowerment' guideline focus on?",
+    "o": [
+     "Removing user choice",
+     "Fully replacing people wherever possible",
+     "Hiding decisions from users",
+     "Using AI to support and augment people, knowing when to keep humans involved"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Empowerment means AI should help people do their work better, with humans involved where it matters.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-041",
+    "s": "ethics",
+    "q": "Which Einstein Trust Layer feature helps stop toxic or harmful language in AI responses?",
+    "o": [
+     "Sharing rules",
+     "Roll-up summaries",
+     "Field history tracking",
+     "Toxicity detection"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Toxicity detection scores prompts and responses for harmful content.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-042",
+    "s": "ethics",
+    "q": "Which Einstein Trust Layer feature replaces sensitive data with placeholders before a prompt goes to an external model?",
+    "o": [
+     "Grounding",
+     "Feedback",
+     "Audit trail",
+     "Data masking"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Data masking protects PII by masking it before the prompt leaves Salesforce, then restoring it in the response.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-043",
+    "s": "ethics",
+    "q": "What does zero data retention with an LLM provider mean?",
+    "o": [
+     "The model forgets everything after each word",
+     "Salesforce deletes all customer records",
+     "The provider doesn't store prompts or responses or use them for training",
+     "No logs are kept anywhere"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Zero data retention agreements mean prompt data isn't kept or used by the third-party model provider.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-044",
+    "s": "ethics",
+    "q": "Why is an audit trail of AI prompts and responses useful?",
+    "o": [
+     "It makes the model more creative",
+     "It speeds up responses",
+     "It replaces data masking",
+     "It supports accountability, review and investigation of how AI was used"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Audit trails let organizations review AI activity, check for issues and show compliance.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-045",
+    "s": "ethics",
+    "q": "A company wants to use customer support transcripts to improve an AI model. What should it consider first?",
+    "o": [
+     "Whether transcripts are in color",
+     "How fast the model will run",
+     "Nothing; all data can be used",
+     "Whether customers consented and whether personal data must be removed or protected"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Using personal data requires respecting consent, privacy rules and data protection.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-046",
+    "s": "ethics",
+    "q": "Which TWO are signs that an AI system may be treating groups unfairly?",
+    "o": [
+     "The model uses tokens",
+     "Error rates differ significantly between demographic groups",
+     "Responses are fast",
+     "Approval rates differ for similar applicants from different groups"
+    ],
+    "a": [
+     1,
+     3
+    ],
+    "e": "Different error or approval rates for comparable people suggest disparate impact.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-047",
+    "s": "ethics",
+    "q": "What is the purpose of explainability in AI?",
+    "o": [
+     "Helping people understand which factors influenced a prediction",
+     "Making the model larger",
+     "Encrypting data",
+     "Preventing all mistakes"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Explainability shows the main factors behind a result, which builds trust and helps find problems.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-048",
+    "s": "ethics",
+    "q": "A team notices their model performs worse for customers who speak a certain language. What should they do first?",
+    "o": [
+     "Investigate the training data and test results for that group, then improve representation",
+     "Hide the issue from users",
+     "Turn off monitoring",
+     "Ignore it because overall accuracy is high"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Good overall accuracy can hide poor results for some groups. Investigate and fix the data or model.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-049",
+    "s": "ethics",
+    "q": "What does inclusive AI mean?",
+    "o": [
+     "AI that only uses English",
+     "AI that excludes sensitive data from all records",
+     "AI designed and tested with diverse people and perspectives so it works for everyone",
+     "AI built by one person"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Inclusive AI considers diverse users throughout design, data and testing.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-050",
+    "s": "ethics",
+    "q": "Why should users be able to give feedback on AI outputs?",
+    "o": [
+     "To remove accountability",
+     "To find errors and improve the system over time",
+     "Feedback isn't useful",
+     "To make the model slower"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Feedback loops help catch problems and improve responses.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-051",
+    "s": "ethics",
+    "q": "A generated customer email contains an incorrect discount. Who is responsible for checking it before sending?",
+    "o": [
+     "The person sending it; AI drafts should be reviewed",
+     "Nobody; AI output is always correct",
+     "The model provider only",
+     "The customer"
+    ],
+    "a": [
+     0
+    ],
+    "e": "AI-generated content should be reviewed, especially when it contains facts or commitments.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-052",
+    "s": "ethics",
+    "q": "Which practice protects privacy when building AI features?",
+    "o": [
+     "Keep data forever by default",
+     "Collect every possible field",
+     "Share data with all vendors",
+     "Data minimization: use only the data needed for the purpose"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Using only necessary data reduces privacy risk.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-053",
+    "s": "ethics",
+    "q": "What is societal bias in AI?",
+    "o": [
+     "A bug in the user interface",
+     "Slow model performance",
+     "Bias that reflects stereotypes or inequities present in society and in the data",
+     "Using too few tokens"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Societal biases in language and history can show up in model outputs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-054",
+    "s": "ethics",
+    "q": "An image model labels photos of nurses as women and engineers as men. What kind of bias is this?",
+    "o": [
+     "Overfitting to test data",
+     "Association (stereotype) bias",
+     "Sampling of products",
+     "Measurement error in timestamps"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Association bias links groups to stereotypes learned from data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-055",
+    "s": "ethics",
+    "q": "Which TWO steps help prevent harmful AI outputs reaching customers?",
+    "o": [
+     "Turning off guardrails for speed",
+     "Removing all logs",
+     "Human review for sensitive responses",
+     "Content filters such as toxicity detection"
+    ],
+    "a": [
+     2,
+     3
+    ],
+    "e": "Filters and human review reduce the chance of harmful outputs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-056",
+    "s": "ethics",
+    "q": "Why should an organization document its AI models, including their purpose, data and limitations?",
+    "o": [
+     "It replaces testing",
+     "It makes models faster",
+     "It's only needed for marketing",
+     "It supports transparency, accountability and safer use"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Clear documentation helps people understand where a model should and shouldn't be used.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-057",
+    "s": "ethics",
+    "q": "A model uses data collected for one purpose (billing) for a different purpose (marketing) without telling customers. What principle may this violate?",
+    "o": [
+     "Token limits",
+     "Grounding",
+     "Consent and purpose limitation for personal data",
+     "Model accuracy"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Personal data should be used in ways people agreed to and expect.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-058",
+    "s": "ethics",
+    "q": "Which statement about fairness in AI is most accurate?",
+    "o": [
+     "Accurate models are always fair",
+     "Removing gender and race always guarantees fairness",
+     "Fairness only matters for images",
+     "Fairness must be checked actively; removing sensitive fields alone isn't enough"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Proxies and historical bias can still cause unfair outcomes, so outcomes need testing.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-059",
+    "s": "ethics",
+    "q": "What should a company do if an AI system causes harm to a customer?",
+    "o": [
+     "Have a clear process to report, investigate and correct the issue",
+     "Delete all records",
+     "Ignore it",
+     "Blame the AI and do nothing"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Accountability includes processes for handling and correcting harm.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-060",
+    "s": "ethics",
+    "q": "Why are diverse teams helpful when building AI?",
+    "o": [
+     "They remove the need for testing",
+     "They make models run faster",
+     "They bring different perspectives that help spot bias and blind spots",
+     "They reduce data storage"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Diverse perspectives help identify issues others may miss.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-061",
+    "s": "ethics",
+    "q": "A model's accuracy drops over time as customer behavior changes. What responsible practice addresses this?",
+    "o": [
+     "Delete the model's logs",
+     "Monitor the model regularly and retrain or adjust as needed",
+     "Hide the accuracy from users",
+     "Never update the model"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Ongoing monitoring catches drift so the model stays accurate and fair.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-062",
+    "s": "ethics",
+    "q": "Which approach best respects customer trust when using AI for personalization?",
+    "o": [
+     "Be transparent about personalization and let customers manage their preferences",
+     "Personalize using sensitive health data without consent",
+     "Use every data source available",
+     "Collect data secretly"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Transparency and choice build trust.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-063",
+    "s": "ethics",
+    "q": "An AI agent should never give medical or legal advice in a retail context. How can this be enforced?",
+    "o": [
+     "Turn off the Trust Layer",
+     "Let the model decide freely",
+     "Set clear instructions and guardrails that limit topics and route such questions to humans",
+     "Remove all instructions"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Defining scope and guardrails keeps agents within safe, appropriate boundaries.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-064",
+    "s": "ethics",
+    "q": "Which is a key reason to test AI with realistic and edge-case inputs before launch?",
+    "o": [
+     "To make it slower",
+     "Testing is optional for AI",
+     "To find harmful, biased or incorrect behavior before customers see it",
+     "To use more tokens"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Testing a range of inputs finds problems early.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-065",
+    "s": "data",
+    "q": "Why is data quality important for AI?",
+    "o": [
+     "Data quality only matters for reports",
+     "AI learns from data, so poor data leads to poor or biased results",
+     "AI fixes all bad data automatically",
+     "It isn't important"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Models are only as good as the data they learn from: 'garbage in, garbage out'.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-066",
+    "s": "data",
+    "q": "Many Contact records are missing email addresses. Which data quality dimension is affected?",
+    "o": [
+     "Uniqueness",
+     "Completeness",
+     "Timeliness",
+     "Consistency"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Completeness measures whether required data is present.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-067",
+    "s": "data",
+    "q": "The same customer appears three times in the CRM. Which dimension is affected?",
+    "o": [
+     "Uniqueness (duplicates)",
+     "Timeliness",
+     "Completeness",
+     "Validity"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Duplicates reduce uniqueness and can distort AI predictions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-068",
+    "s": "data",
+    "q": "Country is stored as 'US', 'USA' and 'United States' in different records. Which dimension is affected?",
+    "o": [
+     "Completeness",
+     "Consistency",
+     "Uniqueness",
+     "Timeliness"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Consistency means the same information is recorded the same way.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-069",
+    "s": "data",
+    "q": "Customer addresses were last updated five years ago and many customers have moved. Which dimension is affected?",
+    "o": [
+     "Uniqueness",
+     "Validity",
+     "Consistency",
+     "Timeliness (freshness)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Timely data reflects the current state of the world.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-070",
+    "s": "data",
+    "q": "A phone number field contains 'N/A' and 'call later'. Which dimension is affected?",
+    "o": [
+     "Relevance",
+     "Uniqueness",
+     "Validity (data matches the expected format)",
+     "Timeliness"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Valid data follows the expected format and rules.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-071",
+    "s": "data",
+    "q": "A record says a customer's annual revenue is $5 billion, but it is really $5 million. Which dimension is affected?",
+    "o": [
+     "Uniqueness",
+     "Completeness",
+     "Accuracy",
+     "Timeliness"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Accuracy means the data correctly reflects reality.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-072",
+    "s": "data",
+    "q": "Which TWO Salesforce features help keep data clean as it's entered?",
+    "o": [
+     "Duplicate and matching rules",
+     "Dashboards",
+     "Validation rules",
+     "Report folders"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "Validation rules enforce formats and required data; duplicate rules prevent duplicate records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-073",
+    "s": "data",
+    "q": "What is data governance?",
+    "o": [
+     "A way to delete data",
+     "Policies, roles and processes for managing data quality, security and use",
+     "A type of AI model",
+     "A report type"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Data governance defines who owns data and how it's kept accurate, secure and properly used.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-074",
+    "s": "data",
+    "q": "Who typically takes day-to-day responsibility for the quality of a set of data in an organization?",
+    "o": [
+     "The LLM provider",
+     "The AI model",
+     "Every customer",
+     "A data steward"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Data stewards maintain data quality and enforce standards for their data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-075",
+    "s": "data",
+    "q": "What is the difference between structured and unstructured data?",
+    "o": [
+     "Structured data is always wrong",
+     "Unstructured data can't be used by AI",
+     "Structured data fits defined fields (like CRM fields); unstructured data is free-form (like emails and documents)",
+     "There is no difference"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Structured data lives in rows and fields. Unstructured data includes text, images and audio.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-076",
+    "s": "data",
+    "q": "Which is an example of unstructured data?",
+    "o": [
+     "A Date field on an Opportunity",
+     "A number field",
+     "The text of customer support emails",
+     "A picklist value"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Free-form text such as email bodies is unstructured.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-077",
+    "s": "data",
+    "q": "A model must predict churn, but only 2% of training records are customers who churned. What challenge is this?",
+    "o": [
+     "Imbalanced data",
+     "Data masking",
+     "Overfitting",
+     "Grounding"
+    ],
+    "a": [
+     0
+    ],
+    "e": "When one outcome is rare, the model may ignore it. Balancing techniques or more examples help.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-078",
+    "s": "data",
+    "q": "Why do supervised models need labeled data?",
+    "o": [
+     "They don't need labels",
+     "They learn by comparing inputs with known correct outcomes",
+     "Labels make data smaller",
+     "Labels encrypt data"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Labels (such as 'converted' or 'not converted') tell the model the right answer during training.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-079",
+    "s": "data",
+    "q": "What should a team do with records that have missing values before training a model?",
+    "o": [
+     "Ignore the issue",
+     "Always delete the whole dataset",
+     "Replace everything with zero",
+     "Decide on a strategy, such as filling them in, excluding them, or flagging them, based on impact"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Handling missing data thoughtfully prevents misleading results.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-080",
+    "s": "data",
+    "q": "A few records show deals worth 1000 times more than all others due to typing errors. What are these?",
+    "o": [
+     "Outliers that should be checked and corrected or removed",
+     "Tokens",
+     "Prompts",
+     "Labels"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Outliers from errors can distort models. Investigate and fix them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-081",
+    "s": "data",
+    "q": "Why should training data be relevant to the prediction being made?",
+    "o": [
+     "It makes the model unbiased",
+     "Irrelevant data always improves accuracy",
+     "Irrelevant data adds noise and can lead to wrong conclusions",
+     "Relevance doesn't matter for AI"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Relevant features help the model learn real patterns.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-082",
+    "s": "data",
+    "q": "How does Data Cloud (Data 360) help AI in Salesforce?",
+    "o": [
+     "It only stores images",
+     "It deletes old data",
+     "It replaces all CRM objects",
+     "It brings data from many sources into unified customer profiles that AI can use"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Unified, harmonized data gives AI a fuller and more accurate view of each customer.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-083",
+    "s": "data",
+    "q": "Before launching an AI project, a team audits which fields are filled in and how often. What are they doing?",
+    "o": [
+     "Deploying an agent",
+     "Assessing data readiness and quality",
+     "Training the model",
+     "Writing prompts"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Checking completeness and quality first shows whether the data can support the AI use case.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-084",
+    "s": "data",
+    "q": "Which TWO steps are part of preparing data for AI?",
+    "o": [
+     "Standardizing formats (such as country names)",
+     "Removing duplicates",
+     "Adding random values to empty fields",
+     "Ignoring data sources"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "Deduplicating and standardizing improve data quality.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-085",
+    "s": "data",
+    "q": "Why does the amount of data matter for training predictive models?",
+    "o": [
+     "Models usually need enough examples to learn reliable patterns",
+     "More data always makes models worse",
+     "Data amount never matters",
+     "Only small datasets work"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Too little data can produce unreliable predictions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-086",
+    "s": "data",
+    "q": "Which Salesforce tool can show which fields on an object are rarely filled in?",
+    "o": [
+     "Validation rules only",
+     "Login History",
+     "Reports on field completeness (or a data quality app/dashboard)",
+     "Setup Audit Trail"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Reports and dashboards can measure how often fields are populated.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-087",
+    "s": "data",
+    "q": "A company merges data from marketing, sales and service systems, but each uses different customer IDs. What helps link these records?",
+    "o": [
+     "Toxicity detection",
+     "A bucket field",
+     "Identity resolution (matching and reconciliation rules)",
+     "Data masking"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Identity resolution matches records about the same person across sources.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-088",
+    "s": "data",
+    "q": "Which privacy principle says personal data should be kept only as long as needed?",
+    "o": [
+     "Storage limitation (data retention policies)",
+     "Unlimited retention",
+     "Data maximization",
+     "Open access"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Retention policies remove data that is no longer needed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-089",
+    "s": "data",
+    "q": "Customers in a region must agree before their data is used for marketing AI. Where should this consent be tracked?",
+    "o": [
+     "In consent records linked to each customer, and honored by the AI process",
+     "Nowhere",
+     "Only in an email inbox",
+     "In a random text field"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Consent must be recorded and respected when deciding how data is used.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-090",
+    "s": "data",
+    "q": "What is data lineage?",
+    "o": [
+     "The color of data in a chart",
+     "Knowing where data came from and how it has been changed",
+     "A security role",
+     "A type of AI model"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Lineage tracks data's source and transformations, which supports trust and troubleshooting.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-091",
+    "s": "data",
+    "q": "Why should sensitive data such as health information be handled carefully in AI?",
+    "o": [
+     "It is always public",
+     "It makes reports slower",
+     "AI can't read it",
+     "Misuse can harm people and break privacy laws"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Sensitive data needs strong protection, limited use and appropriate consent.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-092",
+    "s": "data",
+    "q": "Which TWO are signs data may not be ready for an AI project?",
+    "o": [
+     "Data is consistently formatted",
+     "Key fields are mostly empty",
+     "Many duplicate records exist",
+     "Data is regularly updated"
+    ],
+    "a": [
+     1,
+     2
+    ],
+    "e": "Empty fields and duplicates signal poor readiness.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-093",
+    "s": "data",
+    "q": "What does data standardization mean?",
+    "o": [
+     "Making values follow the same format, such as one date or phone format",
+     "Adding more fields",
+     "Deleting all old records",
+     "Encrypting fields"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Standardization makes data consistent so it can be compared and analyzed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-094",
+    "s": "data",
+    "q": "A sales team enters 'Stage' differently in free text. What change best improves data for AI?",
+    "o": [
+     "Remove the field",
+     "Use a picklist with defined values",
+     "Add more free text fields",
+     "Let AI guess the stage"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Picklists keep values consistent and usable.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-095",
+    "s": "data",
+    "q": "Why should training data reflect the people the model will serve?",
+    "o": [
+     "To make training cheaper",
+     "It doesn't matter",
+     "So the model ignores minorities",
+     "So the model works well and fairly for all of them"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Representative data reduces bias and improves accuracy across groups.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-096",
+    "s": "data",
+    "q": "Which statement about data and generative AI grounding is true?",
+    "o": [
+     "Grounding never uses CRM data",
+     "Out-of-date or wrong records in the grounding data can lead to wrong AI answers",
+     "Data quality doesn't affect generative AI",
+     "Grounding fixes bad data automatically"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Generative AI repeats the facts it's given, so grounding data must be accurate.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-097",
+    "s": "data",
+    "q": "An organization wants to measure data quality over time. What is a good approach?",
+    "o": [
+     "Check once and never again",
+     "Ask the AI model to decide",
+     "Define quality metrics (such as completeness and duplicate rate) and track them on a dashboard",
+     "Rely on user complaints only"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Tracking metrics shows whether data quality is improving.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-098",
+    "s": "data",
+    "q": "What is the purpose of a training/test split?",
+    "o": [
+     "To make data larger",
+     "To store data in two orgs",
+     "To train on one part of the data and check performance on another",
+     "To remove labels"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Testing on unseen data gives an honest measure of performance.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-099",
+    "s": "data",
+    "q": "A company only keeps records of customers who stayed, deleting those who left. What problem might a churn model have?",
+    "o": [
+     "Toxicity",
+     "Survivorship bias, because it never sees examples of customers who churned",
+     "Faster training",
+     "Too many tokens"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Missing examples of the outcome you want to predict leads to biased models.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "ai-associate-100",
+    "s": "data",
+    "q": "Which TWO actions improve the timeliness of CRM data used by AI?",
+    "o": [
+     "Turn off integrations",
+     "Prompt users to update key fields on a schedule",
+     "Set up regular data syncs from source systems",
+     "Archive all data permanently"
+    ],
+    "a": [
+     1,
+     2
+    ],
+    "e": "Regular syncs and update processes keep data current.",
+    "src": "CertStack practice set"
+   }
+  ]
  }
 ];
