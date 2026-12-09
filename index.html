@@ -54,6 +54,7 @@ select{font:inherit;color:var(--text);background:var(--panel);border:1px solid v
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:10px;text-align:left;width:100%;padding:12px;border-radius:12px;background:var(--panel-hi);border:1px solid var(--line);font-size:15px}
 .opt b{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:13px}
+.opt.picked{border-color:var(--accent);background:rgba(63,182,200,.16)}
 .opt.right{border-color:var(--good);background:rgba(76,195,138,.14)}
 .opt.right b{background:var(--good);color:#06240f}
 .opt.wrong{border-color:var(--bad);background:rgba(239,107,107,.12)}
@@ -153,12 +154,13 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
       <div class="btns">
         <button class="btn primary" id="goStudy">Study flashcards</button>
         <div class="btns two" style="margin:0">
-          <button class="btn" id="goQuiz">Take a quiz</button>
-          <button class="btn" id="goMissed" ${missedCount?"":"disabled"}>Review missed (${missedCount})</button>
+          <button class="btn" id="goQuiz">Quick quiz (10)</button>
+          <button class="btn" id="goMock">Mock exam (${cert.examQuestions})</button>
         </div>
+        <button class="btn" id="goMissed" ${missedCount?"":"disabled"}>Review missed (${missedCount})</button>
       </div>
       <div class="panel"><div class="tag">Exam sections</div>${secs}</div>
-      <div class="panel muted">Real exam: ${cert.examQuestions} questions, ${cert.examMinutes} minutes, about ${cert.passPct}% to pass. Based on the ${esc(cert.outline)}.</div>
+      <div class="panel muted">Real exam: ${cert.examQuestions} questions, ${cert.examMinutes} minutes, about ${cert.passPct}% to pass. Based on the ${esc(cert.outline)}.${cert.credit?`<br>${esc(cert.credit)}`:""}</div>
       <button class="btn" id="reset" style="background:none;border-color:transparent;color:var(--muted);font-weight:400;font-size:14px">Reset progress for this certification</button>`;
 
     const chips = document.getElementById("chips");
@@ -170,11 +172,23 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
       chips.appendChild(b);
     });
     document.getElementById("goStudy").onclick = () => study(shuffle(pool()));
-    document.getElementById("goQuiz").onclick = () => quiz(shuffle(pool()), "quiz");
+    document.getElementById("goQuiz").onclick = () => quiz(shuffle(pool()).slice(0, 10), "quiz");
+    document.getElementById("goMock").onclick = () => quiz(mockExam(), "mock");
     document.getElementById("goMissed").onclick = () => quiz(shuffle(cert.questions.filter(q => p.missed[q.id])), "missed");
     document.getElementById("reset").onclick = () => {
       if (confirmReset()) { delete store.progress[cert.id]; save(); home(); }
     };
+  }
+  // Mock exam: draw questions from every section in proportion to the exam weights.
+  function mockExam(){
+    const n = cert.examQuestions, picked = [];
+    cert.sections.forEach(s => {
+      const k = Math.round(n * s.weight / 100);
+      picked.push(...shuffle(cert.questions.filter(q => q.s === s.id)).slice(0, k));
+    });
+    const rest = shuffle(cert.questions.filter(q => !picked.includes(q)));
+    while (picked.length < n && rest.length) picked.push(rest.pop());
+    return shuffle(picked.slice(0, n));
   }
   // Two-tap reset instead of a browser dialog.
   let resetArmed = 0;
@@ -199,13 +213,13 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
           <div class="inner">
             <div class="face front">
               <div class="tag">${esc(secName(q.s))}</div>${p.mastered[q.id]?'<span class="mastered-badge">✓ Mastered</span>':""}
-              <p class="q">${esc(q.q)}</p>
+              <p class="q">${esc(q.q)}</p>${q.a.length>1?`<div class="tag">Choose ${q.a.length}</div>`:""}
               <ol type="A">${opts}</ol>
               <div class="hint">Tap to see the answer</div>
             </div>
             <div class="face back">
-              <div class="tag">Answer</div>
-              <p class="answer">${LETTERS[q.a]}. ${esc(q.o[q.a])}</p>
+              <div class="tag">Answer${q.a.length>1?"s":""}</div>
+              ${q.a.map(k => `<p class="answer">${LETTERS[k]}. ${esc(q.o[k])}</p>`).join("")}
               <div>${esc(q.e)}</div>
               <div class="hint">Tap to flip back</div>
             </div>
@@ -265,17 +279,23 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
         <div class="counter">${mode==="missed"?"Missed review · ":""}Question ${i+1} of ${list.length} · ${right} right</div>
         <div class="panel">
           <div class="tag">${esc(secName(q.s))}</div>
-          <p class="q">${esc(q.q)}</p>
+          <p class="q">${esc(q.q)}</p>${q.a.length>1?`<div class="tag">Choose ${q.a.length}</div>`:""}
           <div class="opts" id="opts">${order.map((k,pos) => `<button class="opt" data-k="${k}"><b>${LETTERS[pos]}</b><span>${esc(q.o[k])}</span></button>`).join("")}</div>
           <div id="fb"></div>
         </div>
         <div class="btns two"><button class="btn" id="quit">Quit</button><button class="btn primary" id="next" disabled>${i===list.length-1?"See results":"Next"}</button></div>`;
       const opts = [...document.querySelectorAll(".opt")];
+      const need = q.a.length, chosen = new Set();
       opts.forEach(b => b.onclick = () => {
         if (b.dataset.done) return;
-        const k = +b.dataset.k, ok = k === q.a;
-        opts.forEach(x => { x.dataset.done = 1; if (+x.dataset.k === q.a) x.classList.add("right"); });
-        if (!ok) b.classList.add("wrong");
+        const k = +b.dataset.k;
+        // Two-answer questions: tap to select, tap again to unselect; checked once enough are picked.
+        if (chosen.has(k)) { chosen.delete(k); b.classList.remove("picked"); return; }
+        chosen.add(k); b.classList.add("picked");
+        if (chosen.size < need) return;
+        const ok = need === chosen.size && q.a.every(x => chosen.has(x));
+        opts.forEach(x => { x.dataset.done = 1; x.classList.remove("picked"); const xk = +x.dataset.k;
+          if (q.a.includes(xk)) x.classList.add("right"); else if (chosen.has(xk)) x.classList.add("wrong"); });
         bySec[q.s] = bySec[q.s] || {r:0,t:0}; bySec[q.s].t++;
         if (ok) { right++; bySec[q.s].r++; delete p.missed[q.id]; } else { p.missed[q.id] = (p.missed[q.id]||0) + 1; }
         save();
@@ -287,7 +307,7 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
     }
     function results(){
       const score = pct(right, list.length);
-      if (mode === "quiz") { p.history.push({ at: new Date().toISOString(), right, total: list.length, pct: score }); save(); }
+      if (mode !== "missed") { p.history.push({ at: new Date().toISOString(), right, total: list.length, pct: score }); save(); }
       const rows = cert.sections.filter(s => bySec[s.id]).map(s => {
         const r = bySec[s.id];
         return `<div class="sec"><div class="row"><span class="grow">${esc(s.name)}</span><span class="muted">${r.r}/${r.t}</span></div><div class="bar"><i style="width:${pct(r.r,r.t)}%"></i></div></div>`;
@@ -295,13 +315,13 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
       const passed = score >= cert.passPct;
       view.innerHTML = `
         <div class="panel" style="text-align:center">
-          <div class="tag">${mode==="missed"?"Missed review done":"Quiz results"}</div>
+          <div class="tag">${mode==="missed"?"Missed review done":mode==="mock"?"Mock exam results":"Quiz results"}</div>
           <div class="score-ring ${passed?"pass":"fail"}">${score}%</div>
           <div class="muted">${right} of ${list.length} right · pass mark about ${cert.passPct}%</div>
         </div>
         <div class="panel"><div class="tag">By section</div>${rows}</div>
         <div class="btns"><button class="btn primary" id="retry">Try again</button><button class="btn" id="home">Home</button></div>`;
-      document.getElementById("retry").onclick = () => quiz(shuffle(list), mode === "missed" ? "missed" : "quiz");
+      document.getElementById("retry").onclick = () => mode === "mock" ? quiz(mockExam(), "mock") : quiz(shuffle(list), mode);
       document.getElementById("home").onclick = home;
     }
     render();

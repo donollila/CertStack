@@ -1,6 +1,6 @@
 # CertStack
 
-Flashcards and practice quizzes for Salesforce certifications. A DonO Holdings app.
+Flashcards and practice quizzes for Salesforce certifications (Agentforce Specialist, Data 360 Consultant). A DonO Holdings app. Most questions come from Chris Brand's study guides and are shared with his permission.
 
 It's a single-page web app (no build step) that runs from GitHub Pages and installs to the iPhone or Android home screen. The plan is to wrap it later for the App Store and Google Play, the same way as SoliTrio.
 
