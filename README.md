@@ -14,7 +14,7 @@ It's a single-page web app (no build step) that runs from GitHub Pages and insta
 
 ## Adding a certification
 
-Add an object to `CERTS` in `certs.js` with its `vendor` (the company, e.g. "ServiceNow"), its `sections` (name and exam weight) and `questions`. Each question has a section id `s`, the question `q`, four options `o`, the index of the correct option `a` (0 = A), and an explanation `e`. The same questions are kept in the "Salesforce Certifications" Google Sheet, one tab per certification.
+Add an object to `CERTS` in `certs.js` with its `vendor` (the company, e.g. "ServiceNow"), its `sections` (name and exam weight) and `questions`. Each question has a section id `s`, the question `q`, four options `o`, the index of the correct option `a` (0 = A), and an explanation `e`. The same questions are kept in the "CertStack Questions" Google Sheet, one tab per certification, named "Company - Certification" (for example "Salesforce - Agentforce Specialist").
 
 Progress (mastered cards, missed questions, quiz scores) is saved on the device.
 
