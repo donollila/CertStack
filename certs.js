@@ -10134,5 +10134,1648 @@ window.CERTS = [
     "src": "CertStack practice set"
    }
   ]
+ },
+ {
+  "id": "platform-developer",
+  "vendor": "Salesforce",
+  "name": "Platform Developer",
+  "full": "Salesforce Certified Platform Developer",
+  "examQuestions": 60,
+  "examMinutes": 105,
+  "passPct": 68,
+  "outline": "current exam guide",
+  "sections": [
+   {
+    "id": "fund",
+    "name": "Developer Fundamentals",
+    "weight": 27
+   },
+   {
+    "id": "logic",
+    "name": "Process Automation and Logic",
+    "weight": 28
+   },
+   {
+    "id": "ui",
+    "name": "User Interface",
+    "weight": 25
+   },
+   {
+    "id": "test",
+    "name": "Testing, Debugging, and Deployment",
+    "weight": 20
+   }
+  ],
+  "questions": [
+   {
+    "id": "platform-developer-001",
+    "s": "fund",
+    "q": "Why does Salesforce enforce governor limits on Apex code?",
+    "o": [
+     "Because the platform is multitenant, so no single org's code can monopolize shared resources",
+     "Because Apex is interpreted in the browser",
+     "To make code run faster on a developer's laptop",
+     "To force developers to use Visualforce"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Salesforce runs many orgs on shared infrastructure. Governor limits keep any one transaction from using too many shared resources.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-002",
+    "s": "fund",
+    "q": "What is the maximum number of SOQL queries allowed in a single synchronous Apex transaction?",
+    "o": [
+     "200",
+     "150",
+     "100",
+     "20"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Synchronous transactions allow 100 SOQL queries (200 for asynchronous). DML statements are limited to 150.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-003",
+    "s": "fund",
+    "q": "A developer needs each Account with all of its Contacts in one query. Which SOQL is correct?",
+    "o": [
+     "SELECT Name, Contacts.LastName FROM Account",
+     "SELECT Name FROM Account JOIN Contact",
+     "SELECT Name, Contact.LastName FROM Account",
+     "SELECT Name, (SELECT LastName FROM Contacts) FROM Account"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Parent-to-child queries use a subquery with the child relationship name (Contacts).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-004",
+    "s": "fund",
+    "q": "How does a SOQL query on Contact retrieve the parent Account's Industry?",
+    "o": [
+     "SELECT LastName FROM Contact WHERE Industry != null",
+     "SELECT LastName, (SELECT Industry FROM Account) FROM Contact",
+     "SELECT LastName, Account.Industry FROM Contact",
+     "SELECT LastName, Accounts.Industry FROM Contact"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Child-to-parent queries use dot notation through the relationship name, such as Account.Industry. For custom relationships use the __r suffix.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-005",
+    "s": "fund",
+    "q": "A search box must find a term across Accounts, Contacts and Leads in one call. Which should be used?",
+    "o": [
+     "Schema.describe",
+     "A DML statement",
+     "SOSL",
+     "SOQL"
+    ],
+    "a": [
+     2
+    ],
+    "e": "SOSL searches text across multiple objects at once. SOQL queries one object (plus its relationships) at a time.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-006",
+    "s": "fund",
+    "q": "A class must respect the running user's record sharing. Which declaration enforces this?",
+    "o": [
+     "public without sharing class",
+     "public virtual class",
+     "global class",
+     "public with sharing class"
+    ],
+    "a": [
+     3
+    ],
+    "e": "The 'with sharing' keyword enforces the current user's sharing rules. 'inherited sharing' takes the sharing mode of the caller.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-007",
+    "s": "fund",
+    "q": "A utility class is called from both 'with sharing' and 'without sharing' classes and should follow whatever sharing mode called it. Which keyword fits?",
+    "o": [
+     "static",
+     "with sharing",
+     "inherited sharing",
+     "without sharing"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Classes declared with 'inherited sharing' run in the sharing mode of the calling class.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-008",
+    "s": "fund",
+    "q": "Which TWO approaches help enforce field-level security and object permissions in Apex queries?",
+    "o": [
+     "Running SOQL with WITH USER_MODE",
+     "Using Security.stripInaccessible on the results",
+     "Adding 'without sharing' to the class",
+     "Using a static variable"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "User-mode database operations enforce the user's CRUD and FLS, and Security.stripInaccessible removes fields the user can't access. Sharing keywords only affect record access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-009",
+    "s": "fund",
+    "q": "A developer builds a dynamic SOQL string from user input. How should SOQL injection be prevented?",
+    "o": [
+     "Wrap the query in a try/catch block",
+     "Use bind variables, or escape input with String.escapeSingleQuotes",
+     "Convert the input to upper case",
+     "Run the query without sharing"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Bind variables (or escaping single quotes) stop user input from changing the structure of the query.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-010",
+    "s": "fund",
+    "q": "Configuration values must be deployable with metadata and readable in Apex without counting against SOQL limits. What should be used?",
+    "o": [
+     "Static resources only",
+     "Custom objects",
+     "Custom metadata types",
+     "Hard-coded constants"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Custom metadata types are deployable, packageable metadata. Reading them with getAll() or getInstance() doesn't count against SOQL limits.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-011",
+    "s": "fund",
+    "q": "Values must differ per user or profile, such as a discount limit, and be read quickly in Apex. Which feature fits?",
+    "o": [
+     "Hierarchy custom settings",
+     "List custom settings",
+     "Static resources",
+     "A custom object"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Hierarchy custom settings can return values based on the user, their profile, or the org default.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-012",
+    "s": "fund",
+    "q": "Which collection type automatically prevents duplicate values?",
+    "o": [
+     "Array",
+     "Map values",
+     "Set",
+     "List"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Sets hold unique elements. Lists allow duplicates and keep order.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-013",
+    "s": "fund",
+    "q": "A developer has a list of Contacts and needs to look up each one quickly by Id. Which collection is best?",
+    "o": [
+     "Set<String>",
+     "List<Contact>",
+     "Map<Id, Contact>",
+     "String[]"
+    ],
+    "a": [
+     2
+    ],
+    "e": "A Map keyed by Id gives fast lookups. You can build one directly from a list: new Map<Id, Contact>(contactList).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-014",
+    "s": "fund",
+    "q": "A batch insert of 200 records should save the valid ones even if some fail validation. How should the DML be written?",
+    "o": [
+     "Database.insert(records, false) and check the SaveResult list",
+     "Use upsert without an external Id",
+     "Use a for loop with insert inside it",
+     "insert records;"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Database methods with allOrNone = false allow partial success. The returned results show which records failed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-015",
+    "s": "fund",
+    "q": "What happens when a DML statement such as 'update accounts;' fails for one record?",
+    "o": [
+     "Only the failed record is skipped",
+     "A DmlException is thrown and no records in that statement are saved",
+     "The failed record is retried later",
+     "All other records are saved"
+    ],
+    "a": [
+     1
+    ],
+    "e": "DML statements are all-or-nothing and throw an exception on failure. Database methods can allow partial success.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-016",
+    "s": "fund",
+    "q": "A developer needs the picklist values of the Account Industry field in Apex. What should be used?",
+    "o": [
+     "A SOQL query on PicklistValue",
+     "A hard-coded list",
+     "Schema describe, such as Account.Industry.getDescribe().getPicklistValues()",
+     "SOSL"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Schema describe methods return metadata like picklist values, field types and labels.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-017",
+    "s": "fund",
+    "q": "Which statement about static variables in Apex is true?",
+    "o": [
+     "They persist across all users forever",
+     "They're stored in the database",
+     "They reset after each line of code",
+     "Their values persist for the duration of a single transaction"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Static variables last for the transaction. That makes them useful for things like preventing trigger recursion.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-018",
+    "s": "fund",
+    "q": "Which is the correct way to declare a custom exception class?",
+    "o": [
+     "public exception OrderException {}",
+     "public class OrderException implements Exception {}",
+     "throw class OrderException;",
+     "public class OrderException extends Exception {}"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Custom exceptions extend the built-in Exception class, and their names must end with 'Exception'.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-019",
+    "s": "fund",
+    "q": "A loop calls a SOQL query once per record for 200 records. What will happen?",
+    "o": [
+     "It will run normally",
+     "It will exceed the SOQL query limit",
+     "It will be automatically bulkified",
+     "It will run asynchronously"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Queries inside loops quickly exceed the 100-query limit. Query once outside the loop, then use collections.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-020",
+    "s": "fund",
+    "q": "What is the maximum number of records a single SOQL query can return in a transaction (total rows retrieved)?",
+    "o": [
+     "10,000",
+     "Unlimited",
+     "50,000",
+     "2,000"
+    ],
+    "a": [
+     2
+    ],
+    "e": "The total number of records retrieved by SOQL queries in a transaction is 50,000. DML can process 10,000 rows.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-021",
+    "s": "fund",
+    "q": "Which TWO data types can hold a Salesforce record of any object type?",
+    "o": [
+     "String",
+     "A specific type such as Account (only for Accounts)",
+     "sObject",
+     "Object (generic)"
+    ],
+    "a": [
+     2,
+     3
+    ],
+    "e": "The generic sObject type holds any record. Object is the base type for everything. Specific types like Account only hold that object.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-022",
+    "s": "fund",
+    "q": "Where should a developer write and run a quick one-off Apex snippet to test something?",
+    "o": [
+     "A trigger in production",
+     "Execute Anonymous (Developer Console or Salesforce CLI)",
+     "A validation rule",
+     "A report"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Execute Anonymous runs Apex immediately without saving it as a class.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-023",
+    "s": "fund",
+    "q": "Which access modifier lets a method be used by any Apex code in the org, but not outside a managed package's namespace?",
+    "o": [
+     "private",
+     "public",
+     "global",
+     "protected"
+    ],
+    "a": [
+     1
+    ],
+    "e": "public is visible within the application/namespace. global is visible to all Apex everywhere, including other namespaces.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-024",
+    "s": "fund",
+    "q": "A class needs to be extended by other classes and allow a method to be overridden. Which keywords are required?",
+    "o": [
+     "with sharing",
+     "virtual on the class and method (or abstract), and override in the subclass",
+     "static and final",
+     "global and webservice"
+    ],
+    "a": [
+     1
+    ],
+    "e": "A class or method must be virtual or abstract to be extended or overridden. The subclass uses the override keyword.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-025",
+    "s": "fund",
+    "q": "A developer wants to deploy and reuse a list of country codes in code and formulas, managed by admins without code changes. Which option is best?",
+    "o": [
+     "Custom metadata type records",
+     "A hard-coded Apex Map",
+     "A text field on User",
+     "A static resource image"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Custom metadata types let admins manage configuration that code can read, and they deploy with metadata.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-026",
+    "s": "fund",
+    "q": "Which SOQL clause filters records based on a related child condition, such as Accounts that have open Cases?",
+    "o": [
+     "LIMIT 1",
+     "GROUP BY AccountId",
+     "A semi-join: WHERE Id IN (SELECT AccountId FROM Case WHERE IsClosed = false)",
+     "ORDER BY Cases"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Semi-joins filter parent records using a subquery on a related object in the WHERE clause.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-027",
+    "s": "fund",
+    "q": "When should a developer choose declarative tools over Apex?",
+    "o": [
+     "Only in sandboxes",
+     "When Flow or configuration can meet the requirement in a maintainable way",
+     "Never; code is always better",
+     "Only for reports"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Salesforce recommends declarative tools first, and code when the requirement is too complex for them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-028",
+    "s": "logic",
+    "q": "A trigger must set a field on the records being saved without an extra DML statement. Which trigger event fits?",
+    "o": [
+     "after insert",
+     "before insert / before update",
+     "after update",
+     "after delete"
+    ],
+    "a": [
+     1
+    ],
+    "e": "In before triggers you can change Trigger.new records directly, and the changes are saved without DML.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-029",
+    "s": "logic",
+    "q": "A trigger must create related Task records for newly inserted Opportunities, which need the Opportunity Ids. Which event fits?",
+    "o": [
+     "after insert",
+     "before insert",
+     "after undelete only",
+     "before delete"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Record Ids are available in after insert triggers, which suit creating related records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-030",
+    "s": "logic",
+    "q": "Which context variable gives the previous field values in an update trigger, keyed by record Id?",
+    "o": [
+     "Trigger.new",
+     "Trigger.isExecuting",
+     "Trigger.oldMap",
+     "Trigger.size"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Trigger.oldMap is a Map of Id to the old version of each record. Trigger.new holds the new versions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-031",
+    "s": "logic",
+    "q": "How should a trigger stop a record from saving and show a message to the user on a specific field?",
+    "o": [
+     "Call addError() on the field or record in a before trigger",
+     "Delete the record in an after trigger",
+     "Throw a NullPointerException",
+     "Use System.debug"
+    ],
+    "a": [
+     0
+    ],
+    "e": "record.addError() (or record.Field__c.addError()) blocks the save and shows the message.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-032",
+    "s": "logic",
+    "q": "What does 'bulkifying' a trigger mean?",
+    "o": [
+     "Putting all logic in a future method",
+     "Using SOSL instead of SOQL",
+     "Writing it to handle many records at once, using collections and no queries or DML inside loops",
+     "Running it only for one record"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Triggers can receive up to 200 records per batch. Bulkified code processes all of them efficiently.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-033",
+    "s": "logic",
+    "q": "A trigger updates Account, which fires another trigger that updates the same Opportunities again, causing recursion. What is a common fix?",
+    "o": [
+     "Add a SOQL query inside the loop",
+     "Increase the governor limit",
+     "Use without sharing",
+     "Use a static Boolean or Set of processed Ids to skip records already handled in the transaction"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Static variables persist for the transaction and can track what has already been processed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-034",
+    "s": "logic",
+    "q": "What is the recommended structure for triggers on an object?",
+    "o": [
+     "One trigger per object that delegates logic to a handler class",
+     "One trigger per field",
+     "Many triggers per event with logic inside them",
+     "Logic inside anonymous Apex"
+    ],
+    "a": [
+     0
+    ],
+    "e": "One trigger per object, with a handler class, gives a predictable order and testable, reusable logic.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-035",
+    "s": "logic",
+    "q": "In the save order of execution, which runs first?",
+    "o": [
+     "Assignment rules, then before triggers",
+     "Before-save record-triggered flows, then before triggers",
+     "Custom validation rules, then before triggers",
+     "After triggers, then before triggers"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Before-save flows run before Apex before triggers. Custom validation rules run after before triggers.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-036",
+    "s": "logic",
+    "q": "A before trigger sets a required field. Will a custom validation rule see the value set by the trigger?",
+    "o": [
+     "Only if the trigger is after insert",
+     "No, validation rules run first",
+     "Only in asynchronous mode",
+     "Yes, because custom validation rules run after before triggers"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Before triggers run before custom validation rules, so the rules evaluate the updated values.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-037",
+    "s": "logic",
+    "q": "A method must make a callout to an external system after a record is saved by a trigger. Which approach is required?",
+    "o": [
+     "Use a validation rule",
+     "Use SOSL",
+     "Call it asynchronously, for example an @future(callout=true) method or a Queueable that allows callouts",
+     "Make the callout directly in the trigger"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Callouts can't be made synchronously from triggers. Asynchronous Apex with callouts enabled is needed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-038",
+    "s": "logic",
+    "q": "Which parameter types can a @future method accept?",
+    "o": [
+     "Any sObject",
+     "Apex class instances",
+     "Primitive types and collections of primitives (not sObjects)",
+     "Only a single Account"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Future methods only accept primitives, arrays or collections of primitives. Pass record Ids and query inside the method.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-039",
+    "s": "logic",
+    "q": "A process needs to pass sObjects to asynchronous code, get a job Id to monitor, and start a second job when the first finishes. What fits best?",
+    "o": [
+     "Batch Apex is the only option",
+     "A validation rule",
+     "Queueable Apex with job chaining",
+     "@future methods"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Queueable Apex supports non-primitive parameters, returns a job Id and can chain another job.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-040",
+    "s": "logic",
+    "q": "Millions of records must be processed in chunks with their own governor limits. Which approach fits?",
+    "o": [
+     "A @future method",
+     "A single SOQL for loop in a trigger",
+     "Batch Apex implementing Database.Batchable",
+     "An Execute Anonymous script"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Batch Apex splits large data sets into batches (default 200 records), each with fresh limits.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-041",
+    "s": "logic",
+    "q": "Which TWO methods must a class implementing Database.Batchable define, along with finish?",
+    "o": [
+     "start",
+     "run",
+     "execute",
+     "schedule"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "Batch classes define start (get the scope), execute (process each batch) and finish (run once at the end).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-042",
+    "s": "logic",
+    "q": "A batch job must run every night at 2 AM. What is needed?",
+    "o": [
+     "A class implementing Schedulable that starts the batch, scheduled with System.schedule or in Setup",
+     "A trigger",
+     "A validation rule",
+     "A @future method"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Schedulable classes run on a schedule and can call Database.executeBatch.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-043",
+    "s": "logic",
+    "q": "An admin wants to call an Apex method from a Flow. What must the method have?",
+    "o": [
+     "The @future annotation",
+     "webservice keyword",
+     "The @AuraEnabled(cacheable=true) annotation only",
+     "The @InvocableMethod annotation"
+    ],
+    "a": [
+     3
+    ],
+    "e": "@InvocableMethod makes a static method available as an Apex action in Flow. It takes and returns lists.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-044",
+    "s": "logic",
+    "q": "A system must react in near real time when an Order status changes, with decoupled subscribers such as flows and external systems. Which feature fits?",
+    "o": [
+     "A custom setting",
+     "Static resources",
+     "Platform events",
+     "A validation rule"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Platform events publish messages that triggers, flows and external systems can subscribe to.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-045",
+    "s": "logic",
+    "q": "How does Apex publish a platform event message?",
+    "o": [
+     "insert eventRecord into a custom object",
+     "Messaging.sendEmail(eventRecord)",
+     "EventBus.publish(eventRecord)",
+     "System.enqueueJob(eventRecord)"
+    ],
+    "a": [
+     2
+    ],
+    "e": "EventBus.publish publishes platform event messages.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-046",
+    "s": "logic",
+    "q": "A requirement can be met with a record-triggered flow, but it needs complex calculations over thousands of related records with strict performance needs. What is the best choice?",
+    "o": [
+     "A report",
+     "A screen flow",
+     "A validation rule",
+     "Apex, since the logic is complex and performance-critical"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Declarative tools come first, but complex, high-volume logic is often better in Apex.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-047",
+    "s": "logic",
+    "q": "Which exception is thrown when code tries to use a method on a null object reference?",
+    "o": [
+     "LimitException",
+     "DmlException",
+     "QueryException",
+     "NullPointerException"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Calling a method or accessing a field on a null reference throws a NullPointerException.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-048",
+    "s": "logic",
+    "q": "A query 'Account a = [SELECT Id FROM Account WHERE Name = :n];' returns no rows. What happens?",
+    "o": [
+     "A QueryException is thrown (List has no rows for assignment to SObject)",
+     "a is set to null",
+     "The code waits for a record",
+     "An empty Account is created"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Assigning a query to a single sObject throws a QueryException if there are zero (or more than one) rows. Assign to a list to avoid this.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-049",
+    "s": "logic",
+    "q": "Can a LimitException be caught with try/catch?",
+    "o": [
+     "Only in triggers",
+     "No, governor limit exceptions can't be caught",
+     "Yes, always",
+     "Only in tests"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Limit exceptions end the transaction and can't be handled. Write code that stays within limits; use the Limits class to check usage.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-050",
+    "s": "logic",
+    "q": "Which method checks how many SOQL queries have been used so far in the transaction?",
+    "o": [
+     "Limits.getQueries()",
+     "Database.countQueries()",
+     "Trigger.size",
+     "System.getQueries()"
+    ],
+    "a": [
+     0
+    ],
+    "e": "The Limits class reports usage, for example Limits.getQueries() and Limits.getLimitQueries().",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-051",
+    "s": "logic",
+    "q": "A trigger needs to run logic only when the Status field actually changes on update. How should it check?",
+    "o": [
+     "Query the record again",
+     "Compare Trigger.newMap.get(id).Status__c with Trigger.oldMap.get(id).Status__c",
+     "Use ISCHANGED in Apex",
+     "Check Trigger.isInsert"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Compare old and new values from the trigger context. ISCHANGED is a formula function, not Apex.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-052",
+    "s": "logic",
+    "q": "Which TWO trigger context variables are available in an after delete trigger?",
+    "o": [
+     "Trigger.oldMap",
+     "Trigger.old",
+     "Trigger.new",
+     "Trigger.newMap"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "In delete triggers only the old versions exist. Trigger.new and newMap aren't available.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-053",
+    "s": "logic",
+    "q": "An Apex method used by a flow should process all flow interviews in one call. Why does @InvocableMethod take a List parameter?",
+    "o": [
+     "So the action is bulkified when many records trigger the flow at once",
+     "To bypass sharing",
+     "Because single values aren't allowed in Apex",
+     "To make it asynchronous"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Flows batch interviews together. Taking a list lets the method handle them in one call.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-054",
+    "s": "logic",
+    "q": "A developer needs to roll back changes if a later step in the same transaction fails. What can be used?",
+    "o": [
+     "A future method",
+     "System.debug",
+     "Database.setSavepoint() and Database.rollback()",
+     "Trigger.isBefore"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Savepoints let you roll back DML performed after the savepoint.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-055",
+    "s": "logic",
+    "q": "When should a developer prefer a Flow over an Apex trigger for a simple field update on the same record?",
+    "o": [
+     "Only in sandboxes",
+     "When the update is simple; a before-save flow is efficient and easier to maintain",
+     "Never",
+     "Only when there are more than 10,000 records"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Before-save flows handle simple same-record updates efficiently without code.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-056",
+    "s": "ui",
+    "q": "In a Lightning Web Component, how is a public property that a parent can set declared?",
+    "o": [
+     "@wire recordId;",
+     "public recordId;",
+     "@track recordId;",
+     "@api recordId;"
+    ],
+    "a": [
+     3
+    ],
+    "e": "The @api decorator exposes a public property or method to the parent component.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-057",
+    "s": "ui",
+    "q": "Which statement about reactivity in Lightning Web Components is true?",
+    "o": [
+     "All fields are reactive; @track is only needed to watch changes inside objects or arrays",
+     "Fields are never reactive without @track",
+     "Reactivity requires Aura",
+     "Only @api fields re-render the template"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Fields are reactive by default. @track makes the component react to changes to properties inside objects or array elements.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-058",
+    "s": "ui",
+    "q": "A component must read data from an Apex method using @wire. What must the Apex method have?",
+    "o": [
+     "webservice",
+     "@future",
+     "@InvocableMethod",
+     "@AuraEnabled(cacheable=true)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Methods used with @wire must be annotated @AuraEnabled(cacheable=true). Cacheable methods can't perform DML.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-059",
+    "s": "ui",
+    "q": "A component must save data when a button is clicked by calling an Apex method that performs DML. How should it call the method?",
+    "o": [
+     "Using @track",
+     "With a cacheable=true method",
+     "With @wire",
+     "Imperatively, calling the imported function and handling the promise"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Methods that change data are called imperatively. Wired methods must be cacheable and can't perform DML.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-060",
+    "s": "ui",
+    "q": "A component needs to show and edit a few fields of the current record, with no Apex. Which base component is quickest?",
+    "o": [
+     "lightning-record-form (or lightning-record-edit-form)",
+     "lightning-map",
+     "lightning-datatable with Apex",
+     "A Visualforce page"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Record form base components use Lightning Data Service to view and edit records without Apex, respecting the user's access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-061",
+    "s": "ui",
+    "q": "Which benefit does Lightning Data Service give components?",
+    "o": [
+     "Shared caching of record data and automatic respect for sharing and FLS, without Apex",
+     "Direct database access",
+     "Unlimited SOQL queries",
+     "Running code without sharing"
+    ],
+    "a": [
+     0
+    ],
+    "e": "LDS caches records across components and enforces the user's access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-062",
+    "s": "ui",
+    "q": "A child component must tell its parent that a value was selected. What should it do?",
+    "o": [
+     "Set a property directly on the parent",
+     "Call Apex",
+     "Dispatch a CustomEvent that the parent listens for",
+     "Use @wire"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Child-to-parent communication uses events: this.dispatchEvent(new CustomEvent('select', { detail: value })).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-063",
+    "s": "ui",
+    "q": "Two components in different parts of a Lightning page (not parent and child) need to communicate. What should be used?",
+    "o": [
+     "@api properties",
+     "Lightning Message Service with a message channel",
+     "CustomEvent bubbling between unrelated trees",
+     "A static resource"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Lightning Message Service lets components communicate across the DOM, including with Aura and Visualforce.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-064",
+    "s": "ui",
+    "q": "Which lifecycle hook runs when a component is inserted into the DOM and is commonly used to load initial data?",
+    "o": [
+     "disconnectedCallback()",
+     "renderedCallback()",
+     "constructor() only",
+     "connectedCallback()"
+    ],
+    "a": [
+     3
+    ],
+    "e": "connectedCallback runs when the component is inserted into the DOM.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-065",
+    "s": "ui",
+    "q": "A component should be available in Lightning App Builder on record pages. Where is this configured?",
+    "o": [
+     "In the HTML template",
+     "In the component's .js-meta.xml file with isExposed true and the lightning__RecordPage target",
+     "In the CSS file",
+     "In a permission set"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The configuration file sets isExposed and targets such as lightning__RecordPage, lightning__AppPage and lightning__HomePage.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-066",
+    "s": "ui",
+    "q": "A component must navigate the user to a record page after saving. What should be used?",
+    "o": [
+     "NavigationMixin with a standard__recordPage page reference",
+     "window.location with a hard-coded URL",
+     "@wire(getRecord)",
+     "A Visualforce redirect"
+    ],
+    "a": [
+     0
+    ],
+    "e": "NavigationMixin.Navigate with a page reference navigates within Lightning Experience and mobile.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-067",
+    "s": "ui",
+    "q": "Which TWO statements about @wire with getRecord are true?",
+    "o": [
+     "It can use a reactive parameter such as '$recordId'",
+     "It requires an Apex class",
+     "It can perform DML",
+     "It uses Lightning Data Service"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "getRecord from lightning/uiRecordApi uses LDS. Prefixing a property with $ makes the parameter reactive.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-068",
+    "s": "ui",
+    "q": "How should a Lightning Web Component show a success message after saving?",
+    "o": [
+     "Use console.log",
+     "Write to a static resource",
+     "Dispatch a ShowToastEvent from lightning/platformShowToastEvent",
+     "Use alert()"
+    ],
+    "a": [
+     2
+    ],
+    "e": "ShowToastEvent displays standard toast notifications in Lightning Experience.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-069",
+    "s": "ui",
+    "q": "How can a Lightning Web Component match Salesforce's look and feel with little custom CSS?",
+    "o": [
+     "Use base Lightning components and Salesforce Lightning Design System (SLDS) classes",
+     "Copy Salesforce's internal CSS files",
+     "Use inline styles only",
+     "Use Visualforce tags"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Base components and SLDS give the standard Salesforce look.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-070",
+    "s": "ui",
+    "q": "A Visualforce page needs to display and save a single Account using standard behavior, plus one custom method. What should be used?",
+    "o": [
+     "A Lightning Message Channel",
+     "A custom controller only",
+     "No controller",
+     "standardController=\"Account\" with an extension class"
+    ],
+    "a": [
+     3
+    ],
+    "e": "A standard controller gives built-in actions like save. An extension adds custom logic.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-071",
+    "s": "ui",
+    "q": "A Visualforce page shows text entered by users. How is cross-site scripting (XSS) mainly prevented?",
+    "o": [
+     "Use without sharing",
+     "Visualforce escapes output by default; avoid escape=\"false\" with user data",
+     "Use @future",
+     "Add more SOQL queries"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Merge fields are HTML-encoded by default. Turning escaping off with user-supplied data creates XSS risks.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-072",
+    "s": "ui",
+    "q": "Which TWO are valid ways to call Apex from a Lightning Web Component?",
+    "o": [
+     "Call an @AuraEnabled method imperatively",
+     "Use an @InvocableMethod directly in HTML",
+     "Wire an @AuraEnabled(cacheable=true) method",
+     "Call a trigger directly"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "LWCs call Apex via @wire for cacheable reads or imperatively for any @AuraEnabled method.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-073",
+    "s": "ui",
+    "q": "An Apex method returns data to a Lightning component. The data has changed and the wired result must be refreshed. What should be used?",
+    "o": [
+     "Call the method with @future",
+     "Clear the browser cache",
+     "refreshApex() on the wired result",
+     "window.reload()"
+    ],
+    "a": [
+     2
+    ],
+    "e": "refreshApex refreshes the cache for a wired Apex result.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-074",
+    "s": "ui",
+    "q": "Where can a developer find ready-made components such as tables, inputs and buttons for Lightning Web Components?",
+    "o": [
+     "The Data Loader",
+     "Visualforce standard tags",
+     "The base Lightning components (lightning-* namespace)",
+     "AppExchange only"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Base Lightning components, such as lightning-datatable, lightning-input and lightning-button, are provided by Salesforce.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-075",
+    "s": "ui",
+    "q": "A component's CSS styles must not affect other components on the page. Why does this happen automatically in LWC?",
+    "o": [
+     "SLDS turns off all CSS",
+     "Because of with sharing",
+     "Styles are only applied in Visualforce",
+     "Shadow DOM encapsulates the component's styles"
+    ],
+    "a": [
+     3
+    ],
+    "e": "LWC uses shadow DOM, so a component's CSS is scoped to that component.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-076",
+    "s": "ui",
+    "q": "An Apex method used by a Lightning component throws an error that should be shown nicely to users. What should the Apex method throw?",
+    "o": [
+     "An AuraHandledException with a user-friendly message",
+     "A NullPointerException on purpose",
+     "Nothing; errors can't reach the UI",
+     "A LimitException"
+    ],
+    "a": [
+     0
+    ],
+    "e": "AuraHandledException sends a readable error message to the Lightning component.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-077",
+    "s": "ui",
+    "q": "A component needs a static image and a third-party JavaScript library. Where should these be stored?",
+    "o": [
+     "In a text field",
+     "Static resources, loaded with lightning/platformResourceLoader for scripts",
+     "In a custom object",
+     "In a validation rule"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Static resources store files such as images and libraries. platformResourceLoader loads scripts and styles.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-078",
+    "s": "ui",
+    "q": "Which TWO targets in .js-meta.xml make a component usable in places other than a Lightning page?",
+    "o": [
+     "lightning__Report",
+     "lightning__RecordAction (quick actions)",
+     "lightning__Validation",
+     "lightning__FlowScreen (screen flows)"
+    ],
+    "a": [
+     1,
+     3
+    ],
+    "e": "Components can be exposed to screen flows and as quick actions, among other targets.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-079",
+    "s": "ui",
+    "q": "When might a developer still choose Aura over LWC?",
+    "o": [
+     "For better performance",
+     "Rarely; mostly when working with existing Aura components or features not yet supported in LWC",
+     "Always, because Aura is newer",
+     "Because LWC can't call Apex"
+    ],
+    "a": [
+     1
+    ],
+    "e": "LWC is the recommended model. Aura is mainly for maintaining existing components or edge cases.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-080",
+    "s": "ui",
+    "q": "A component displays a list of records and must render each item. Which template directive is used?",
+    "o": [
+     "lwc:ref",
+     "@api",
+     "if:true",
+     "for:each (or iterator) on a template tag with a key on each item"
+    ],
+    "a": [
+     3
+    ],
+    "e": "for:each iterates over arrays in templates. Each item needs a unique key.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-081",
+    "s": "test",
+    "q": "What code coverage is required to deploy Apex to production?",
+    "o": [
+     "100% for every class",
+     "At least 75% overall, and every trigger must have some coverage",
+     "No requirement",
+     "50% overall"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Production deployments need at least 75% overall code coverage, all tests passing, and some coverage for each trigger.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-082",
+    "s": "test",
+    "q": "What does Test.startTest() and Test.stopTest() do in a test method?",
+    "o": [
+     "Creates test data",
+     "Skips the test",
+     "Turns off assertions",
+     "Gives a fresh set of governor limits for the code between them and runs asynchronous code synchronously at stopTest"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Code between startTest and stopTest gets its own limits, and queued async jobs run when stopTest is called.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-083",
+    "s": "test",
+    "q": "By default, can Apex test methods see existing org data, such as real Accounts?",
+    "o": [
+     "Only for Users",
+     "No; tests run isolated from org data unless SeeAllData=true",
+     "Yes, always",
+     "Only in production"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Tests don't see org data by default. Create test data within the test (some setup objects like Users are visible).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-084",
+    "s": "test",
+    "q": "A test class needs the same Accounts in several test methods. What is the efficient way to create them?",
+    "o": [
+     "Use SeeAllData=true",
+     "Create them in each method by copy-paste",
+     "Use a static resource only",
+     "A @testSetup method"
+    ],
+    "a": [
+     3
+    ],
+    "e": "@testSetup methods create data once, and each test method gets its own copy.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-085",
+    "s": "test",
+    "q": "How can a test verify that code behaves correctly for a specific user's permissions?",
+    "o": [
+     "Use without sharing",
+     "Use Test.setMock",
+     "Use System.runAs(user) around the code",
+     "Change the org's sharing settings"
+    ],
+    "a": [
+     2
+    ],
+    "e": "System.runAs runs code as a given user, which helps test sharing and user context.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-086",
+    "s": "test",
+    "q": "A class makes HTTP callouts. Tests fail because callouts aren't allowed. What should the test do?",
+    "o": [
+     "Use Test.setMock with a class implementing HttpCalloutMock",
+     "Turn off the callout in production",
+     "Skip testing the class",
+     "Use SeeAllData=true"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Tests can't make real callouts. A mock returns a fake response.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-087",
+    "s": "test",
+    "q": "Which TWO make a good unit test?",
+    "o": [
+     "It tests bulk cases, such as 200 records",
+     "It has no assertions so it always passes",
+     "It relies on existing production data",
+     "It asserts expected results with Assert or System.assert methods"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "Good tests check results with assertions and cover bulk, positive, negative and user-context scenarios.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-088",
+    "s": "test",
+    "q": "Which annotation marks a class or method as test code that doesn't count against the org's code size limit?",
+    "o": [
+     "@InvocableMethod",
+     "@isTest",
+     "@AuraEnabled",
+     "@future"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Classes and methods marked @isTest are test code and don't count against the Apex code size limit.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-089",
+    "s": "test",
+    "q": "A developer needs to see variable values and the order code ran in a failing transaction. What should they review?",
+    "o": [
+     "Setup Audit Trail",
+     "The Recycle Bin",
+     "Debug logs, with appropriate log levels set by a trace flag",
+     "Login History"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Debug logs record code execution, System.debug output, SOQL and DML, controlled by trace flags and log levels.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-090",
+    "s": "test",
+    "q": "Where can a developer run tests, view debug logs and execute anonymous Apex in the browser?",
+    "o": [
+     "Schema Builder",
+     "Developer Console",
+     "Data Import Wizard",
+     "Lightning App Builder"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The Developer Console offers logs, test runs, query editing and anonymous Apex.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-091",
+    "s": "test",
+    "q": "A debug log is cut off before the problem appears. What can help?",
+    "o": [
+     "Lower log levels for categories that aren't needed so the log is smaller",
+     "Add more System.debug statements everywhere",
+     "Run in production",
+     "Increase the governor limit"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Logs have size limits. Reducing unneeded categories (or levels) keeps the important detail.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-092",
+    "s": "test",
+    "q": "Which tool is used to deploy metadata from source control to an org from the command line?",
+    "o": [
+     "Schema Builder",
+     "Developer Console only",
+     "Salesforce CLI (sf project deploy start)",
+     "Data Loader"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Salesforce CLI deploys and retrieves metadata, runs tests and manages orgs from the command line.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-093",
+    "s": "test",
+    "q": "Developers want short-lived, configurable orgs created from source for feature development. What should they use?",
+    "o": [
+     "Trailhead playgrounds only",
+     "Production",
+     "Scratch orgs",
+     "Full sandboxes"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Scratch orgs are temporary orgs created from a definition file, used in source-driven development.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-094",
+    "s": "test",
+    "q": "A deployment fails in production because some tests fail. What must be true before the deployment can succeed?",
+    "o": [
+     "Only half of the tests must pass",
+     "All tests that run must pass and coverage requirements must be met",
+     "Coverage doesn't matter",
+     "Tests are skipped in production"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Production deployments that run tests require them to pass and the coverage threshold to be met.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-095",
+    "s": "test",
+    "q": "Which TWO test levels can be chosen when deploying to production?",
+    "o": [
+     "Run local tests",
+     "Run no tests at all for Apex changes",
+     "Run only failing tests",
+     "Run specified tests"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "Deployments can run specified tests, local tests or all tests. Deploying Apex to production requires running tests.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-096",
+    "s": "test",
+    "q": "A test checks that a trigger blocks invalid data with addError. How should the test confirm this?",
+    "o": [
+     "Assert that no exception is ever thrown",
+     "Wrap the DML in try/catch, catch the DmlException, and assert on the message",
+     "Skip the DML",
+     "Use SeeAllData=true"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Negative tests expect the exception and assert that it happened with the expected message.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-097",
+    "s": "test",
+    "q": "A test calls a Queueable job. How can it make sure the job's results exist before asserting?",
+    "o": [
+     "Use Thread.sleep",
+     "Enqueue it between Test.startTest() and Test.stopTest(), then assert after stopTest",
+     "Assert before enqueuing",
+     "Use a @future method instead"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Async jobs enqueued after startTest run when stopTest is called, so results can be asserted afterwards.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-098",
+    "s": "test",
+    "q": "How can a developer create many test records efficiently and keep tests consistent?",
+    "o": [
+     "Use SeeAllData=true",
+     "Hard-code Ids from production",
+     "Use a test data factory class",
+     "Create records in anonymous Apex in production"
+    ],
+    "a": [
+     2
+    ],
+    "e": "A test data factory (@isTest utility class) centralizes test data creation.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-099",
+    "s": "test",
+    "q": "The Apex Replay Debugger in VS Code helps developers do what?",
+    "o": [
+     "Deploy to production",
+     "Step through a debug log like a live debugging session, with breakpoints and variables",
+     "Create scratch orgs",
+     "Run reports"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The Apex Replay Debugger replays a debug log in VS Code with breakpoints and variable inspection.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-developer-100",
+    "s": "test",
+    "q": "Which environment is recommended for developers to build and unit-test changes before integration testing?",
+    "o": [
+     "A Trailhead playground for the whole team",
+     "Production",
+     "A Full sandbox for every developer",
+     "A Developer sandbox or scratch org"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Developer sandboxes and scratch orgs are lightweight environments for individual development.",
+    "src": "CertStack practice set"
+   }
+  ]
  }
 ];
