@@ -93,6 +93,8 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
 <script>
 (function(){
   const KEY = "certstack.v1";
+  // Where "Request a certification" emails go. Leave empty to hide the button.
+  const REQUEST_EMAIL = "";
   const LETTERS = ["A","B","C","D","E"];
   const view = document.getElementById("view");
   const pick = document.getElementById("certPick");
@@ -161,6 +163,7 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
       </div>
       <div class="panel"><div class="tag">Exam sections</div>${secs}</div>
       <div class="panel muted">Real exam: ${cert.examQuestions} questions, ${cert.examMinutes} minutes, about ${cert.passPct}% to pass. Based on the ${esc(cert.outline)}.${cert.credit?`<br>${esc(cert.credit)}`:""}</div>
+      ${REQUEST_EMAIL ? `<button class="btn" id="goRequest">Request a certification</button>` : ""}
       <button class="btn" id="reset" style="background:none;border-color:transparent;color:var(--muted);font-weight:400;font-size:14px">Reset progress for this certification</button>`;
 
     const chips = document.getElementById("chips");
@@ -175,6 +178,7 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
     document.getElementById("goQuiz").onclick = () => quiz(shuffle(pool()).slice(0, 10), "quiz");
     document.getElementById("goMock").onclick = () => quiz(mockExam(), "mock");
     document.getElementById("goMissed").onclick = () => quiz(shuffle(cert.questions.filter(q => p.missed[q.id])), "missed");
+    if (REQUEST_EMAIL) document.getElementById("goRequest").onclick = requestCert;
     document.getElementById("reset").onclick = () => {
       if (confirmReset()) { delete store.progress[cert.id]; save(); home(); }
     };
@@ -325,6 +329,45 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
       document.getElementById("home").onclick = home;
     }
     render();
+  }
+
+  // ---------- request a certification ----------
+  // Opens the person's email app with a filled-in request. No server needed.
+  function requestCert(){
+    const have = CERTS.map(c => c.name);
+    const ideas = ["Platform Administrator","Advanced Administrator","Platform App Builder","Platform Developer","Platform Developer II",
+      "AI Associate","Sales Cloud Consultant","Service Cloud Consultant","Experience Cloud Consultant","Field Service Consultant",
+      "Marketing Cloud Engagement Consultant","Business Analyst","Data Architect","Sharing and Visibility Architect","Integration Architect",
+      "Development Lifecycle and Deployment Architect","Tableau Data Analyst","MuleSoft Developer"].filter(n => !have.includes(n));
+    view.innerHTML = `
+      <div class="panel">
+        <div class="tag">Request a certification</div>
+        <p class="q" style="font-size:16px;font-weight:500">Which certification should CertStack add next?</p>
+        <div class="muted" style="margin-bottom:10px">Already in the app: ${esc(have.join(", "))}</div>
+        <label class="muted" for="reqCert">Certification</label>
+        <input id="reqCert" list="reqIdeas" placeholder="Start typing, e.g. Platform App Builder" autocomplete="off"
+          style="width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-hi);color:var(--text);font:inherit">
+        <datalist id="reqIdeas">${ideas.map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+        <label class="muted" for="reqNote">Anything else? (optional)</label>
+        <textarea id="reqNote" rows="3" placeholder="Exam date, topics you find hard, etc."
+          style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-hi);color:var(--text);font:inherit;resize:vertical"></textarea>
+        <div id="reqMsg" class="muted" style="margin-top:8px"></div>
+      </div>
+      <div class="btns two"><button class="btn" id="home">Cancel</button><button class="btn primary" id="send">Send request</button></div>`;
+    document.getElementById("home").onclick = home;
+    document.getElementById("send").onclick = () => {
+      const name = document.getElementById("reqCert").value.trim();
+      const note = document.getElementById("reqNote").value.trim();
+      if (!name) { document.getElementById("reqMsg").textContent = "Please enter a certification name."; return; }
+      const subject = `CertStack request: ${name}`;
+      const body = `Please add this certification to CertStack:\n\n${name}\n\n${note ? "Notes: " + note + "\n\n" : ""}(Sent from CertStack)`;
+      window.location.href = `mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      view.innerHTML = `<div class="panel" style="text-align:center"><div class="tag">Thanks!</div>
+        <p>Your email app should open with the request filled in. Just tap Send.</p>
+        <p class="muted">If it didn't open, email <b>${esc(REQUEST_EMAIL)}</b> with the certification name.</p></div>
+        <div class="btns"><button class="btn" id="home">Home</button></div>`;
+      document.getElementById("home").onclick = home;
+    };
   }
 
   function emptyView(msg){

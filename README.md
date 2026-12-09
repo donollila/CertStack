@@ -25,3 +25,7 @@ The app counts how many times it's been opened. On the 5th open, and every 10 op
 ## Ideas for later
 
 - Ads: an app-open ad in a free version, only in the store builds. Not built yet.
+
+## Request a certification
+
+The home screen has a "Request a certification" button. It opens the person's email app with a filled-in request. Set the address in `REQUEST_EMAIL` near the top of the script in `index.html`. While it's empty, the button stays hidden.
