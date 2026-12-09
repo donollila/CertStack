@@ -13420,5 +13420,1659 @@ window.CERTS = [
     "src": "CertStack practice set"
    }
   ]
+ },
+ {
+  "id": "servicenow-csa",
+  "vendor": "ServiceNow",
+  "name": "Certified System Administrator (CSA)",
+  "full": "ServiceNow Certified System Administrator",
+  "examQuestions": 60,
+  "examMinutes": 90,
+  "passPct": 70,
+  "outline": "current exam guide",
+  "sections": [
+   {
+    "id": "nav",
+    "name": "Platform Overview and Navigation",
+    "weight": 7
+   },
+   {
+    "id": "inst",
+    "name": "Instance Configuration",
+    "weight": 11
+   },
+   {
+    "id": "collab",
+    "name": "Configuring Applications for Collaboration",
+    "weight": 20
+   },
+   {
+    "id": "self",
+    "name": "Self-Service and Process Automation",
+    "weight": 20
+   },
+   {
+    "id": "db",
+    "name": "Database Management and Platform Security",
+    "weight": 30
+   },
+   {
+    "id": "data",
+    "name": "Data Migration and Integration",
+    "weight": 12
+   }
+  ],
+  "questions": [
+   {
+    "id": "servicenow-csa-001",
+    "s": "nav",
+    "q": "A user wants to quickly find the Incident module without scrolling through the menu. What should they use?",
+    "o": [
+     "The filter navigator in the All menu (type 'incident')",
+     "A UI policy",
+     "An access control rule",
+     "The form header"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Typing in the filter navigator narrows the application menu to matching applications and modules.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-002",
+    "s": "nav",
+    "q": "A user opens the same list of P1 incidents several times a day. How can they reach it in one click?",
+    "o": [
+     "Write a business rule",
+     "Create an update set",
+     "Add it to Favorites",
+     "Create a new table"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Favorites save frequently used modules, lists and records for quick access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-003",
+    "s": "nav",
+    "q": "What is the difference between a list and a form in ServiceNow?",
+    "o": [
+     "A list edits table structure; a form deletes records",
+     "Forms only show reports",
+     "They are the same",
+     "A list shows many records from a table; a form shows one record's fields"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Lists display multiple records in rows. Forms display and edit a single record.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-004",
+    "s": "nav",
+    "q": "A user filters a list several times and wants to go back to an earlier filter step. What helps?",
+    "o": [
+     "The form context menu",
+     "The breadcrumbs above the list",
+     "The update set picker",
+     "Impersonation"
+    ],
+    "a": [
+     1
+    ],
+    "e": "List breadcrumbs show each filter condition, and clicking one returns to that point.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-005",
+    "s": "nav",
+    "q": "Which tool lets a user build list filters by choosing fields, operators and values without writing queries?",
+    "o": [
+     "Script includes",
+     "The condition builder",
+     "The schema map",
+     "Transform maps"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The condition builder creates filters with AND/OR conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-006",
+    "s": "nav",
+    "q": "A user wants to add the Assignment group column to their own incident list view only. What should they do?",
+    "o": [
+     "Configure the list layout for everyone",
+     "Personalize the list columns (gear icon)",
+     "Create a new table",
+     "Modify the dictionary"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Personalizing a list changes it only for that user. Configuring the list layout changes it for everyone.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-007",
+    "s": "nav",
+    "q": "Which TWO are ways to see recently visited records in the platform?",
+    "o": [
+     "The History menu",
+     "The Data Sources module",
+     "Using the back navigation in the browser within the platform",
+     "The Plugins page"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "The History menu lists recently viewed records and lists, and browser navigation also returns to previous pages.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-008",
+    "s": "inst",
+    "q": "An admin needs to add a feature that's delivered separately from the base platform. How is it usually enabled?",
+    "o": [
+     "Write a business rule",
+     "Activate the plugin (or install the app from the ServiceNow Store)",
+     "Edit the instance URL",
+     "Create a new table"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Plugins and Store apps add features to an instance.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-009",
+    "s": "inst",
+    "q": "The company wants its logo, colors and banner text on the instance. Where should the admin start?",
+    "o": [
+     "Update set previewer",
+     "Transform maps",
+     "Access control rules",
+     "The instance branding / theme settings (for example System Properties > Basic Configuration or Theme Builder)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Branding settings let admins set the logo, colors and page header.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-010",
+    "s": "inst",
+    "q": "An admin wants to test what a service desk agent sees without knowing their password. What feature helps?",
+    "o": [
+     "Flow Designer",
+     "Import sets",
+     "Elevate role",
+     "Impersonate User"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Impersonation lets admins see the instance as another user, which helps test roles and access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-011",
+    "s": "inst",
+    "q": "Where can an admin change platform-wide behavior settings, such as the default date format or session timeout?",
+    "o": [
+     "Catalog items",
+     "Client scripts",
+     "Knowledge bases",
+     "System properties"
+    ],
+    "a": [
+     3
+    ],
+    "e": "System properties control many instance-wide settings.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-012",
+    "s": "inst",
+    "q": "Which TWO factors affect a user's date and time display in ServiceNow?",
+    "o": [
+     "The user's time zone setting",
+     "The system's default time zone and date format properties",
+     "The incident priority",
+     "The CMDB class"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "User preferences and system localization properties determine how dates and times appear.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-013",
+    "s": "inst",
+    "q": "A team is building a new custom app and wants its configuration separated from other apps. What should they use?",
+    "o": [
+     "A scoped application",
+     "A UI policy",
+     "The global scope for everything",
+     "An update set only"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Scoped applications isolate an app's tables, scripts and configuration with a namespace.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-014",
+    "s": "inst",
+    "q": "An admin wants to check the instance for configuration issues and best-practice violations. Which tool helps?",
+    "o": [
+     "Instance Scan",
+     "Visual Task Board",
+     "Import Set Table",
+     "Service Catalog"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Instance Scan runs checks against the instance to find issues and deviations from best practice.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-015",
+    "s": "inst",
+    "q": "How can an admin see which version (family release) the instance is running?",
+    "o": [
+     "Look at an incident form",
+     "Check the user's profile picture",
+     "Open a catalog item",
+     "Check the system stats or System Diagnostics pages"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Stats and diagnostics pages show the build and release information.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-016",
+    "s": "inst",
+    "q": "Users in Germany should see the interface in German. What must be in place?",
+    "o": [
+     "An ACL",
+     "A transform map",
+     "A new table",
+     "The language plugin activated and the user's language preference set"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Activating a language plugin and setting the user's language enables translated labels.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-017",
+    "s": "inst",
+    "q": "What does the admin role give a user?",
+    "o": [
+     "No access",
+     "Only read access to incidents",
+     "Only catalog ordering",
+     "Broad access to configure and administer the instance (with some security changes needing elevation)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Admins can configure most of the platform. Some security tasks require elevating to security_admin.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-018",
+    "s": "inst",
+    "q": "An admin wants to change access control rules. What is usually needed first?",
+    "o": [
+     "Elevate to the security_admin role",
+     "Impersonate an ITIL user",
+     "Commit an update set",
+     "Activate a plugin"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Changing ACLs requires the elevated security_admin role, which an admin activates for the session.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-019",
+    "s": "collab",
+    "q": "Agents should be emailed when an incident is assigned to their group. What should the admin configure?",
+    "o": [
+     "A catalog variable",
+     "A notification with 'when to send', 'who will receive' and 'what it will contain'",
+     "A transform map",
+     "An ACL"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Email notifications are defined by when they send, who receives them, and their content.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-020",
+    "s": "collab",
+    "q": "Several notifications need the same branded header and footer. What should be used?",
+    "o": [
+     "Data policies",
+     "Import sets",
+     "Client scripts",
+     "Email layouts (or a shared email template)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Email layouts and templates keep formatting consistent across notifications.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-021",
+    "s": "collab",
+    "q": "A notification should only go out when the incident Priority is 1 - Critical. Where is this set?",
+    "o": [
+     "In the CMDB",
+     "In a transform map",
+     "In the notification's 'When to send' conditions",
+     "In the user's profile"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Conditions in 'When to send' control which records trigger the notification.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-022",
+    "s": "collab",
+    "q": "An admin wants a field on the Incident form to become mandatory when State is Resolved, with no scripting. What should they use?",
+    "o": [
+     "A script include",
+     "A business rule",
+     "A transform map",
+     "A UI policy"
+    ],
+    "a": [
+     3
+    ],
+    "e": "UI policies make fields mandatory, visible or read-only on forms based on conditions, without code.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-023",
+    "s": "collab",
+    "q": "What is the main difference between a UI policy and a data policy?",
+    "o": [
+     "UI policies apply on forms in the browser; data policies are enforced on the server for all data sources, such as imports and web services",
+     "UI policies run on imports",
+     "Data policies only change colors",
+     "They are identical"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Data policies enforce mandatory or read-only rules no matter how data comes in. UI policies only apply in forms.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-024",
+    "s": "collab",
+    "q": "The admin needs to rearrange fields and add a section to the Incident form for everyone. What should they use?",
+    "o": [
+     "Impersonation",
+     "An update set preview",
+     "Form Layout or Form Designer",
+     "Personalize list columns"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Form Layout and Form Designer configure form fields and sections for all users of that view.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-025",
+    "s": "collab",
+    "q": "Different teams need different sets of fields on the Incident form. What should be used?",
+    "o": [
+     "Separate instances",
+     "Form views",
+     "Transform maps",
+     "Separate tables"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Views let the same table show different form and list layouts for different purposes.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-026",
+    "s": "collab",
+    "q": "A knowledge base should only be readable by HR staff. How is this controlled?",
+    "o": [
+     "User criteria on the knowledge base (Can Read)",
+     "A system property for colors",
+     "An import set",
+     "A UI policy"
+    ],
+    "a": [
+     0
+    ],
+    "e": "User criteria define who can read or contribute to knowledge bases and articles.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-027",
+    "s": "collab",
+    "q": "Knowledge articles should be reviewed and approved before publishing. What controls this?",
+    "o": [
+     "The CMDB",
+     "The knowledge base's publish workflow",
+     "A transform map",
+     "The Service Catalog"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Knowledge bases use publish (and retire) workflows, which can include approvals.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-028",
+    "s": "collab",
+    "q": "A manager wants a chart of open incidents by assignment group on their homepage. What should be created?",
+    "o": [
+     "A report added to a dashboard",
+     "A business rule",
+     "A new table",
+     "An update set"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Reports visualize data and can be added to dashboards.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-029",
+    "s": "collab",
+    "q": "Who can see a report that the creator has shared with a specific group?",
+    "o": [
+     "Members of that group (subject to their data access)",
+     "Nobody",
+     "Everyone on the internet",
+     "Only admins"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Reports can be shared with users, groups or roles. Viewers still only see data they're allowed to access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-030",
+    "s": "collab",
+    "q": "A team wants a drag-and-drop board of tasks in columns (To Do, Doing, Done). Which feature fits?",
+    "o": [
+     "Data policies",
+     "Schema map",
+     "Transform maps",
+     "Visual Task Boards"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Visual Task Boards show tasks as cards in lanes for collaboration.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-031",
+    "s": "collab",
+    "q": "Agents often fill in the same field values for common incidents. How can this be made faster?",
+    "o": [
+     "Create a new table",
+     "Write ACLs",
+     "Use import sets",
+     "Create templates that fill fields automatically"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Templates populate fields on forms with predefined values.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-032",
+    "s": "collab",
+    "q": "Which TWO are ways to send a notification to a dynamic recipient, such as the caller of an incident?",
+    "o": [
+     "Event parameters (such as parm1) from an event-triggered notification",
+     "A catalog variable set",
+     "Users/Groups in fields (select the Caller field)",
+     "A hard-coded list of all employees"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "Notifications can send to users in record fields or to recipients passed in event parameters.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-033",
+    "s": "collab",
+    "q": "An admin wants users to be able to subscribe to notifications they care about. What supports this?",
+    "o": [
+     "Subscribable notifications that users manage in their notification preferences",
+     "Transform maps",
+     "ACL scripts",
+     "Data sources"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Users can manage subscriptions to subscribable notifications in their preferences.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-034",
+    "s": "collab",
+    "q": "What is the purpose of the activity stream / work notes on a task form?",
+    "o": [
+     "Recording communication and updates on the record over time",
+     "Granting roles",
+     "Importing data",
+     "Changing table schema"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Work notes (internal) and additional comments (customer-visible) track collaboration on the record.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-035",
+    "s": "collab",
+    "q": "An agent needs to share an internal note that the requester must NOT see. Which field should they use?",
+    "o": [
+     "Additional comments (customer visible)",
+     "Short description",
+     "Work notes",
+     "Description"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Work notes are internal. Additional comments are visible to the requester.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-036",
+    "s": "collab",
+    "q": "A list should show values in a column grouped and counted, such as incidents per category. What is quickest?",
+    "o": [
+     "Create a new table",
+     "Write a script include",
+     "Use Group By on the list column",
+     "Create an update set"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Lists can be grouped by a column, showing counts for each value.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-037",
+    "s": "collab",
+    "q": "Which TWO are capabilities of Performance Analytics compared with standard reports?",
+    "o": [
+     "Tracking indicators (KPIs) over time with scheduled data collection",
+     "Importing CSV files into tables",
+     "Showing trends and targets",
+     "Granting roles to users"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "Performance Analytics collects KPI scores over time so you can see trends, targets and breakdowns.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-038",
+    "s": "collab",
+    "q": "A form field should appear only when Category is Hardware, set without code. Which tool fits?",
+    "o": [
+     "A UI policy with a condition on Category",
+     "A transform map",
+     "An import set",
+     "A data source"
+    ],
+    "a": [
+     0
+    ],
+    "e": "UI policies can show or hide fields based on conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-039",
+    "s": "self",
+    "q": "Employees should request a new laptop through a form in the portal. What should the admin create?",
+    "o": [
+     "A new table only",
+     "A transform map",
+     "A catalog item with variables",
+     "An ACL"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Catalog items let users request goods and services through forms with variables.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-040",
+    "s": "self",
+    "q": "A portal form should create an Incident record (not a request) when submitted. What should be used?",
+    "o": [
+     "A record producer",
+     "An order guide",
+     "A catalog item that creates a requested item",
+     "A data policy"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Record producers create records in a table, such as Incident, from a catalog form.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-041",
+    "s": "self",
+    "q": "Several catalog items share the same 'Delivery location' questions. How can they be reused?",
+    "o": [
+     "A transform map",
+     "A variable set",
+     "A business rule",
+     "A new table"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Variable sets group variables so they can be reused across catalog items.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-042",
+    "s": "self",
+    "q": "New hires need a laptop, phone and accounts ordered together through one guided request. What should be used?",
+    "o": [
+     "A single variable",
+     "An ACL",
+     "An order guide",
+     "A data source"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Order guides collect information once and order several related catalog items.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-043",
+    "s": "self",
+    "q": "When a catalog request is submitted, which records are typically created?",
+    "o": [
+     "A Request (REQ), Requested Item(s) (RITM), and Catalog Tasks (SCTASK)",
+     "Only a Change",
+     "Only an Incident",
+     "A Problem record"
+    ],
+    "a": [
+     0
+    ],
+    "e": "A request contains requested items, which are fulfilled through catalog tasks.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-044",
+    "s": "self",
+    "q": "A catalog variable should be hidden unless the user selects 'Other'. What should be configured?",
+    "o": [
+     "A catalog UI policy",
+     "A business rule",
+     "A knowledge base",
+     "A transform map"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Catalog UI policies show, hide, or make variables mandatory based on conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-045",
+    "s": "self",
+    "q": "Which no-code tool is used to build automated processes such as approvals and notifications in ServiceNow?",
+    "o": [
+     "Schema map",
+     "Transform maps",
+     "List personalization",
+     "Flow Designer (Workflow Studio)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Flow Designer (Workflow Studio) builds flows from triggers and actions without code.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-046",
+    "s": "self",
+    "q": "What are the two main parts of a flow in Flow Designer?",
+    "o": [
+     "A source and a coalesce field",
+     "A role and a group",
+     "A trigger and actions (steps)",
+     "A table and a field"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Flows start with a trigger (such as record created) and then run actions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-047",
+    "s": "self",
+    "q": "Several flows need the same approval steps. How can they be reused?",
+    "o": [
+     "Build a subflow and call it from each flow",
+     "Use a UI policy",
+     "Use an import set",
+     "Copy the steps into each flow"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Subflows are reusable sequences of actions called from other flows.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-048",
+    "s": "self",
+    "q": "A request over $5,000 must be approved by the requester's manager before fulfillment. What should the flow include?",
+    "o": [
+     "An Ask for Approval action",
+     "An ACL",
+     "A data source",
+     "A transform map"
+    ],
+    "a": [
+     0
+    ],
+    "e": "The Ask for Approval action sends approvals and waits for the outcome.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-049",
+    "s": "self",
+    "q": "Priority 1 incidents must be resolved within 4 hours, with tracking and breach warnings. What should be configured?",
+    "o": [
+     "An SLA definition",
+     "A UI policy",
+     "A variable set",
+     "A knowledge base"
+    ],
+    "a": [
+     0
+    ],
+    "e": "SLA definitions set start, pause and stop conditions and a duration, and track breaches.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-050",
+    "s": "self",
+    "q": "Which TWO conditions are part of an SLA definition?",
+    "o": [
+     "Stop condition",
+     "Start condition",
+     "Import condition",
+     "Coalesce condition"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "SLAs have start, pause, stop (and reset) conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-051",
+    "s": "self",
+    "q": "New incidents with Category 'Network' should be assigned to the Network group automatically. What is a simple, no-code option?",
+    "o": [
+     "A UI policy",
+     "A transform map",
+     "An assignment rule (or assignment data lookup)",
+     "An ACL"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Assignment rules and data lookup rules set assignment fields based on conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-052",
+    "s": "self",
+    "q": "Users want a chatbot in the portal that answers common questions and creates incidents. What fits?",
+    "o": [
+     "Transform maps",
+     "Schema map",
+     "Import sets",
+     "Virtual Agent"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Virtual Agent provides conversational self-service and can create records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-053",
+    "s": "self",
+    "q": "Where do employees typically browse catalog items, search knowledge and check their requests?",
+    "o": [
+     "The System Logs",
+     "The Schema Map",
+     "The Update Set list",
+     "The Service Portal or Employee Center"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Portals give users a self-service experience.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-054",
+    "s": "self",
+    "q": "Who can see a particular catalog item in the portal is controlled by what?",
+    "o": [
+     "Email layouts",
+     "User criteria (Available for / Not available for)",
+     "Data sources",
+     "Transform maps"
+    ],
+    "a": [
+     1
+    ],
+    "e": "User criteria on catalog items and categories control availability.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-055",
+    "s": "self",
+    "q": "An admin wants to see each step a flow ran and where it failed. Where should they look?",
+    "o": [
+     "The user's profile",
+     "The flow execution details (execution log)",
+     "The theme settings",
+     "The Schema Map"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Flow execution details show each action, its inputs and outputs, and errors.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-056",
+    "s": "self",
+    "q": "Which TWO are triggers available for flows?",
+    "o": [
+     "Record created or updated",
+     "Scheduled (daily, weekly, etc.)",
+     "Changing a theme color",
+     "Clicking a list column header"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "Flows can start from record changes, schedules, and other triggers such as service catalog requests.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-057",
+    "s": "self",
+    "q": "What is the benefit of using the Service Catalog over email requests?",
+    "o": [
+     "It removes all approvals",
+     "Structured information, consistent fulfillment and trackable requests",
+     "It changes table schemas",
+     "It deletes old records"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Catalog forms capture the right data and drive repeatable fulfillment.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-058",
+    "s": "self",
+    "q": "A catalog item should show a different price depending on the selected options. What makes this possible?",
+    "o": [
+     "A data source",
+     "An ACL",
+     "Pricing set on variable choices (price and recurring price)",
+     "A transform map"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Variables such as select boxes can have prices that adjust the item's total.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-059",
+    "s": "db",
+    "q": "The Incident, Problem and Change tables share fields like Number, State and Assigned to. Why?",
+    "o": [
+     "They are views of the CMDB",
+     "They share one form",
+     "They are copies of each other",
+     "They extend the Task table and inherit its fields"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Child tables inherit fields from parent tables. Incident, Problem and Change extend Task.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-060",
+    "s": "db",
+    "q": "Where can an admin see a table's parent tables, child tables and reference relationships visually?",
+    "o": [
+     "The list view",
+     "The portal",
+     "The Schema Map",
+     "Flow Designer"
+    ],
+    "a": [
+     2
+    ],
+    "e": "The Schema Map shows table relationships, including extensions and references.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-061",
+    "s": "db",
+    "q": "What does a reference field do?",
+    "o": [
+     "Stores a calculated number",
+     "Stores a long block of text",
+     "Stores a link to a record in another table",
+     "Stores an image only"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Reference fields point to a record in another table, such as Caller to sys_user.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-062",
+    "s": "db",
+    "q": "In a report on Incident, how can an admin show the Caller's Department?",
+    "o": [
+     "Use a transform map",
+     "Create a new Department field on Incident",
+     "Use an ACL",
+     "Dot-walk through the Caller reference to Department"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Dot-walking follows reference fields to fields on related records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-063",
+    "s": "db",
+    "q": "Which table stores user records?",
+    "o": [
+     "cmdb_ci",
+     "sys_user",
+     "incident",
+     "sys_db_object"
+    ],
+    "a": [
+     1
+    ],
+    "e": "User records live in the sys_user table.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-064",
+    "s": "db",
+    "q": "Where are the properties of a field, such as its type, max length and default value, defined?",
+    "o": [
+     "The user's preferences",
+     "The email layout",
+     "The form layout",
+     "The dictionary entry for the field"
+    ],
+    "a": [
+     3
+    ],
+    "e": "The system dictionary defines each table's fields and their properties.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-065",
+    "s": "db",
+    "q": "What is the Configuration Management Database (CMDB)?",
+    "o": [
+     "A backup of the instance",
+     "A database of configuration items (CIs) and their relationships",
+     "A table of email templates",
+     "A list of users only"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The CMDB stores CIs such as servers and applications, and how they relate.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-066",
+    "s": "db",
+    "q": "Why are CI relationships in the CMDB valuable?",
+    "o": [
+     "They grant roles",
+     "They import data",
+     "They show dependencies, helping assess the impact of outages and changes",
+     "They change form colors"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Relationships like 'Runs on' or 'Depends on' show how CIs depend on each other.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-067",
+    "s": "db",
+    "q": "A Linux server CI is stored in a class that extends the Server class, which extends Computer. What does it inherit?",
+    "o": [
+     "Nothing",
+     "Fields from its parent classes",
+     "Its parent's records",
+     "Only the name field"
+    ],
+    "a": [
+     1
+    ],
+    "e": "CMDB classes are tables that extend parent classes and inherit their fields.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-068",
+    "s": "db",
+    "q": "How should roles be assigned to users as a best practice?",
+    "o": [
+     "Assign roles to groups, and add users to groups",
+     "Give everyone admin",
+     "Assign every role directly to each user",
+     "Use transform maps"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Assigning roles to groups simplifies administration as people join or leave teams.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-069",
+    "s": "db",
+    "q": "A user is added to a group that has the itil role. What happens?",
+    "o": [
+     "The user inherits the itil role through the group",
+     "Nothing until the user logs out forever",
+     "The user is removed from other groups",
+     "The group is deleted"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Users inherit the roles assigned to their groups.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-070",
+    "s": "db",
+    "q": "What do Access Control List (ACL) rules control?",
+    "o": [
+     "Catalog prices",
+     "Form colors",
+     "Email layouts",
+     "Who can read, write, create or delete records and fields"
+    ],
+    "a": [
+     3
+    ],
+    "e": "ACLs secure data by defining which operations are allowed on tables and fields.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-071",
+    "s": "db",
+    "q": "For a user to read a field, which ACLs must they pass?",
+    "o": [
+     "Only the UI policy",
+     "No ACLs are needed",
+     "Only the field ACL",
+     "Both the table-level ACL and the field-level ACL"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Users must pass the table ACL and then the field ACL for that operation.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-072",
+    "s": "db",
+    "q": "Which TWO can an ACL rule check to decide access?",
+    "o": [
+     "The browser's language",
+     "A condition on the record",
+     "Required roles",
+     "The user's screen size"
+    ],
+    "a": [
+     1,
+     2
+    ],
+    "e": "ACLs can require roles, evaluate conditions, and run a script; all must pass.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-073",
+    "s": "db",
+    "q": "Which ACL is more specific: incident.* or incident.short_description?",
+    "o": [
+     "Neither applies to fields",
+     "incident.short_description, which applies to that one field",
+     "incident.*",
+     "They're the same"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Field-specific ACLs are checked before wildcard field ACLs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-074",
+    "s": "db",
+    "q": "A user can see an incident list but gets no records. What is a likely cause?",
+    "o": [
+     "The list is too long",
+     "Their time zone is wrong",
+     "The theme is wrong",
+     "A read ACL (or query business rule) restricts which records they can see"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Security rules can let users open a table but return no records they're allowed to read.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-075",
+    "s": "db",
+    "q": "Which statement about the security_admin role is true?",
+    "o": [
+     "Every user has it by default",
+     "It's an elevated role used to change security settings like ACLs, and must be activated per session",
+     "It only allows ordering from the catalog",
+     "It's needed to read incidents"
+    ],
+    "a": [
+     1
+    ],
+    "e": "security_admin is elevated: admins must elevate to use it.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-076",
+    "s": "db",
+    "q": "A field must never be left empty, whether records are created through a form, import or API. What should be used?",
+    "o": [
+     "A client script only",
+     "A UI policy only",
+     "A template",
+     "A data policy (or making the field mandatory in the dictionary)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Data policies and dictionary settings enforce rules on the server for all data sources.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-077",
+    "s": "db",
+    "q": "Which statement about business rules is true?",
+    "o": [
+     "They define email layouts",
+     "They are server-side scripts that run when records are queried, inserted, updated or deleted",
+     "They are used only in imports",
+     "They run only in the browser"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Business rules run on the server at points such as before or after a database operation.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-078",
+    "s": "db",
+    "q": "Which runs in the user's browser: a client script or a business rule?",
+    "o": [
+     "Both run only on the server",
+     "Neither",
+     "A business rule",
+     "A client script"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Client scripts run in the browser on forms. Business rules run on the server.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-079",
+    "s": "db",
+    "q": "A new custom table should automatically get fields like Number, State and Assignment group. What should it extend?",
+    "o": [
+     "The Task table",
+     "No table",
+     "The CMDB CI table",
+     "The sys_user table"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Extending Task gives task-related fields and features such as assignment and SLAs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-080",
+    "s": "db",
+    "q": "Which TWO fields are created automatically on every new table?",
+    "o": [
+     "sys_created_on",
+     "priority",
+     "sys_id",
+     "assignment_group"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "System fields such as sys_id, sys_created_on, sys_created_by, sys_updated_on and sys_updated_by exist on all tables.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-081",
+    "s": "db",
+    "q": "What is a sys_id?",
+    "o": [
+     "A unique 32-character identifier for every record",
+     "A table label",
+     "A role name",
+     "A user's login name"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Every record has a unique sys_id.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-082",
+    "s": "db",
+    "q": "An admin wants to restrict which groups can be chosen in a reference field, such as only active groups. What should be used?",
+    "o": [
+     "A reference qualifier",
+     "A UI policy",
+     "A transform map",
+     "A data source"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Reference qualifiers filter the records available in a reference field.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-083",
+    "s": "db",
+    "q": "Users should only be able to choose from a fixed set of Category values. What field type fits?",
+    "o": [
+     "String",
+     "Choice",
+     "Journal",
+     "Reference to sys_user"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Choice fields offer a defined list of values.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-084",
+    "s": "db",
+    "q": "An admin wants to see who changed a record's Priority and when. Where should they look?",
+    "o": [
+     "The theme settings",
+     "The import log",
+     "The schema map",
+     "The record's history / audit (activity stream, History > List or Calendar)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Audited tables keep a history of field changes.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-085",
+    "s": "db",
+    "q": "Which TWO are good practices for securing data in ServiceNow?",
+    "o": [
+     "Turn off ACLs during busy periods",
+     "Grant the least privilege needed through roles and ACLs",
+     "Give everyone admin to avoid tickets",
+     "Review who has admin and elevated roles regularly"
+    ],
+    "a": [
+     1,
+     3
+    ],
+    "e": "Least privilege and regular access reviews reduce risk.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-086",
+    "s": "db",
+    "q": "Local login users should have stronger protection than a password alone. What should be enabled?",
+    "o": [
+     "Order guides",
+     "Variable sets",
+     "Visual Task Boards",
+     "Multi-factor authentication"
+    ],
+    "a": [
+     3
+    ],
+    "e": "MFA adds a second factor to local logins.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-087",
+    "s": "db",
+    "q": "A group needs to be part of a larger group so members inherit its roles. What feature supports this?",
+    "o": [
+     "Group hierarchy (parent groups) with role inheritance",
+     "A transform map",
+     "A knowledge base",
+     "A catalog item"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Groups can have parent groups; roles granted to a group are inherited by members of that group.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-088",
+    "s": "db",
+    "q": "What is the purpose of a 'before' business rule compared with an 'after' business rule?",
+    "o": [
+     "Before rules run in the browser",
+     "They are identical",
+     "Before rules can change the record before it's saved; after rules run once it's saved, often to update related records",
+     "After rules can't access the record"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Before rules adjust the current record before saving. After rules act on other records once the save is done.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-089",
+    "s": "data",
+    "q": "What is the general process for bringing spreadsheet data into a ServiceNow table?",
+    "o": [
+     "Paste it into the dictionary",
+     "Load the data into an import set table, then transform it into the target table with a transform map",
+     "Email it to the instance",
+     "Use a UI policy"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Data is first loaded to a staging import set table, then a transform map moves it to the target table.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-090",
+    "s": "data",
+    "q": "During an import, records should update existing users when the email matches, rather than creating duplicates. What should be set?",
+    "o": [
+     "Coalesce on the email field mapping",
+     "An ACL",
+     "A UI policy",
+     "A reference qualifier"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Coalesce fields act as unique keys: a match updates the existing record, otherwise a new one is inserted.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-091",
+    "s": "data",
+    "q": "What happens when no field in a transform map is set to coalesce?",
+    "o": [
+     "Rows are deleted",
+     "Nothing is imported",
+     "Every row updates the same record",
+     "Every imported row creates a new record"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Without coalesce, the transform inserts all rows as new records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-092",
+    "s": "data",
+    "q": "Where does the import process define where the data comes from, such as a file or a JDBC database?",
+    "o": [
+     "An email layout",
+     "A data source",
+     "A UI policy",
+     "A knowledge base"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Data sources describe the source and format of data to import.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-093",
+    "s": "data",
+    "q": "An admin built new forms and business rules in a development instance and needs to move them to test. What is commonly used?",
+    "o": [
+     "Update sets",
+     "Transform maps",
+     "Data sources",
+     "Import sets"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Update sets capture configuration changes so they can be moved between instances.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-094",
+    "s": "data",
+    "q": "Which statement about update sets is true?",
+    "o": [
+     "They capture all incident records",
+     "They move users between instances automatically",
+     "They capture configuration changes, not regular data records",
+     "They replace ACLs"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Update sets track customizations. Data such as incidents is moved with other methods.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-095",
+    "s": "data",
+    "q": "What are the main steps to bring an update set into a target instance?",
+    "o": [
+     "Retrieve (or import XML), preview, resolve problems, then commit",
+     "Delete, rename, export",
+     "Coalesce, map, run",
+     "Impersonate, elevate, transform"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Retrieved update sets are previewed for conflicts and then committed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-096",
+    "s": "data",
+    "q": "When previewing an update set, a conflict is reported. What should the admin do?",
+    "o": [
+     "Ignore it and commit",
+     "Review each problem and accept or skip the update as appropriate before committing",
+     "Re-import all data",
+     "Delete the instance"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Preview problems must be resolved, accepting or skipping changes, before committing.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-097",
+    "s": "data",
+    "q": "An import needs to change source values, such as converting 'Y' to true, before saving them. Where can this happen?",
+    "o": [
+     "In the transform map, using field map scripts or transform scripts",
+     "In a knowledge base",
+     "In a UI policy",
+     "In the schema map"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Transform scripts and field map scripts adjust data during the transform.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-098",
+    "s": "data",
+    "q": "Which TWO are common ways to integrate ServiceNow with other systems?",
+    "o": [
+     "Email layouts",
+     "Visual Task Boards",
+     "IntegrationHub spokes in Flow Designer",
+     "REST APIs (such as the Table API)"
+    ],
+    "a": [
+     2,
+     3
+    ],
+    "e": "REST APIs and IntegrationHub spokes connect ServiceNow to other applications.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-099",
+    "s": "data",
+    "q": "An import ran but some rows were skipped or errored. Where can the admin see why?",
+    "o": [
+     "The user's favorites",
+     "The schema map",
+     "The theme settings",
+     "The import set run / transform history and import logs"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Import set runs and logs show inserted, updated, skipped and errored rows.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "servicenow-csa-100",
+    "s": "data",
+    "q": "Why load data into an import set table before the target table?",
+    "o": [
+     "It provides a staging area to review and transform data before it affects real records",
+     "It's faster to skip transformation",
+     "It makes data public",
+     "It replaces update sets"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Staging lets data be mapped, cleaned and validated before it reaches the target table.",
+    "src": "CertStack practice set"
+   }
+  ]
  }
 ];
