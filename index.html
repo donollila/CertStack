@@ -348,6 +348,28 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
   setCert(pick.value);
   home();
 
+  // ---------- rate this app ----------
+  // Counts app opens. Asks for a rating on the 5th open, then every 10 opens after (15, 25, 35...).
+  // Only runs inside the App Store / Google Play builds, which need an in-app review plugin
+  // (for example @capacitor-community/in-app-review). On the website it only counts opens.
+  // Apple and Google decide whether the review box actually appears and limit how often
+  // (Apple: at most 3 times a year), so some of these requests will show nothing.
+  const RATE_FIRST = 5, RATE_EVERY = 10;
+  store.opens = (store.opens || 0) + 1; save();
+  function shouldAskForRating(n){ return n === RATE_FIRST || (n > RATE_FIRST && (n - RATE_FIRST) % RATE_EVERY === 0); }
+  function askForRating(){
+    try {
+      const cap = window.Capacitor;
+      if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+      const review = cap.Plugins && cap.Plugins.InAppReview;
+      if (review && review.requestReview) review.requestReview().catch(() => {});
+    } catch(e) {}
+  }
+  if (shouldAskForRating(store.opens)) setTimeout(askForRating, 2000);
+
+  // ---------- ads (not built yet) ----------
+  // Idea for later: an app-open ad in the free version, only in the store builds.
+
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }

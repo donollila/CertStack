@@ -17,3 +17,11 @@ It's a single-page web app (no build step) that runs from GitHub Pages and insta
 Add an object to `CERTS` in `certs.js` with its `sections` (name and exam weight) and `questions`. Each question has a section id `s`, the question `q`, four options `o`, the index of the correct option `a` (0 = A), and an explanation `e`. The same questions are kept in the "Salesforce Certifications" Google Sheet, one tab per certification.
 
 Progress (mastered cards, missed questions, quiz scores) is saved on the device.
+
+## Rating prompt
+
+The app counts how many times it's been opened. On the 5th open, and every 10 opens after that (15, 25, 35...), it asks for a rating. This only happens in the App Store and Google Play versions, using an in-app review plugin such as `@capacitor-community/in-app-review`. The website just counts opens. Apple and Google decide whether the review box actually shows, and Apple shows it at most 3 times a year.
+
+## Ideas for later
+
+- Ads: an app-open ad in a free version, only in the store builds. Not built yet.
