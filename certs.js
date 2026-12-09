@@ -1,9 +1,14 @@
 // Question banks. One entry per certification.
 // a = list of correct option indexes (0 = A). Questions with two correct answers have two indexes.
 // src = where the question came from. Questions from Chris Brand's study guides are shared with his permission.
+// Companies shown in the "Choose what to study" screen, in this order.
+// A company with no certifications yet still shows, with a link to request one.
+window.VENDORS = ["Salesforce", "ServiceNow", "Workday", "Oracle PeopleSoft"];
+
 window.CERTS = [
  {
   "id": "agentforce-specialist",
+  "vendor": "Salesforce",
   "name": "Agentforce Specialist",
   "full": "Salesforce Certified Agentforce Specialist",
   "examQuestions": 60,
@@ -6164,6 +6169,7 @@ window.CERTS = [
  },
  {
   "id": "data-360-consultant",
+  "vendor": "Salesforce",
   "name": "Data 360 Consultant",
   "full": "Salesforce Certified Data 360 Consultant",
   "examQuestions": 60,

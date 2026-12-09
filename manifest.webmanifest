@@ -1,7 +1,7 @@
 {
   "name": "CertStack",
   "short_name": "CertStack",
-  "description": "Flashcards and practice quizzes for Salesforce certifications.",
+  "description": "Flashcards and practice quizzes for IT certifications: Salesforce and more.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

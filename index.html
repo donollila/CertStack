@@ -84,7 +84,7 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
 <div id="app">
   <header>
     <h1>Cert<span>Stack</span></h1>
-    <select id="certPick" aria-label="Certification"></select>
+    <button class="icon-btn" id="certBtn" aria-label="Choose what to study"></button>
   </header>
   <main id="view"></main>
   <footer>Practice questions written for study. They are not real exam questions.</footer>
@@ -97,7 +97,9 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
   const REQUEST_EMAIL = "support@donoholdings.com";
   const LETTERS = ["A","B","C","D","E"];
   const view = document.getElementById("view");
-  const pick = document.getElementById("certPick");
+  const certBtn = document.getElementById("certBtn");
+  const VENDORS = (window.VENDORS || []).slice();
+  CERTS.forEach(c => { if (!VENDORS.includes(c.vendor)) VENDORS.push(c.vendor); });
 
   // ---------- saved progress (per device) ----------
   function load(){
@@ -123,10 +125,34 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
   function pool(){ return cert.questions.filter(q => filter === "all" || q.s === filter); }
 
   // ---------- cert picker ----------
-  CERTS.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.name; pick.appendChild(o); });
-  pick.value = (store.lastCert && CERTS.some(c => c.id === store.lastCert)) ? store.lastCert : CERTS[0].id;
-  pick.onchange = () => { setCert(pick.value); home(); };
-  function setCert(id){ cert = CERTS.find(c => c.id === id); store.lastCert = id; filter = "all"; save(); }
+  function setCert(id){
+    cert = CERTS.find(c => c.id === id); store.lastCert = id; filter = "all"; save();
+    certBtn.innerHTML = `<span class="muted" style="font-size:12px;display:block;text-align:left">${esc(cert.vendor)}</span>${esc(cert.name)} ▾`;
+  }
+  certBtn.onclick = chooser;
+
+  // ---------- choose what to study (company, then certification) ----------
+  function chooser(){
+    const p0 = id => { const p = (store.progress||{})[id]; return p && p.mastered ? Object.keys(p.mastered).length : 0; };
+    const groups = VENDORS.map(v => {
+      const list = CERTS.filter(c => c.vendor === v);
+      const items = list.length ? list.map(c => `
+        <button class="opt" data-id="${esc(c.id)}" style="${c.id===cert.id?"border-color:var(--accent)":""}">
+          <span class="grow"><b style="display:inline;background:none;width:auto;height:auto;font-size:15px">${esc(c.name)}</b>
+          <span class="muted" style="display:block">${c.questions.length} questions · ${p0(c.id)} mastered</span></span>
+          ${c.id===cert.id?'<span style="color:var(--accent);font-weight:600">✓</span>':""}
+        </button>`).join("")
+        : `<div class="muted" style="padding:4px 2px">Nothing here yet. <a href="#" data-req="${esc(v)}" style="color:var(--accent)">Request ${/^[AEIOU]/i.test(v)?"an":"a"} ${esc(v)} certification</a></div>`;
+      return `<div class="panel"><div class="tag">${esc(v)}</div><div class="opts">${items}</div></div>`;
+    }).join("");
+    view.innerHTML = `<p class="q" style="margin:0 0 12px">Choose what to study</p>${groups}
+      <div class="btns">${REQUEST_EMAIL?`<button class="btn" id="goRequest">Request another certification</button>`:""}<button class="btn" id="home">Back</button></div>`;
+    view.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { setCert(b.dataset.id); home(); });
+    view.querySelectorAll("[data-req]").forEach(a => a.onclick = e => { e.preventDefault(); requestCert(a.dataset.req); });
+    if (REQUEST_EMAIL) document.getElementById("goRequest").onclick = () => requestCert();
+    document.getElementById("home").onclick = home;
+    window.scrollTo(0,0);
+  }
 
   // ---------- home ----------
   function home(){
@@ -178,7 +204,7 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
     document.getElementById("goQuiz").onclick = () => quiz(shuffle(pool()).slice(0, 10), "quiz");
     document.getElementById("goMock").onclick = () => quiz(mockExam(), "mock");
     document.getElementById("goMissed").onclick = () => quiz(shuffle(cert.questions.filter(q => p.missed[q.id])), "missed");
-    if (REQUEST_EMAIL) document.getElementById("goRequest").onclick = requestCert;
+    if (REQUEST_EMAIL) document.getElementById("goRequest").onclick = () => requestCert(cert.vendor);
     document.getElementById("reset").onclick = () => {
       if (confirmReset()) { delete store.progress[cert.id]; save(); home(); }
     };
@@ -333,38 +359,61 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
 
   // ---------- request a certification ----------
   // Opens the person's email app with a filled-in request. No server needed.
-  function requestCert(){
-    const have = CERTS.map(c => c.name);
-    const ideas = ["Platform Administrator","Advanced Administrator","Platform App Builder","Platform Developer","Platform Developer II",
+  // Suggestions only; people can type anything.
+  const REQUEST_IDEAS = {
+    "Salesforce": ["Platform Administrator","Advanced Administrator","Platform App Builder","Platform Developer","Platform Developer II",
       "AI Associate","Sales Cloud Consultant","Service Cloud Consultant","Experience Cloud Consultant","Field Service Consultant",
       "Marketing Cloud Engagement Consultant","Business Analyst","Data Architect","Sharing and Visibility Architect","Integration Architect",
-      "Development Lifecycle and Deployment Architect","Tableau Data Analyst","MuleSoft Developer"].filter(n => !have.includes(n));
+      "Development Lifecycle and Deployment Architect","Tableau Data Analyst","MuleSoft Developer"],
+    "ServiceNow": ["Certified System Administrator (CSA)","Certified Application Developer (CAD)","CIS - IT Service Management",
+      "CIS - HR Service Delivery","CIS - Customer Service Management","CIS - IT Operations Management","CIS - Discovery"],
+    "Workday": ["Workday HCM","Workday Financials","Workday Payroll","Workday Integrations","Workday Reporting","Workday Pro"],
+    "Oracle PeopleSoft": ["PeopleSoft HCM","PeopleSoft Financials","PeopleSoft Campus Solutions","PeopleSoft PeopleTools"]
+  };
+  function requestCert(vendor){
+    vendor = typeof vendor === "string" ? vendor : (cert && cert.vendor) || VENDORS[0];
+    const field = "width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-hi);color:var(--text);font:inherit";
     view.innerHTML = `
       <div class="panel">
         <div class="tag">Request a certification</div>
         <p class="q" style="font-size:16px;font-weight:500">Which certification should CertStack add next?</p>
-        <div class="muted" style="margin-bottom:10px">Already in the app: ${esc(have.join(", "))}</div>
+        <label class="muted" for="reqVendor">Company</label>
+        <select id="reqVendor" style="${field};max-width:none">
+          ${VENDORS.map(v => `<option${v===vendor?" selected":""}>${esc(v)}</option>`).join("")}<option value="__other">Other</option>
+        </select>
+        <input id="reqVendorOther" placeholder="Company name, e.g. AWS, Microsoft, SAP" autocomplete="off" style="${field};display:none">
+        <div id="reqHave" class="muted" style="margin:-4px 0 10px"></div>
         <label class="muted" for="reqCert">Certification</label>
-        <input id="reqCert" list="reqIdeas" placeholder="Start typing, e.g. Platform App Builder" autocomplete="off"
-          style="width:100%;margin:6px 0 12px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-hi);color:var(--text);font:inherit">
-        <datalist id="reqIdeas">${ideas.map(n => `<option value="${esc(n)}">`).join("")}</datalist>
+        <input id="reqCert" list="reqIdeas" placeholder="Start typing a certification name" autocomplete="off" style="${field}">
+        <datalist id="reqIdeas"></datalist>
         <label class="muted" for="reqNote">Anything else? (optional)</label>
-        <textarea id="reqNote" rows="3" placeholder="Exam date, topics you find hard, etc."
-          style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-hi);color:var(--text);font:inherit;resize:vertical"></textarea>
+        <textarea id="reqNote" rows="3" placeholder="Exam date, topics you find hard, etc." style="${field};margin-bottom:0;resize:vertical"></textarea>
         <div id="reqMsg" class="muted" style="margin-top:8px"></div>
       </div>
       <div class="btns two"><button class="btn" id="home">Cancel</button><button class="btn primary" id="send">Send request</button></div>`;
+    const sel = document.getElementById("reqVendor"), other = document.getElementById("reqVendorOther");
+    function refresh(){
+      const v = sel.value;
+      other.style.display = v === "__other" ? "block" : "none";
+      const have = CERTS.filter(c => c.vendor === v).map(c => c.name);
+      document.getElementById("reqHave").textContent = have.length ? "Already in the app: " + have.join(", ") : "";
+      document.getElementById("reqIdeas").innerHTML = (REQUEST_IDEAS[v] || []).filter(n => !have.includes(n)).map(n => `<option value="${esc(n)}">`).join("");
+    }
+    sel.onchange = refresh; refresh();
     document.getElementById("home").onclick = home;
     document.getElementById("send").onclick = () => {
+      const company = sel.value === "__other" ? other.value.trim() : sel.value;
       const name = document.getElementById("reqCert").value.trim();
       const note = document.getElementById("reqNote").value.trim();
-      if (!name) { document.getElementById("reqMsg").textContent = "Please enter a certification name."; return; }
-      const subject = `CertStack request: ${name}`;
-      const body = `Please add this certification to CertStack:\n\n${name}\n\n${note ? "Notes: " + note + "\n\n" : ""}(Sent from CertStack)`;
+      const msg = document.getElementById("reqMsg");
+      if (!company) { msg.textContent = "Please enter the company name."; return; }
+      if (!name) { msg.textContent = "Please enter a certification name."; return; }
+      const subject = `CertStack request: ${company} - ${name}`;
+      const body = `Please add this certification to CertStack:\n\nCompany: ${company}\nCertification: ${name}\n\n${note ? "Notes: " + note + "\n\n" : ""}(Sent from CertStack)`;
       window.location.href = `mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       view.innerHTML = `<div class="panel" style="text-align:center"><div class="tag">Thanks!</div>
         <p>Your email app should open with the request filled in. Just tap Send.</p>
-        <p class="muted">If it didn't open, email <b>${esc(REQUEST_EMAIL)}</b> with the certification name.</p></div>
+        <p class="muted">If it didn't open, email <b>${esc(REQUEST_EMAIL)}</b> with the company and certification name.</p></div>
         <div class="btns"><button class="btn" id="home">Home</button></div>`;
       document.getElementById("home").onclick = home;
     };
@@ -388,7 +437,7 @@ footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);fon
   }
   window.addEventListener("resize", sizeCard);
 
-  setCert(pick.value);
+  setCert((store.lastCert && CERTS.some(c => c.id === store.lastCert)) ? store.lastCert : CERTS[0].id);
   home();
 
   // ---------- rate this app ----------

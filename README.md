@@ -1,6 +1,6 @@
 # CertStack
 
-Flashcards and practice quizzes for Salesforce certifications (Agentforce Specialist, Data 360 Consultant). A DonO Holdings app. Most questions come from Chris Brand's study guides and are shared with his permission.
+Flashcards and practice quizzes for IT certifications. Today: Salesforce Agentforce Specialist and Data 360 Consultant. Planned: other companies such as ServiceNow, Workday and Oracle PeopleSoft. A DonO Holdings app. Most questions come from Chris Brand's study guides and are shared with his permission.
 
 It's a single-page web app (no build step) that runs from GitHub Pages and installs to the iPhone or Android home screen. The plan is to wrap it later for the App Store and Google Play, the same way as SoliTrio.
 
@@ -14,9 +14,13 @@ It's a single-page web app (no build step) that runs from GitHub Pages and insta
 
 ## Adding a certification
 
-Add an object to `CERTS` in `certs.js` with its `sections` (name and exam weight) and `questions`. Each question has a section id `s`, the question `q`, four options `o`, the index of the correct option `a` (0 = A), and an explanation `e`. The same questions are kept in the "Salesforce Certifications" Google Sheet, one tab per certification.
+Add an object to `CERTS` in `certs.js` with its `vendor` (the company, e.g. "ServiceNow"), its `sections` (name and exam weight) and `questions`. Each question has a section id `s`, the question `q`, four options `o`, the index of the correct option `a` (0 = A), and an explanation `e`. The same questions are kept in the "Salesforce Certifications" Google Sheet, one tab per certification.
 
 Progress (mastered cards, missed questions, quiz scores) is saved on the device.
+
+## Companies
+
+`VENDORS` in `certs.js` lists the companies on the "Choose what to study" screen, in order. A company with no certifications yet still shows, with a link to request one.
 
 ## Rating prompt
 
