@@ -1,0 +1,19 @@
+# CertStack
+
+Flashcards and practice quizzes for Salesforce certifications. A DonO Holdings app.
+
+It's a single-page web app (no build step) that runs from GitHub Pages and installs to the iPhone or Android home screen. The plan is to wrap it later for the App Store and Google Play, the same way as SoliTrio.
+
+## Files
+
+- `index.html`: the whole app (home, flashcards, quiz, results)
+- `certs.js`: the question banks, one entry per certification
+- `sw.js`: offline cache. Bump `CACHE` whenever you change a file.
+- `manifest.webmanifest`, `icon-*.png`: home-screen install
+- `store-icon-1024.png`: square icon for the app stores
+
+## Adding a certification
+
+Add an object to `CERTS` in `certs.js` with its `sections` (name and exam weight) and `questions`. Each question has a section id `s`, the question `q`, four options `o`, the index of the correct option `a` (0 = A), and an explanation `e`. The same questions are kept in the "Salesforce Certifications" Google Sheet, one tab per certification.
+
+Progress (mastered cards, missed questions, quiz scores) is saved on the device.

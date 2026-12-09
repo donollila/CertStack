@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CertStack">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>CertStack</title>
+<style>
+/* Layout: one column, max 640px. Home shows progress by exam section; Study shows flip cards; Quiz shows one question at a time with instant feedback. */
+:root{
+  --bg:#0f1c2e; --bg-hi:#17304d; --panel:#16263b; --panel-hi:#1d3150; --line:rgba(255,255,255,.12);
+  --text:#eef2f7; --muted:#9fb0c4; --accent:#3fb6c8; --accent-ink:#06222a; --good:#4cc38a; --bad:#ef6b6b; --warn:#e8b04b;
+  --r:14px; --f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{color:var(--text);font:16px/1.45 var(--f);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(120% 70% at 50% 0%,var(--bg-hi),var(--bg) 70%) fixed}
+#app{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header h1{font-size:20px;margin:0;letter-spacing:.2px;flex:1}
+header h1 span{color:var(--accent)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:60vw}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.muted{color:var(--muted);font-size:14px}
+.big{font-size:32px;font-weight:700;line-height:1}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;font-weight:600;font-size:16px;background:var(--panel-hi);border:1px solid var(--line);text-align:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:grid;gap:10px;margin:12px 0}
+.btns.two{grid-template-columns:1fr 1fr}
+.bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.sec{padding:10px 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0}
+.sec .row{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chip{padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.q{font-size:18px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;padding:12px;border-radius:12px;background:var(--panel-hi);border:1px solid var(--line);font-size:15px}
+.opt b{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:13px}
+.opt.right{border-color:var(--good);background:rgba(76,195,138,.14)}
+.opt.right b{background:var(--good);color:#06240f}
+.opt.wrong{border-color:var(--bad);background:rgba(239,107,107,.12)}
+.opt.wrong b{background:var(--bad);color:#2a0606}
+.explain{margin-top:12px;padding:12px;border-radius:12px;background:rgba(63,182,200,.1);border:1px solid rgba(63,182,200,.3);font-size:15px}
+.explain strong{display:block;margin-bottom:4px}
+/* Flip card */
+.card{perspective:1200px;cursor:pointer;margin-bottom:12px}
+.card .inner{position:relative;transition:transform .45s;transform-style:preserve-3d;min-height:340px}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--panel-hi)}
+.face .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:var(--muted);font-size:13px}
+.face ol{margin:0;padding-left:22px}
+.face li{margin:6px 0}
+.answer{font-size:18px;font-weight:600;color:var(--good);margin:0 0 12px}
+.counter{font-size:14px;color:var(--muted);text-align:center;margin-bottom:8px}
+.score-ring{font-size:56px;font-weight:800;text-align:center;margin:6px 0}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.mastered-badge{float:right;font-size:12px;font-weight:600;color:var(--good)}
+footer{margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:reduce){.card .inner{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Cert<span>Stack</span></h1>
+    <select id="certPick" aria-label="Certification"></select>
+  </header>
+  <main id="view"></main>
+  <footer>Practice questions written for study. They are not real exam questions.</footer>
+</div>
+<script src="certs.js"></script>
+<script>
+(function(){
+  const KEY = "certstack.v1";
+  const LETTERS = ["A","B","C","D","E"];
+  const view = document.getElementById("view");
+  const pick = document.getElementById("certPick");
+
+  // ---------- saved progress (per device) ----------
+  function load(){
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; }
+  }
+  let store = load();
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+  function prog(certId){
+    store.progress = store.progress || {};
+    const p = store.progress[certId] = store.progress[certId] || {};
+    p.mastered = p.mastered || {}; p.missed = p.missed || {}; p.history = p.history || [];
+    return p;
+  }
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  const pct = (n,d) => d ? Math.round(100*n/d) : 0;
+
+  let cert = null;
+  let filter = "all";
+  function secName(id){ const s = cert.sections.find(x => x.id === id); return s ? s.name : id; }
+  function pool(){ return cert.questions.filter(q => filter === "all" || q.s === filter); }
+
+  // ---------- cert picker ----------
+  CERTS.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.name; pick.appendChild(o); });
+  pick.value = (store.lastCert && CERTS.some(c => c.id === store.lastCert)) ? store.lastCert : CERTS[0].id;
+  pick.onchange = () => { setCert(pick.value); home(); };
+  function setCert(id){ cert = CERTS.find(c => c.id === id); store.lastCert = id; filter = "all"; save(); }
+
+  // ---------- home ----------
+  function home(){
+    const p = prog(cert.id);
+    const total = cert.questions.length;
+    const m = cert.questions.filter(q => p.mastered[q.id]).length;
+    const missedCount = cert.questions.filter(q => p.missed[q.id]).length;
+    const last = p.history[p.history.length-1];
+
+    let secs = cert.sections.map(s => {
+      const qs = cert.questions.filter(q => q.s === s.id);
+      const done = qs.filter(q => p.mastered[q.id]).length;
+      return `<div class="sec"><div class="row"><span class="grow">${esc(s.name)}</span><span class="muted">${s.weight}% · ${done}/${qs.length}</span></div>
+        <div class="bar"><i style="width:${pct(done,qs.length)}%"></i></div></div>`;
+    }).join("");
+
+    view.innerHTML = `
+      <div class="panel">
+        <div class="muted">${esc(cert.full)}</div>
+        <div class="row" style="margin-top:10px">
+          <div class="grow"><div class="big">${m}<span class="muted" style="font-size:18px"> / ${total}</span></div><div class="muted">cards mastered</div></div>
+          <div style="text-align:right">${last ? `<div class="big ${last.pct>=cert.passPct?"pass":"fail"}">${last.pct}%</div><div class="muted">last quiz</div>` : `<div class="muted">No quiz yet</div>`}</div>
+        </div>
+        <div class="bar"><i style="width:${pct(m,total)}%"></i></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="btns">
+        <button class="btn primary" id="goStudy">Study flashcards</button>
+        <div class="btns two" style="margin:0">
+          <button class="btn" id="goQuiz">Take a quiz</button>
+          <button class="btn" id="goMissed" ${missedCount?"":"disabled"}>Review missed (${missedCount})</button>
+        </div>
+      </div>
+      <div class="panel"><div class="tag">Exam sections</div>${secs}</div>
+      <div class="panel muted">Real exam: ${cert.examQuestions} questions, ${cert.examMinutes} minutes, about ${cert.passPct}% to pass. Based on the ${esc(cert.outline)}.</div>
+      <button class="btn" id="reset" style="background:none;border-color:transparent;color:var(--muted);font-weight:400;font-size:14px">Reset progress for this certification</button>`;
+
+    const chips = document.getElementById("chips");
+    const opts = [{id:"all",name:"All sections"}].concat(cert.sections);
+    opts.forEach(s => {
+      const b = document.createElement("button");
+      b.className = "chip"; b.textContent = s.name; b.setAttribute("aria-pressed", filter === s.id);
+      b.onclick = () => { filter = s.id; home(); };
+      chips.appendChild(b);
+    });
+    document.getElementById("goStudy").onclick = () => study(shuffle(pool()));
+    document.getElementById("goQuiz").onclick = () => quiz(shuffle(pool()), "quiz");
+    document.getElementById("goMissed").onclick = () => quiz(shuffle(cert.questions.filter(q => p.missed[q.id])), "missed");
+    document.getElementById("reset").onclick = () => {
+      if (confirmReset()) { delete store.progress[cert.id]; save(); home(); }
+    };
+  }
+  // Two-tap reset instead of a browser dialog.
+  let resetArmed = 0;
+  function confirmReset(){
+    const b = document.getElementById("reset");
+    if (Date.now() - resetArmed < 4000) { resetArmed = 0; return true; }
+    resetArmed = Date.now(); b.textContent = "Tap again to erase progress"; b.style.color = "var(--bad)";
+    return false;
+  }
+
+  // ---------- study (flashcards) ----------
+  function study(list){
+    if (!list.length) return emptyView("No cards in this section yet.");
+    let i = 0;
+    const p = prog(cert.id);
+    function render(){
+      const q = list[i];
+      const opts = q.o.map((t,k) => `<li>${esc(t)}</li>`).join("");
+      view.innerHTML = `
+        <div class="counter">Card ${i+1} of ${list.length}</div>
+        <div class="card" id="card" role="button" tabindex="0" aria-label="Flip card">
+          <div class="inner">
+            <div class="face front">
+              <div class="tag">${esc(secName(q.s))}</div>${p.mastered[q.id]?'<span class="mastered-badge">✓ Mastered</span>':""}
+              <p class="q">${esc(q.q)}</p>
+              <ol type="A">${opts}</ol>
+              <div class="hint">Tap to see the answer</div>
+            </div>
+            <div class="face back">
+              <div class="tag">Answer</div>
+              <p class="answer">${LETTERS[q.a]}. ${esc(q.o[q.a])}</p>
+              <div>${esc(q.e)}</div>
+              <div class="hint">Tap to flip back</div>
+            </div>
+          </div>
+        </div>
+        <div class="btns two">
+          <button class="btn" id="learning">Still learning</button>
+          <button class="btn primary" id="gotIt">Got it</button>
+        </div>
+        <div class="btns two">
+          <button class="btn" id="prev" ${i===0?"disabled":""}>Back</button>
+          <button class="btn" id="home">Done</button>
+        </div>`;
+      const card = document.getElementById("card");
+      const flip = () => card.classList.toggle("flipped");
+      card.onclick = flip;
+      card.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
+      sizeCard();
+      document.getElementById("gotIt").onclick = () => { p.mastered[q.id] = true; delete p.missed[q.id]; save(); next(); };
+      document.getElementById("learning").onclick = () => { delete p.mastered[q.id]; save(); next(); };
+      document.getElementById("prev").onclick = () => { if (i>0){ i--; render(); } };
+      document.getElementById("home").onclick = home;
+      swipe(card, () => next(), () => { if (i>0){ i--; render(); } });
+    }
+    function next(){ if (i < list.length-1) { i++; render(); } else studyDone(list); }
+    render();
+  }
+  // Make the card tall enough for whichever side has more text.
+  function sizeCard(){
+    const inner = document.querySelector(".card .inner"); if (!inner) return;
+    let h = 0; inner.querySelectorAll(".face").forEach(f => { f.style.position = "relative"; h = Math.max(h, f.scrollHeight); f.style.position = ""; });
+    inner.style.minHeight = Math.max(320, h + 10) + "px";
+  }
+  function studyDone(list){
+    const p = prog(cert.id);
+    const m = list.filter(q => p.mastered[q.id]).length;
+    view.innerHTML = `<div class="panel" style="text-align:center"><div class="tag">Deck finished</div>
+      <div class="score-ring">${m}/${list.length}</div><div class="muted">marked "Got it" in this deck</div></div>
+      <div class="btns"><button class="btn primary" id="again">Study the ones still to learn</button><button class="btn" id="home">Home</button></div>`;
+    const rest = list.filter(q => !p.mastered[q.id]);
+    const again = document.getElementById("again");
+    if (!rest.length) { again.disabled = true; again.textContent = "Every card in this deck is mastered"; }
+    again.onclick = () => study(shuffle(rest));
+    document.getElementById("home").onclick = home;
+  }
+
+  // ---------- quiz ----------
+  function quiz(list, mode){
+    if (!list.length) return emptyView("Nothing to quiz on here yet.");
+    const p = prog(cert.id);
+    let i = 0, right = 0;
+    const bySec = {};
+    function render(){
+      const q = list[i];
+      const order = shuffle(q.o.map((_,k) => k)); // shuffle answer order so you learn the answer, not the letter
+      view.innerHTML = `
+        <div class="counter">${mode==="missed"?"Missed review · ":""}Question ${i+1} of ${list.length} · ${right} right</div>
+        <div class="panel">
+          <div class="tag">${esc(secName(q.s))}</div>
+          <p class="q">${esc(q.q)}</p>
+          <div class="opts" id="opts">${order.map((k,pos) => `<button class="opt" data-k="${k}"><b>${LETTERS[pos]}</b><span>${esc(q.o[k])}</span></button>`).join("")}</div>
+          <div id="fb"></div>
+        </div>
+        <div class="btns two"><button class="btn" id="quit">Quit</button><button class="btn primary" id="next" disabled>${i===list.length-1?"See results":"Next"}</button></div>`;
+      const opts = [...document.querySelectorAll(".opt")];
+      opts.forEach(b => b.onclick = () => {
+        if (b.dataset.done) return;
+        const k = +b.dataset.k, ok = k === q.a;
+        opts.forEach(x => { x.dataset.done = 1; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        bySec[q.s] = bySec[q.s] || {r:0,t:0}; bySec[q.s].t++;
+        if (ok) { right++; bySec[q.s].r++; delete p.missed[q.id]; } else { p.missed[q.id] = (p.missed[q.id]||0) + 1; }
+        save();
+        document.getElementById("fb").innerHTML = `<div class="explain"><strong class="${ok?"pass":"fail"}">${ok?"Correct.":"Not quite."}</strong>${esc(q.e)}</div>`;
+        document.getElementById("next").disabled = false;
+      });
+      document.getElementById("next").onclick = () => { if (i < list.length-1) { i++; render(); window.scrollTo(0,0); } else results(); };
+      document.getElementById("quit").onclick = home;
+    }
+    function results(){
+      const score = pct(right, list.length);
+      if (mode === "quiz") { p.history.push({ at: new Date().toISOString(), right, total: list.length, pct: score }); save(); }
+      const rows = cert.sections.filter(s => bySec[s.id]).map(s => {
+        const r = bySec[s.id];
+        return `<div class="sec"><div class="row"><span class="grow">${esc(s.name)}</span><span class="muted">${r.r}/${r.t}</span></div><div class="bar"><i style="width:${pct(r.r,r.t)}%"></i></div></div>`;
+      }).join("");
+      const passed = score >= cert.passPct;
+      view.innerHTML = `
+        <div class="panel" style="text-align:center">
+          <div class="tag">${mode==="missed"?"Missed review done":"Quiz results"}</div>
+          <div class="score-ring ${passed?"pass":"fail"}">${score}%</div>
+          <div class="muted">${right} of ${list.length} right · pass mark about ${cert.passPct}%</div>
+        </div>
+        <div class="panel"><div class="tag">By section</div>${rows}</div>
+        <div class="btns"><button class="btn primary" id="retry">Try again</button><button class="btn" id="home">Home</button></div>`;
+      document.getElementById("retry").onclick = () => quiz(shuffle(list), mode === "missed" ? "missed" : "quiz");
+      document.getElementById("home").onclick = home;
+    }
+    render();
+  }
+
+  function emptyView(msg){
+    view.innerHTML = `<div class="panel empty">${esc(msg)}</div><div class="btns"><button class="btn" id="home">Home</button></div>`;
+    document.getElementById("home").onclick = home;
+  }
+
+  // Swipe left = next, swipe right = back (on the flashcard).
+  function swipe(el, onLeft, onRight){
+    let x0 = null, y0 = null;
+    el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+    el.addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); (dx < 0 ? onLeft : onRight)(); }
+    });
+  }
+  window.addEventListener("resize", sizeCard);
+
+  setCert(pick.value);
+  home();
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
