@@ -8487,5 +8487,1652 @@ window.CERTS = [
     "src": "CertStack practice set"
    }
   ]
+ },
+ {
+  "id": "platform-app-builder",
+  "vendor": "Salesforce",
+  "name": "Platform App Builder",
+  "full": "Salesforce Certified Platform App Builder",
+  "examQuestions": 60,
+  "examMinutes": 105,
+  "passPct": 73,
+  "outline": "current exam guide",
+  "sections": [
+   {
+    "id": "fund",
+    "name": "Salesforce Fundamentals",
+    "weight": 18
+   },
+   {
+    "id": "dm",
+    "name": "Data Modeling and Management",
+    "weight": 20
+   },
+   {
+    "id": "logic",
+    "name": "Business Logic and Process Automation",
+    "weight": 32
+   },
+   {
+    "id": "ui",
+    "name": "User Interface",
+    "weight": 17
+   },
+   {
+    "id": "deploy",
+    "name": "App Deployment",
+    "weight": 13
+   }
+  ],
+  "questions": [
+   {
+    "id": "platform-app-builder-001",
+    "s": "fund",
+    "q": "A business requirement can be met with either a record-triggered flow or an Apex trigger. Following Salesforce best practice, which should the app builder choose first?",
+    "o": [
+     "The declarative option (the flow), since it is easier to maintain",
+     "A Visualforce page",
+     "Apex, because it always performs better",
+     "Both, so one can back up the other"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Salesforce recommends 'clicks before code': use declarative tools when they can meet the requirement, and code only when they can't.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-002",
+    "s": "fund",
+    "q": "Which requirement would most likely need programmatic development instead of declarative tools?",
+    "o": [
+     "Calling an external web service with complex custom logic and error handling",
+     "Sending an email when a Case closes",
+     "Showing a field only when Stage is Closed Lost",
+     "Adding a related list to a page"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Complex integrations and custom logic beyond what Flow and configuration offer usually need Apex or other code.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-003",
+    "s": "fund",
+    "q": "A company wants a ready-made solution for e-signatures instead of building one. Where should the app builder look first?",
+    "o": [
+     "Setup Audit Trail",
+     "Schema Builder",
+     "AppExchange",
+     "The Developer Console"
+    ],
+    "a": [
+     2
+    ],
+    "e": "AppExchange offers prebuilt apps, components and agents from Salesforce partners that can extend an org without custom development.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-004",
+    "s": "fund",
+    "q": "The OWD for a custom Expense object is Public Read Only. Contractors must not see Expense records at all, even though their profile has Read on the object. Which feature narrows record access below the sharing model?",
+    "o": [
+     "Restriction rules",
+     "Manual sharing",
+     "Sharing rules",
+     "Role hierarchy"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Restriction rules narrow which records certain users can see. Sharing rules, roles and manual sharing can only widen access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-005",
+    "s": "fund",
+    "q": "Users must be able to see the Account Rating field but not edit it, on every page and in reports. What should the app builder use?",
+    "o": [
+     "Field-level security set to read-only for their profiles or permission sets",
+     "A validation rule",
+     "Remove the field from the page layout",
+     "A formula field"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Field-level security controls visibility and editability everywhere, not just on a layout.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-006",
+    "s": "fund",
+    "q": "A user can edit an Account record but cannot see the Edit button for a custom object called Project. Sharing gives them Read/Write on the record. What is the most likely cause?",
+    "o": [
+     "Their profile or permission sets lack Edit permission on the Project object",
+     "The field history is full",
+     "The Project OWD is Public Read/Write",
+     "The record is owned by their manager"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Users need both object permission (CRUD) and record access. Sharing can't grant more than the object permissions allow.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-007",
+    "s": "fund",
+    "q": "Which statement about organization-wide defaults is true?",
+    "o": [
+     "They can grant Delete access",
+     "They override field-level security",
+     "They only apply to the System Administrator",
+     "They set the baseline record access, and other sharing tools can only open access further"
+    ],
+    "a": [
+     3
+    ],
+    "e": "OWDs define the most restrictive baseline. Roles, sharing rules, teams and manual sharing open access from there.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-008",
+    "s": "fund",
+    "q": "A Recruiting team needs access to Candidate records owned by anyone in the HR department role and its subordinates. What is the most efficient option?",
+    "o": [
+     "Make all recruiters system administrators",
+     "Manual sharing on each record",
+     "Change the OWD to Public Read/Write",
+     "An owner-based sharing rule sharing records owned by 'Roles and Subordinates: HR' with the Recruiting group"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Owner-based sharing rules share records owned by a role, role and subordinates, or group with another set of users.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-009",
+    "s": "fund",
+    "q": "An app builder needs a report showing Projects with their related Timesheets, both custom objects with a lookup relationship. No standard report type exists. What should be created?",
+    "o": [
+     "A dashboard",
+     "A custom report type with Projects as the primary object and Timesheets as the related object",
+     "A bucket field",
+     "A joined report"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Custom report types define the primary object and related objects available for reporting, including custom objects.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-010",
+    "s": "fund",
+    "q": "Managers want a report of Projects that have no Timesheets logged. How should the custom report type be set up?",
+    "o": [
+     "Projects 'with or without' related Timesheets, then filter for no Timesheets (or use a cross filter)",
+     "Projects with Timesheets only",
+     "A summary formula",
+     "Timesheets as the primary object"
+    ],
+    "a": [
+     0
+    ],
+    "e": "'With or without' related records includes parents that have no children. A cross filter ('Projects without Timesheets') also works.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-011",
+    "s": "fund",
+    "q": "A dashboard must show each sales manager only the data they can access, using one dashboard. What should be configured?",
+    "o": [
+     "A reporting snapshot",
+     "Dynamic dashboard (run as the logged-in user)",
+     "A dashboard per manager",
+     "A public folder only"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Dynamic dashboards display data according to the viewer's access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-012",
+    "s": "fund",
+    "q": "A report needs a column showing Amount minus Discount for each row, without adding a field to the object. What should be used?",
+    "o": [
+     "A bucket field",
+     "A cross filter",
+     "A row-level formula",
+     "A summary formula"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Row-level formulas calculate values for each record in the report without creating a field.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-013",
+    "s": "fund",
+    "q": "Which TWO features control what a user can do with an object and its fields, regardless of record sharing?",
+    "o": [
+     "Field-level security",
+     "Organization-wide defaults",
+     "Sharing rules",
+     "Object permissions on profiles and permission sets"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "Object permissions and field-level security control what a user can do with the object and its fields. OWDs and sharing rules control which records they can reach.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-014",
+    "s": "fund",
+    "q": "A team wants a Chatter-like discussion and approvals around a custom Contract Review object, without code. What is the first thing to consider?",
+    "o": [
+     "Use Apex email services",
+     "Create a new app",
+     "Build a custom Lightning web component",
+     "Enable feed tracking on the object so collaboration happens on each record"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Feed tracking adds a Chatter feed to records, giving built-in collaboration without code.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-015",
+    "s": "fund",
+    "q": "Which TWO are standard capabilities of the Salesforce platform available without code?",
+    "o": [
+     "Compiling Java on the server",
+     "Hosting a relational database the admin manages directly",
+     "Lightning App Builder pages",
+     "Custom objects and fields"
+    ],
+    "a": [
+     2,
+     3
+    ],
+    "e": "Custom objects and fields and Lightning App Builder pages are core declarative platform features.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-016",
+    "s": "fund",
+    "q": "A partner portal user should see only Cases related to their own account. Which tool is commonly used to grant Experience Cloud users access based on their account?",
+    "o": [
+     "Permission set groups only",
+     "Sharing sets",
+     "Role hierarchy for internal users",
+     "Field history tracking"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Sharing sets give Experience Cloud users access to records related to their account or contact.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-017",
+    "s": "fund",
+    "q": "A report must be shared with a group of users without giving them edit rights to change it. What is the best approach?",
+    "o": [
+     "Make it a private report",
+     "Save it in a report folder shared with View access to that group",
+     "Email the report as a spreadsheet each week",
+     "Give the users Modify All Data"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Folder sharing controls who can view, edit or manage reports in the folder.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-018",
+    "s": "fund",
+    "q": "Leadership wants to see how a pipeline metric trends over time on a dashboard. Report data must be saved regularly to allow this. Which feature fits?",
+    "o": [
+     "Joined reports",
+     "Reporting snapshots",
+     "Bucket fields",
+     "Custom report types"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Reporting snapshots store report results on a schedule in a custom object for trend analysis.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-019",
+    "s": "dm",
+    "q": "Each Invoice Line must belong to exactly one Invoice, inherit its sharing, and be deleted when the Invoice is deleted. Which relationship fits?",
+    "o": [
+     "External lookup",
+     "Lookup from Invoice Line to Invoice",
+     "Master-detail from Invoice Line to Invoice",
+     "Hierarchical"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Master-detail makes the child depend on the parent: required parent, inherited sharing and cascade delete.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-020",
+    "s": "dm",
+    "q": "Why does a detail record in a master-detail relationship have no Owner field?",
+    "o": [
+     "Owners are optional for all custom objects",
+     "Detail records are always private",
+     "It is owned by the system administrator",
+     "Its ownership and sharing come from the master record"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Detail records inherit ownership and sharing from their master record.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-021",
+    "s": "dm",
+    "q": "An app builder wants to relate each User to the User who mentors them. Which relationship type is available only on the User object?",
+    "o": [
+     "Master-detail",
+     "External lookup",
+     "Indirect lookup",
+     "Hierarchical relationship"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Hierarchical relationships are a special lookup available only on the User object, for example a mentor or manager field.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-022",
+    "s": "dm",
+    "q": "Order data lives in an external ERP. Users need to view it in Salesforce in real time without copying it in. What should be used?",
+    "o": [
+     "A reporting snapshot",
+     "A custom object updated by hand",
+     "The Data Import Wizard nightly",
+     "Salesforce Connect with external objects"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Salesforce Connect exposes external data as external objects, read live from the source system.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-023",
+    "s": "dm",
+    "q": "Salesforce Accounts must relate to external Order records, where the external data holds the account's unique ERP number (an External ID on Account). Which relationship type fits?",
+    "o": [
+     "Indirect lookup",
+     "Master-detail",
+     "Lookup to a custom object",
+     "Hierarchical"
+    ],
+    "a": [
+     0
+    ],
+    "e": "An indirect lookup links an external object to a Salesforce object using a custom unique External ID field on the parent.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-024",
+    "s": "dm",
+    "q": "An existing lookup from Expense to Report needs to become master-detail. What must be true first?",
+    "o": [
+     "The Report object must have no fields",
+     "The Expense object must be empty",
+     "Every Expense record must have a value in the lookup field",
+     "Roll-up summaries must already exist"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Converting to master-detail requires every child record to have a parent, because the field becomes required.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-025",
+    "s": "dm",
+    "q": "What is a risk of changing a field's data type, for example from Text to Number?",
+    "o": [
+     "Existing data that doesn't fit the new type can be lost",
+     "Its formulas update automatically",
+     "Its field history is always kept",
+     "Nothing; it's always safe"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Changing data types can truncate or delete values that don't convert. Fields referenced elsewhere may also block the change.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-026",
+    "s": "dm",
+    "q": "A text field is used in Apex code and formulas. The app builder can't change its data type. Why?",
+    "o": [
+     "Only managed packages can change field types",
+     "The org has too many fields",
+     "Fields referenced by other components, such as Apex or formulas, can't have their type changed until the references are removed",
+     "Text fields can never change type"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Salesforce blocks some data type changes when the field is referenced elsewhere.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-027",
+    "s": "dm",
+    "q": "A Course can have many Students and a Student many Courses. Each enrollment record needs a Grade. How should this be modeled?",
+    "o": [
+     "Two lookup fields on Student",
+     "A junction object (Enrollment) with master-detail relationships to Course and Student, holding the Grade",
+     "A long text area on Course",
+     "A multi-select picklist"
+    ],
+    "a": [
+     1
+    ],
+    "e": "A junction object models many-to-many relationships and can hold data about each link, such as Grade.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-028",
+    "s": "dm",
+    "q": "In a junction object with two master-detail relationships, which master controls the junction record's look and feel (such as its icon and tab style)?",
+    "o": [
+     "The primary master-detail relationship (the first one created)",
+     "Neither",
+     "The secondary relationship",
+     "Whichever has more records"
+    ],
+    "a": [
+     0
+    ],
+    "e": "The first master-detail relationship created on a junction object is the primary one and determines things like look and feel. Record access requires access to both masters.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-029",
+    "s": "dm",
+    "q": "A weekly import of 200,000 Contacts from another system must update existing records and add new ones without creating duplicates. What is the best approach?",
+    "o": [
+     "Use the Data Import Wizard insert",
+     "Enter them manually",
+     "Delete all Contacts and re-insert",
+     "Use Data Loader upsert matched on an External ID field"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Data Loader handles large volumes, and upsert on an External ID updates matches and inserts the rest.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-030",
+    "s": "dm",
+    "q": "Which TWO statements about the Data Import Wizard are true?",
+    "o": [
+     "It can import up to 50,000 records at a time",
+     "It can export data",
+     "It can delete records",
+     "It supports Accounts, Contacts, Leads and custom objects"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "The Data Import Wizard handles up to 50,000 records for supported standard and custom objects. Data Loader is needed for export and delete.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-031",
+    "s": "dm",
+    "q": "A field should hold a customer's country and only allow approved values. Reporting must group by it cleanly. Which field type fits best?",
+    "o": [
+     "Picklist",
+     "Long text area",
+     "Text",
+     "Text area (rich)"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Picklists restrict values to a defined list, which keeps data clean for reporting.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-032",
+    "s": "dm",
+    "q": "Which field type stores a value from another system and is used to match records during imports?",
+    "o": [
+     "Formula",
+     "Auto-number",
+     "A text or number field marked as External ID",
+     "Roll-up summary"
+    ],
+    "a": [
+     2
+    ],
+    "e": "External ID fields store identifiers from other systems and are used for matching in upsert operations.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-033",
+    "s": "dm",
+    "q": "An object needs a human-readable, sequential record identifier such as INV-0001. Which option fits?",
+    "o": [
+     "A formula field",
+     "A picklist",
+     "Make the Name field an Auto Number with a display format",
+     "A validation rule"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Auto Number fields (including the record Name) generate sequential identifiers using a display format such as INV-{0000}.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-034",
+    "s": "dm",
+    "q": "A lookup from Case to a custom Asset Detail object should prevent users from deleting an Asset Detail record that is still linked to Cases. What lookup option fits?",
+    "o": [
+     "Clear the value of this field",
+     "Don't allow deletion of the lookup record that's part of a lookup relationship",
+     "Delete this record also",
+     "Make the lookup a formula"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Lookup fields let you choose what happens when the parent is deleted: clear the field, block deletion, or (for some lookups) cascade delete.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-035",
+    "s": "dm",
+    "q": "A lookup on Opportunity to a custom Partner object should show only Partners whose Status is Active. What should be used?",
+    "o": [
+     "A dependent picklist",
+     "A validation rule only",
+     "A lookup filter",
+     "A sharing rule"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Lookup filters limit which records can be selected in a lookup field.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-036",
+    "s": "dm",
+    "q": "Which statement about roll-up summary fields is true?",
+    "o": [
+     "They can be built on any lookup relationship",
+     "They can reference fields on unrelated objects",
+     "They update only once a day",
+     "They live on the master object and can count, sum, or find the min or max of detail records"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Roll-up summary fields on the master calculate COUNT, SUM, MIN or MAX from related detail records, with optional filters.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-037",
+    "s": "dm",
+    "q": "A company needs to back up all its data weekly to files it can store elsewhere. Which feature should be used?",
+    "o": [
+     "Field history tracking",
+     "Schema Builder",
+     "Recycle Bin",
+     "Data Export Service"
+    ],
+    "a": [
+     3
+    ],
+    "e": "The Data Export Service creates scheduled exports of org data as CSV files.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-038",
+    "s": "dm",
+    "q": "An app builder needs to see all objects in a new app and how they relate, and wants to add a few fields from that view. Which tool fits?",
+    "o": [
+     "Schema Builder",
+     "Flow Builder",
+     "Report Builder",
+     "Lightning App Builder"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Schema Builder displays objects and relationships and allows creating objects and fields.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-039",
+    "s": "logic",
+    "q": "A formula must check whether a picklist field Status equals 'Closed'. Which expression works?",
+    "o": [
+     "ISPICKVAL(Status__c, \"Closed\")",
+     "ISBLANK(Status__c)",
+     "CONTAINS(Status__c, \"Closed\")",
+     "Status__c = \"Closed\""
+    ],
+    "a": [
+     0
+    ],
+    "e": "Picklist fields can't be compared directly in formulas. Use ISPICKVAL, or TEXT(Status__c) = \"Closed\".",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-040",
+    "s": "logic",
+    "q": "A validation rule should stop users from changing the Close Date once an Opportunity is Closed Won. Which functions help detect the change?",
+    "o": [
+     "ISCHANGED and PRIORVALUE",
+     "HYPERLINK and IMAGE",
+     "VLOOKUP and REGEX",
+     "TODAY and NOW"
+    ],
+    "a": [
+     0
+    ],
+    "e": "ISCHANGED (and PRIORVALUE) detect changes to a field during an edit. They're available in validation rules and some automation, but not in formula fields.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-041",
+    "s": "logic",
+    "q": "Which TWO functions can be used in a validation rule but not in a formula field?",
+    "o": [
+     "ISCHANGED",
+     "IF",
+     "TODAY",
+     "PRIORVALUE"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "ISCHANGED and PRIORVALUE compare the record before and after an edit, so they only work where an edit is happening, such as validation rules.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-042",
+    "s": "logic",
+    "q": "An Opportunity formula should show the parent Account's Industry. What is this called?",
+    "o": [
+     "A cross-object formula",
+     "A roll-up summary",
+     "A lookup filter",
+     "A bucket field"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Cross-object formulas reference fields on related parent records, such as Account.Industry.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-043",
+    "s": "logic",
+    "q": "A formula field should show 'High' when Amount is over 100,000 and 'Standard' otherwise. Which expression fits?",
+    "o": [
+     "CASE(Amount, \"High\")",
+     "ISPICKVAL(Amount, \"High\")",
+     "VALUE(\"High\")",
+     "IF(Amount > 100000, \"High\", \"Standard\")"
+    ],
+    "a": [
+     3
+    ],
+    "e": "IF returns one value when the condition is true and another when it is false.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-044",
+    "s": "logic",
+    "q": "A field must contain exactly 10 digits. Which validation approach fits best?",
+    "o": [
+     "A validation rule using NOT(REGEX(Phone_Ext__c, \"\\\\d{10}\"))",
+     "A lookup filter",
+     "A dependent picklist",
+     "A roll-up summary"
+    ],
+    "a": [
+     0
+    ],
+    "e": "REGEX checks text against a pattern. The rule fires (returns TRUE) when the value does not match.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-045",
+    "s": "logic",
+    "q": "A Project (master) must show the total Hours from only its Billable Timesheets (detail). What should be built?",
+    "o": [
+     "A roll-up summary field (SUM of Hours) with a filter for Billable = true",
+     "A validation rule",
+     "A cross-object formula",
+     "A lookup filter"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Roll-up summaries can include filter criteria to count or total only certain detail records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-046",
+    "s": "logic",
+    "q": "Account and Opportunity have a standard roll-up option even though it's a lookup. Which roll-up can be built on Account?",
+    "o": [
+     "MAX of Case Subject",
+     "COUNT of Users",
+     "SUM of Opportunity Amount where the Opportunity is Closed Won",
+     "SUM of Contact phone numbers"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Account supports roll-up summaries of Opportunities (and some other standard children) such as total closed-won amount.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-047",
+    "s": "logic",
+    "q": "A validation rule should require Discount Reason only when Discount is greater than 10%. Which formula fits?",
+    "o": [
+     "Discount__c > 0.10",
+     "AND(Discount__c > 0.10, ISBLANK(Discount_Reason__c))",
+     "OR(Discount__c > 0.10, ISBLANK(Discount_Reason__c))",
+     "ISBLANK(Discount__c)"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The rule should fire (TRUE) only when the discount is over 10% AND the reason is blank.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-048",
+    "s": "logic",
+    "q": "When a new Account is created, a related onboarding Task must be created for the owner. Which tool fits best?",
+    "o": [
+     "A roll-up summary",
+     "A formula field",
+     "A validation rule",
+     "A record-triggered flow (after save)"
+    ],
+    "a": [
+     3
+    ],
+    "e": "After-save record-triggered flows can create related records when a record is created.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-049",
+    "s": "logic",
+    "q": "When an Opportunity's Stage changes, its Next Step field must be cleared on the same record, as efficiently as possible. Which flow configuration fits?",
+    "o": [
+     "Screen flow",
+     "Scheduled path",
+     "Record-triggered flow optimized for Fast Field Updates (before save)",
+     "Autolaunched flow called from a button"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Before-save flows update the triggering record without an extra save, which is faster.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-050",
+    "s": "logic",
+    "q": "Every Monday at 6 AM, all open Cases older than 30 days should be flagged. Which flow type fits?",
+    "o": [
+     "Before-save flow",
+     "Schedule-triggered flow",
+     "Platform event-triggered flow",
+     "Screen flow"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Schedule-triggered flows run on a schedule against records that meet conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-051",
+    "s": "logic",
+    "q": "A guided wizard should walk agents through a return, asking questions and creating records based on answers. Which flow type fits?",
+    "o": [
+     "Record-triggered flow",
+     "Platform event-triggered flow",
+     "Schedule-triggered flow",
+     "Screen flow"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Screen flows collect input from users through screens.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-052",
+    "s": "logic",
+    "q": "An external system publishes an event when a shipment is delivered, and Salesforce must update the related Order. Which flow type fits?",
+    "o": [
+     "Platform event-triggered flow",
+     "Before-save flow",
+     "Screen flow",
+     "Schedule-triggered flow"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Platform event-triggered flows run when a platform event message is received.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-053",
+    "s": "logic",
+    "q": "Seven days after a Contract's End Date, a renewal Task should be created if the contract hasn't renewed. What should the record-triggered flow use?",
+    "o": [
+     "A scheduled path set relative to the End Date",
+     "A loop",
+     "A subflow only",
+     "A screen"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Scheduled paths run later, at a time relative to a date field or when the record was triggered.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-054",
+    "s": "logic",
+    "q": "A flow needs to get all open Cases for an Account and update their Priority. What is the best practice for performance?",
+    "o": [
+     "Use a screen for each Case",
+     "Update Records inside the loop for each Case",
+     "Get Records, loop to change values in a collection, then one Update Records after the loop",
+     "Use a separate flow per Case"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Putting data operations inside loops can hit governor limits. Update the collection once after the loop.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-055",
+    "s": "logic",
+    "q": "A flow fails with an error, and users see a generic message. How can the app builder handle errors gracefully?",
+    "o": [
+     "Add fault paths to elements that can fail, and show or log a helpful message",
+     "Add a validation rule",
+     "Delete the flow",
+     "Turn off error emails"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Fault connectors route the flow to error handling when an element fails.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-056",
+    "s": "logic",
+    "q": "Where can an app builder step through a flow with test values and see each element's result before activating it?",
+    "o": [
+     "Schema Builder",
+     "Login History",
+     "Debug in Flow Builder",
+     "Setup Audit Trail"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Debug runs the flow with test inputs and shows the path taken and values at each step.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-057",
+    "s": "logic",
+    "q": "When a flow fails in production, who receives the flow error email by default?",
+    "o": [
+     "Every user in the org",
+     "The admin who last modified the flow (or the address set in Process Automation Settings)",
+     "The record owner",
+     "Nobody"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Flow error emails go to the admin who last modified the flow, or to recipients set in Process Automation Settings.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-058",
+    "s": "logic",
+    "q": "Several record-triggered flows run on Opportunity. The app builder needs them to run in a set order. What should be used?",
+    "o": [
+     "Validation rules",
+     "Duplicate rules",
+     "Assignment rules",
+     "Trigger order values, reviewed in Flow Trigger Explorer"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Trigger order sets the sequence of record-triggered flows. Flow Trigger Explorer shows them for each object.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-059",
+    "s": "logic",
+    "q": "A purchase request over $10,000 needs approval from the manager, then Finance, with the record locked while pending. Which TWO tools can provide this without code?",
+    "o": [
+     "An approval process",
+     "A flow approval process built in Flow Builder",
+     "A roll-up summary",
+     "A validation rule"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "Classic approval processes and newer flow-based approval processes both support multi-step approvals.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-060",
+    "s": "logic",
+    "q": "Which flow element is used to branch the flow down different paths based on conditions?",
+    "o": [
+     "Decision",
+     "Get Records",
+     "Loop",
+     "Assignment"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Decision elements evaluate conditions and route the flow down different outcomes.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-061",
+    "s": "logic",
+    "q": "A flow needs to make the same price calculation used by three other flows. What should the app builder do?",
+    "o": [
+     "Build the logic once as an autolaunched flow and call it as a subflow",
+     "Use a report",
+     "Use a validation rule",
+     "Copy the logic into all four flows"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Subflows let you reuse logic across flows.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-062",
+    "s": "logic",
+    "q": "A record-triggered flow should run when an Opportunity's Stage changes to Closed Won, but not when other fields change later. Which setting fits?",
+    "o": [
+     "Run on create only",
+     "Run every time the record is updated",
+     "Use a schedule-triggered flow",
+     "Entry condition Stage = Closed Won, run 'only when a record is updated to meet the condition requirements'"
+    ],
+    "a": [
+     3
+    ],
+    "e": "This option fires only when the record changes from not meeting the conditions to meeting them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-063",
+    "s": "logic",
+    "q": "An app builder wants a flow to send a notification to the record owner's phone and desktop. Which action fits?",
+    "o": [
+     "Post to Chatter only",
+     "Create Records",
+     "Send Custom Notification",
+     "Get Records"
+    ],
+    "a": [
+     2
+    ],
+    "e": "The Send Custom Notification action sends notifications in Salesforce desktop and mobile.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-064",
+    "s": "logic",
+    "q": "An org still uses Process Builder for some automation. What should the app builder do?",
+    "o": [
+     "Build new automation in Process Builder",
+     "Delete it without replacing it",
+     "Convert it to validation rules",
+     "Migrate it to Flow, for example with the Migrate to Flow tool"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Process Builder and workflow rules are retired in favor of Flow. The Migrate to Flow tool helps convert them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-065",
+    "s": "logic",
+    "q": "A business wants an AI agent to handle routine order-status requests from customers and hand off to a human when needed. Which Salesforce capability fits?",
+    "o": [
+     "A validation rule",
+     "A roll-up summary",
+     "An Agentforce Service Agent with topics and actions (for example flows that look up orders)",
+     "A report subscription"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Agentforce agents use topics and actions, such as flows or Apex, to automate conversations and can escalate to humans.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-066",
+    "s": "logic",
+    "q": "An Agentforce agent needs to look up an order's status from Salesforce data. How can an app builder give the agent this ability without code?",
+    "o": [
+     "Create an autolaunched flow that returns the status and add it as an agent action",
+     "Create a bucket field",
+     "Use field history tracking",
+     "Add the Order object to a page layout"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Autolaunched flows can be used as agent actions, giving agents declarative abilities.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-067",
+    "s": "logic",
+    "q": "Which TWO statements about prompt templates in Prompt Builder are true?",
+    "o": [
+     "They are only available to developers writing Apex",
+     "They can be called from flows and agents",
+     "They replace validation rules",
+     "They can be grounded with record fields and related data"
+    ],
+    "a": [
+     1,
+     3
+    ],
+    "e": "Prompt templates merge Salesforce data into prompts and can be used in record pages, flows and Agentforce.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-068",
+    "s": "logic",
+    "q": "A formula field needs to show the number of days between today and a Due Date. Which expression fits?",
+    "o": [
+     "NOW()",
+     "DATEVALUE(\"Due Date\")",
+     "TODAY() + Due_Date__c",
+     "Due_Date__c - TODAY()"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Subtracting two dates returns the number of days between them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-069",
+    "s": "logic",
+    "q": "A validation rule must apply to all users except system administrators. How can this be done?",
+    "o": [
+     "Add a condition that checks $Profile.Name (or a custom permission) and exclude admins",
+     "Create a separate rule per user",
+     "It isn't possible",
+     "Use field-level security"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Validation rules can reference $Profile, $Permission or $User to bypass certain users. Custom permissions are the more maintainable option.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-070",
+    "s": "logic",
+    "q": "A roll-up summary isn't possible because the relationship is a lookup that can't become master-detail. Which declarative option can keep a parent total up to date?",
+    "o": [
+     "A bucket field",
+     "A lookup filter",
+     "A formula field on the parent",
+     "A record-triggered flow on the child that recalculates and updates the parent total"
+    ],
+    "a": [
+     3
+    ],
+    "e": "When a roll-up summary isn't available, a record-triggered flow can aggregate child records and update the parent.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-071",
+    "s": "ui",
+    "q": "Users need a button on Account that opens the company's credit-check website with the account name in the URL. What should be created?",
+    "o": [
+     "A formula field",
+     "A JavaScript button in Lightning Experience",
+     "A custom button or link using a URL with merge fields",
+     "A validation rule"
+    ],
+    "a": [
+     2
+    ],
+    "e": "URL custom buttons and links can pass record values in the URL. JavaScript buttons aren't supported in Lightning Experience.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-072",
+    "s": "ui",
+    "q": "Reps want to update a Case's Priority and Status from the record page with one quick form, without opening full edit. What should be added?",
+    "o": [
+     "A report",
+     "An Update a Record quick action with those fields",
+     "A new record type",
+     "A list view"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Update a Record quick actions let users edit selected fields quickly.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-073",
+    "s": "ui",
+    "q": "An action should be available from the global actions menu to create a new Contact from anywhere. What type of action is this?",
+    "o": [
+     "A list view button",
+     "A custom link",
+     "A global Create a Record action",
+     "An object-specific action on Account"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Global actions are available from anywhere and aren't tied to a specific object.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-074",
+    "s": "ui",
+    "q": "An object-specific quick action that creates a Contact from an Account record has an advantage over a global action. What is it?",
+    "o": [
+     "It can delete records",
+     "It automatically relates the new Contact to that Account",
+     "It works without a page layout",
+     "It bypasses validation rules"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Object-specific create actions automatically link the new record to the record the action was launched from.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-075",
+    "s": "ui",
+    "q": "An app builder wants to add a third-party mapping component to the Account record page without writing code. Where can they find one?",
+    "o": [
+     "Setup Audit Trail",
+     "The Data Loader",
+     "AppExchange",
+     "Schema Builder"
+    ],
+    "a": [
+     2
+    ],
+    "e": "AppExchange offers Lightning components that can be installed and placed with Lightning App Builder.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-076",
+    "s": "ui",
+    "q": "The business needs a highly custom interactive UI on a record page that no standard or AppExchange component provides. What is the programmatic option?",
+    "o": [
+     "A compact layout",
+     "A record type",
+     "A formula field",
+     "A custom Lightning Web Component"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Lightning Web Components are the modern programmatic way to build custom UI.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-077",
+    "s": "ui",
+    "q": "On the Case record page, a component showing warranty details should appear only when Type is Hardware. How can this be done declaratively?",
+    "o": [
+     "Use a page layout section",
+     "Create a validation rule",
+     "Use a formula field",
+     "Set component visibility filters in Lightning App Builder"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Component visibility rules show or hide components based on record fields, user attributes, device and more.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-078",
+    "s": "ui",
+    "q": "Which feature lets app builders place individual fields and sections on a Lightning record page, each with its own visibility rules?",
+    "o": [
+     "Record types",
+     "Search layouts",
+     "Dynamic Forms",
+     "Compact layouts"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Dynamic Forms break the record detail into individual field and section components in Lightning App Builder.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-079",
+    "s": "ui",
+    "q": "Which fields appear in the highlights panel at the top of a record and on mobile cards?",
+    "o": [
+     "Those on the related list",
+     "Those in the compact layout",
+     "All required fields",
+     "Those in the search layout"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Compact layouts define the key fields in the highlights panel and mobile views.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-080",
+    "s": "ui",
+    "q": "The support team and sales team should see different Account record pages in their respective apps. How should the pages be activated?",
+    "o": [
+     "Assign each page as the app default for its app (or by app, record type and profile)",
+     "Use the page layout editor",
+     "Use one org default for everyone",
+     "Add both pages to the utility bar"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Lightning pages can be assigned per app, and per app, record type and profile combination.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-081",
+    "s": "ui",
+    "q": "Mobile field workers need to log a site visit with photos from their phone with a single tap. What is the best option?",
+    "o": [
+     "A report",
+     "A desktop-only Visualforce page",
+     "A quick action added to the mobile action bar via the page layout",
+     "A Kanban list view"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Quick actions appear in the Salesforce mobile app action bar and are optimized for quick entry.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-082",
+    "s": "ui",
+    "q": "Where does an app builder control which actions appear on the action bar of a record in Lightning Experience and mobile?",
+    "o": [
+     "The Salesforce Mobile and Lightning Experience Actions section of the page layout (or the Dynamic Actions settings)",
+     "Field-level security",
+     "The search layout",
+     "The compact layout"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Record actions are set in the page layout's Mobile & Lightning Actions section, or with Dynamic Actions in Lightning App Builder.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-083",
+    "s": "ui",
+    "q": "An action should appear on the record page only for users with a specific permission and only when the record is Approved. What should be used?",
+    "o": [
+     "A permission set group",
+     "Dynamic Actions with visibility rules",
+     "A page layout only",
+     "A validation rule"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Dynamic Actions let actions appear based on record fields, user permissions and other conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-084",
+    "s": "ui",
+    "q": "Users want quick access to a call script and recent records while working in any tab of the Service Console. What should be configured?",
+    "o": [
+     "Compact layouts",
+     "The utility bar",
+     "Global value sets",
+     "Record types"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The utility bar gives persistent access to tools such as notes, history and flows at the bottom of a Lightning app.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-085",
+    "s": "ui",
+    "q": "A custom app needs its own set of tabs, branding and navigation for the recruiting team. What should be created?",
+    "o": [
+     "A report folder",
+     "A Lightning app in App Manager",
+     "A new profile only",
+     "A record type"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Lightning apps group navigation items, branding and utility bar items for a team.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-086",
+    "s": "ui",
+    "q": "Which TWO can be launched from a quick action?",
+    "o": [
+     "A Lightning Web Component",
+     "A screen flow",
+     "A validation rule",
+     "A report type"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "e": "Quick actions can launch flows and Lightning components, as well as create, update, log a call and send email.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-087",
+    "s": "ui",
+    "q": "A list view button should let users select several Leads and change their status at once with a screen flow. What should be used?",
+    "o": [
+     "A record type",
+     "A list view action or button that launches the flow with the selected records",
+     "A formula field",
+     "A compact layout"
+    ],
+    "a": [
+     1
+    ],
+    "e": "List view buttons and actions can pass selected records to a flow for mass updates.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-088",
+    "s": "deploy",
+    "q": "A team needs to test new configuration with a complete copy of production data, including all records. Which sandbox fits?",
+    "o": [
+     "Developer Pro sandbox",
+     "Developer sandbox",
+     "Full sandbox",
+     "Partial Copy sandbox"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Full sandboxes copy all metadata and all data, making them suited to performance and full user acceptance testing.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-089",
+    "s": "deploy",
+    "q": "Developers need an isolated environment with metadata but no production data for building features. Which sandbox is the most efficient?",
+    "o": [
+     "Full sandbox",
+     "Production",
+     "Partial Copy sandbox",
+     "Developer sandbox"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Developer sandboxes copy metadata only and refresh daily, ideal for individual development.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-090",
+    "s": "deploy",
+    "q": "QA needs a sample of production data defined by a sandbox template for testing. Which sandbox fits?",
+    "o": [
+     "Scratch org from a Developer Edition",
+     "Developer sandbox",
+     "Developer Pro sandbox",
+     "Partial Copy sandbox"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Partial Copy sandboxes include metadata and a sample of data chosen by a template.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-091",
+    "s": "deploy",
+    "q": "What must be set up before deploying a change set from a sandbox to production?",
+    "o": [
+     "A managed package",
+     "A deployment connection allowing inbound changes in production from that sandbox",
+     "A Data Loader job",
+     "A new production org"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Change sets require a deployment connection between related orgs, with inbound changes allowed in the target.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-092",
+    "s": "deploy",
+    "q": "Which TWO statements about change sets are true?",
+    "o": [
+     "They can only move metadata between orgs connected to the same production org",
+     "They work between any two unrelated orgs",
+     "They can't delete components in the target org",
+     "They move data records"
+    ],
+    "a": [
+     0,
+     2
+    ],
+    "e": "Change sets move metadata between related orgs. They don't move data and can't delete components.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-093",
+    "s": "deploy",
+    "q": "A change set deployment fails because a field it references isn't in production. What should the app builder do?",
+    "o": [
+     "Add the missing dependent component to the outbound change set and upload again",
+     "Deploy the field manually after the failure",
+     "Create the field with Data Loader",
+     "Ignore the error"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Change sets must include dependent components (or those components must already exist in the target). The View/Add Dependencies option helps find them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-094",
+    "s": "deploy",
+    "q": "Before deploying a large change set during business hours, the team wants to check it will succeed without making changes. What should they do?",
+    "o": [
+     "Deploy it twice",
+     "Delete the deployment connection",
+     "Validate the inbound change set first",
+     "Clone the change set"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Validating runs the deployment checks, including tests, without committing changes.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-095",
+    "s": "deploy",
+    "q": "An ISV wants to distribute an app on AppExchange that customers can upgrade and whose code is protected. Which package type fits?",
+    "o": [
+     "Managed package",
+     "Sandbox refresh",
+     "Unmanaged package",
+     "Change set"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Managed packages are upgradable, use a namespace and protect intellectual property.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-096",
+    "s": "deploy",
+    "q": "A consultant wants to share a sample app template that customers can freely edit, with no upgrades needed. Which package type fits?",
+    "o": [
+     "Managed package",
+     "Data export",
+     "Unmanaged package",
+     "Change set"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Unmanaged packages deliver editable components and can't be upgraded.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-097",
+    "s": "deploy",
+    "q": "Which deployment tool lets admins track work items and move changes through a pipeline of environments using a point-and-click interface backed by source control?",
+    "o": [
+     "DevOps Center",
+     "Setup Audit Trail",
+     "Schema Builder",
+     "Data Loader"
+    ],
+    "a": [
+     0
+    ],
+    "e": "DevOps Center provides a declarative interface for change tracking and pipeline deployments with source control.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-098",
+    "s": "deploy",
+    "q": "A large release includes many new objects, flows, Apex classes and profile changes. The team uses source control. Which approach fits?",
+    "o": [
+     "Deploy with the Salesforce CLI or DevOps Center from source control",
+     "Recreate everything manually in production",
+     "Use the Data Import Wizard",
+     "Use only manual configuration"
+    ],
+    "a": [
+     0
+    ],
+    "e": "For larger, repeatable releases, source-driven deployments with Salesforce CLI or DevOps Center are recommended.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-099",
+    "s": "deploy",
+    "q": "Why should changes be tested in a sandbox before production?",
+    "o": [
+     "To avoid writing documentation",
+     "To find problems without affecting real users and data",
+     "Because production doesn't support flows",
+     "Because sandboxes have more features"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Sandboxes isolate changes so they can be tested before reaching users.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-app-builder-100",
+    "s": "deploy",
+    "q": "When a change set includes a profile, what is deployed for that profile?",
+    "o": [
+     "Nothing; profiles can't be included",
+     "The entire profile, including all users",
+     "The users assigned to the profile",
+     "Only the permissions related to the other components in the change set"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Profile settings in a change set only cover permissions for the components included in that change set.",
+    "src": "CertStack practice set"
+   }
+  ]
  }
 ];
