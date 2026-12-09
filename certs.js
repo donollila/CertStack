@@ -3,7 +3,7 @@
 // src = where the question came from. Questions from Chris Brand's study guides are shared with his permission.
 // Companies shown in the "Choose what to study" screen, in this order.
 // A company with no certifications yet still shows, with a link to request one.
-window.VENDORS = ["Salesforce", "ServiceNow", "Workday", "Oracle PeopleSoft"];
+window.VENDORS = ["Salesforce","ServiceNow","Workday","Oracle PeopleSoft"];
 
 window.CERTS = [
  {
@@ -6826,6 +6826,1665 @@ window.CERTS = [
     ],
     "e": "The consolidation rate is the identity resolution metric that directly indicates how aggressively the ruleset is merging source records. It expresses the ratio of the number of source Individual records to the number of resulting Unified Individual profiles. A consolidation rate that is unexpectedly high, meaning far fewer unified profiles than source records, signals that the match rules are too broad and are merging records that belong to different people. Reviewing this metric first gives the consultant the clearest signal of the problem before examining individual match rule configurations. The activation rejected count reflects records excluded during an activation run due to missing contact points or other activation-specific issues; it is not a useful metric for diagnosing identity resolution over-merging. The data stream record count in Data Explorer shows how many raw records were ingested before identity resolution; while useful for confirming the input volume, it does not reveal how the ruleset combined those records. The segment membership count reflects the output of identity resolution but requires building a segment first; the consolidation rate is directly available in the identity resolution results without additional steps.",
     "src": "Data 360 Consultant - Mock Exam 2, Q16"
+   }
+  ]
+ },
+ {
+  "id": "platform-administrator",
+  "vendor": "Salesforce",
+  "name": "Platform Administrator",
+  "full": "Salesforce Certified Platform Administrator",
+  "examQuestions": 60,
+  "examMinutes": 105,
+  "passPct": 68,
+  "outline": "current exam guide",
+  "sections": [
+   {
+    "id": "cfg",
+    "name": "Configuration and Setup",
+    "weight": 15
+   },
+   {
+    "id": "obj",
+    "name": "Object Manager and Lightning App Builder",
+    "weight": 15
+   },
+   {
+    "id": "sales",
+    "name": "Sales and Marketing Applications",
+    "weight": 10
+   },
+   {
+    "id": "svc",
+    "name": "Service and Support Applications",
+    "weight": 10
+   },
+   {
+    "id": "prod",
+    "name": "Productivity and Collaboration",
+    "weight": 10
+   },
+   {
+    "id": "data",
+    "name": "Data and Analytics Management",
+    "weight": 17
+   },
+   {
+    "id": "auto",
+    "name": "Automation",
+    "weight": 15
+   },
+   {
+    "id": "af",
+    "name": "Agentforce",
+    "weight": 8
+   }
+  ],
+  "questions": [
+   {
+    "id": "platform-administrator-001",
+    "s": "cfg",
+    "q": "A new admin needs to change the org's default time zone, locale and fiscal year start month. Where are these settings managed?",
+    "o": [
+     "Each user's personal settings",
+     "The System Administrator profile",
+     "Company Information (and Fiscal Year) in Setup",
+     "Session Settings"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Org-wide defaults such as default locale, time zone and currency live on the Company Information page, with fiscal year settings beside it. Users can override their own locale and time zone, but the org default is set here.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-002",
+    "s": "cfg",
+    "q": "A sales rep is locked out after entering the wrong password too many times. What is the quickest way for the admin to restore access?",
+    "o": [
+     "Unlock the user from their user record",
+     "Change the rep's profile",
+     "Delete and recreate the user",
+     "Turn off password policies for the org"
+    ],
+    "a": [
+     0
+    ],
+    "e": "When a user is locked out, an Unlock button appears on the user record. The admin can also reset the password if needed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-003",
+    "s": "cfg",
+    "q": "Five members of the sales team need permission to export reports. Everyone else on their profile must not have it. What should the admin do?",
+    "o": [
+     "Add the five users to a public group",
+     "Grant the permission on the profile and remove it with a sharing rule",
+     "Clone the profile and give the clone the permission",
+     "Create a permission set with Export Reports and assign it to the five users"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Permission sets add access to specific users without changing their profile. Profiles set the baseline; permission sets add to it.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-004",
+    "s": "cfg",
+    "q": "An admin wants to bundle several permission sets that together make up the 'Sales Operations' job role, but remove one permission from the bundle. What should be used?",
+    "o": [
+     "A new profile",
+     "A role in the role hierarchy",
+     "A permission set group with a muting permission set",
+     "A sharing set"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Permission set groups combine permission sets by job role. A muting permission set inside the group turns off specific permissions without editing the original permission sets.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-005",
+    "s": "cfg",
+    "q": "Call center agents must only be able to log in between 6 AM and 8 PM. How can the admin enforce this?",
+    "o": [
+     "Use a validation rule on the User object",
+     "Freeze the users every evening",
+     "Set login hours on the agents' profile",
+     "Set session timeout to 14 hours"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Login hours on a profile limit when users with that profile can log in. Users already logged in are logged out when their hours end.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-006",
+    "s": "cfg",
+    "q": "Users should only be able to log in from the corporate network. Logins from any other IP address must be blocked, not just challenged. What should be configured?",
+    "o": [
+     "Health Check",
+     "Trusted IP ranges under Network Access",
+     "Login IP ranges on the users' profile",
+     "A permission set with API Only User"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Login IP ranges on a profile block logins from outside the range. Trusted IP ranges under Network Access only skip identity verification; they don't block other IPs.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-007",
+    "s": "cfg",
+    "q": "A company wants Opportunity records to be private by default, with access opened up only where needed. Where does the admin start?",
+    "o": [
+     "Create a criteria-based sharing rule",
+     "Disable the role hierarchy",
+     "Remove Read access on all profiles",
+     "Set the Opportunity organization-wide default to Private"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Organization-wide defaults set the most restrictive baseline. Roles, sharing rules, teams and manual sharing then open access up from there.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-008",
+    "s": "cfg",
+    "q": "Sales managers need to see opportunities owned by the reps who report to them, while the OWD for Opportunity is Private. What provides this access?",
+    "o": [
+     "The role hierarchy, with Grant Access Using Hierarchies enabled",
+     "A page layout assignment",
+     "Field-level security",
+     "A queue"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Users higher in the role hierarchy get the same access as their subordinates to records those subordinates own, when Grant Access Using Hierarchies is on (it is for standard objects).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-009",
+    "s": "cfg",
+    "q": "All Accounts where Industry = Healthcare must be shared with read access to the Healthcare Specialists public group, no matter who owns them. What should be created?",
+    "o": [
+     "An owner-based sharing rule",
+     "A new role",
+     "A criteria-based sharing rule",
+     "Manual sharing on each record"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Criteria-based sharing rules share records based on field values. Owner-based rules share records based on who owns them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-010",
+    "s": "cfg",
+    "q": "A rep wants to share one specific Account with a colleague in another region. The Sharing button doesn't appear on the record. What is the most likely reason?",
+    "o": [
+     "The colleague is inactive",
+     "The page layout is missing the Account Owner field",
+     "The Account organization-wide default is Public Read/Write",
+     "The rep's profile lacks Modify All Data"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Manual sharing (the Sharing button) only applies when the OWD is Private or Public Read Only. With Public Read/Write there's nothing more to share.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-011",
+    "s": "cfg",
+    "q": "A field holding salary data has been removed from the page layout, but some users can still see it in reports and list views. How should the admin truly hide it?",
+    "o": [
+     "Remove the field from all list views",
+     "Make the field required",
+     "Move the field to a different section",
+     "Use field-level security to hide the field from those profiles or permission sets"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Page layouts only control what appears on the record page. Field-level security controls whether a user can see the field anywhere, including reports, list views and the API.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-012",
+    "s": "cfg",
+    "q": "A departing employee is the default owner of several automation processes. The admin needs to stop the user logging in today but can't deactivate them yet. What should the admin do?",
+    "o": [
+     "Remove the user's role",
+     "Freeze the user",
+     "Delete the user",
+     "Change the user's email address"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Freezing a user stops them logging in immediately while the admin reassigns things that block deactivation.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-013",
+    "s": "cfg",
+    "q": "Regional managers should be able to reset passwords and unlock users for their own team, without being system administrators. What feature supports this?",
+    "o": [
+     "Delegated administration",
+     "Login hours",
+     "Login As",
+     "A public group"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Delegated administration lets chosen users manage users in specified roles, for example resetting passwords and unlocking accounts, without full admin rights.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-014",
+    "s": "cfg",
+    "q": "The security team asks for a quick view of how the org's security settings compare with Salesforce's recommended baseline. What should the admin use?",
+    "o": [
+     "Login History",
+     "Field History Tracking",
+     "Setup Audit Trail",
+     "Health Check"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Health Check scores the org's security settings against a baseline and points out risky settings.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-015",
+    "s": "cfg",
+    "q": "Which TWO verification methods satisfy Salesforce's multi-factor authentication requirement for logging in to the user interface?",
+    "o": [
+     "A code sent by email",
+     "Salesforce Authenticator mobile app",
+     "A code sent by SMS text message",
+     "A time-based one-time password (TOTP) authenticator app"
+    ],
+    "a": [
+     1,
+     3
+    ],
+    "e": "Salesforce Authenticator, third-party TOTP authenticator apps, and security keys count as strong verification for MFA. Email, SMS and phone calls do not.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-016",
+    "s": "obj",
+    "q": "Inspection records must be deleted automatically when their parent Property record is deleted, and Property needs a count of its inspections. Which relationship should be used?",
+    "o": [
+     "Hierarchical",
+     "External lookup",
+     "Master-detail",
+     "Lookup"
+    ],
+    "a": [
+     2
+    ],
+    "e": "In a master-detail relationship, deleting the master deletes its details, and the master can have roll-up summary fields such as a count of details.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-017",
+    "s": "obj",
+    "q": "A Project record can optionally be linked to a Contact. Deleting a Contact must not delete its Projects. Which relationship fits?",
+    "o": [
+     "Many-to-many",
+     "Master-detail",
+     "Lookup",
+     "Indirect lookup"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Lookup relationships are loosely coupled: the field can be optional, and deleting the parent doesn't delete the child by default.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-018",
+    "s": "obj",
+    "q": "An admin wants a roll-up summary field on a custom Vendor object that totals amounts from a custom Invoice object, but the option isn't available. The objects use a lookup relationship. What must change?",
+    "o": [
+     "Change the lookup to a master-detail relationship (if all Invoices have a Vendor)",
+     "Enable field history tracking",
+     "Change Invoice amounts to text fields",
+     "Add the field to the page layout"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Roll-up summary fields require a master-detail relationship (apart from a few standard pairs such as Account and Opportunity). Converting requires every child record to have a parent value.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-019",
+    "s": "obj",
+    "q": "Students can enroll in many Courses, and each Course has many Students. How should this be modeled?",
+    "o": [
+     "Two record types",
+     "A multi-select picklist on Student",
+     "A junction object with two master-detail relationships, to Student and to Course",
+     "A lookup from Student to Course"
+    ],
+    "a": [
+     2
+    ],
+    "e": "A many-to-many relationship uses a junction object (for example Enrollment) with master-detail relationships to both objects.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-020",
+    "s": "obj",
+    "q": "The support and sales teams use Cases differently and need different picklist values and page layouts. What should the admin create?",
+    "o": [
+     "Validation rules",
+     "Different list views",
+     "Two separate custom objects",
+     "Record types, each with its own page layout assignment"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Record types let different business processes use different picklist values and page layouts on the same object.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-021",
+    "s": "obj",
+    "q": "For a validation rule to block a record from saving, what must its error condition formula return?",
+    "o": [
+     "NULL",
+     "A text error message",
+     "TRUE",
+     "FALSE"
+    ],
+    "a": [
+     2
+    ],
+    "e": "When the formula evaluates to TRUE, the record fails validation and the error message appears. Write the formula to describe the bad data.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-022",
+    "s": "obj",
+    "q": "An admin needs a field that always shows the number of days since an Opportunity was created, calculated from other fields on the same record. Which field type fits?",
+    "o": [
+     "Auto-number",
+     "Text",
+     "Roll-up summary",
+     "Formula"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Formula fields are read-only fields calculated from other fields and functions each time the record is viewed, such as TODAY() - DATEVALUE(CreatedDate).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-023",
+    "s": "obj",
+    "q": "The values available in a 'Sub-Category' picklist should depend on the value chosen in 'Category'. What should be configured?",
+    "o": [
+     "A global value set",
+     "A record type per category",
+     "A validation rule",
+     "A dependent picklist with Category as the controlling field"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Dependent picklists filter available values based on a controlling field's value.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-024",
+    "s": "obj",
+    "q": "Five picklist fields on different objects must always share the same list of region values. What is the best way to maintain them?",
+    "o": [
+     "A dependent picklist",
+     "A custom setting",
+     "Copy values manually into each field",
+     "A global value set used by all five fields"
+    ],
+    "a": [
+     3
+    ],
+    "e": "A global value set holds one list of values that many picklist fields can share, so a change is made once.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-025",
+    "s": "obj",
+    "q": "On the Opportunity record page, a 'Loss Reason' field should appear only when Stage is Closed Lost. Without code, how can this be done?",
+    "o": [
+     "Create a second page layout",
+     "Use Dynamic Forms and set a component visibility filter on the field",
+     "Use a formula field",
+     "Make the field required"
+    ],
+    "a": [
+     1
+    ],
+    "e": "With Dynamic Forms, fields and sections are individual components in Lightning App Builder, each with its own visibility rules.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-026",
+    "s": "obj",
+    "q": "A new Lightning record page should be shown only to sales users when they view Accounts in the Sales app. How should the admin activate it?",
+    "o": [
+     "Set it as the org default",
+     "Add it to the utility bar",
+     "Assign it by app, record type and profile",
+     "Assign it in the page layout editor"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Lightning record pages can be assigned as the org default, the app default, or for a specific app, record type and profile combination.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-027",
+    "s": "obj",
+    "q": "Which layout controls the key fields shown in the highlights panel at the top of a record and on the mobile record preview?",
+    "o": [
+     "Compact layout",
+     "Lightning page template",
+     "Search layout",
+     "Page layout"
+    ],
+    "a": [
+     0
+    ],
+    "e": "The compact layout determines which fields appear in the record highlights panel and in compact views in the mobile app.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-028",
+    "s": "obj",
+    "q": "An admin wants a visual diagram of custom objects, their fields and relationships, and to create fields from that view. What tool helps?",
+    "o": [
+     "Data Loader",
+     "Report Builder",
+     "Lightning App Builder",
+     "Schema Builder"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Schema Builder shows objects and relationships graphically and allows creating objects and fields.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-029",
+    "s": "obj",
+    "q": "Records are imported regularly from an ERP system that uses its own customer numbers. What field setting lets imports match and update existing records by that number?",
+    "o": [
+     "Mark the ERP number field as an External ID",
+     "Use an auto-number field",
+     "Make the field required",
+     "Add the field to the compact layout"
+    ],
+    "a": [
+     0
+    ],
+    "e": "External ID fields can be used to match records during import and upsert, so existing records are updated instead of duplicated.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-030",
+    "s": "obj",
+    "q": "Which TWO actions make a field required for every record no matter how it is created, including through the API and imports?",
+    "o": [
+     "Mark the field as Required in its field definition",
+     "Mark the field as required on the page layout",
+     "Add the field to the compact layout",
+     "Use a validation rule that checks the field is not blank"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "Universally required fields and validation rules are enforced everywhere. Required on the page layout only applies when users edit through that layout.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-031",
+    "s": "sales",
+    "q": "When a qualified Lead is converted, which records can be created?",
+    "o": [
+     "A Case and a Contact",
+     "An Opportunity only",
+     "An Account, a Contact, and optionally an Opportunity",
+     "Only a Contact"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Lead conversion creates (or matches) an Account and Contact, and can optionally create an Opportunity.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-032",
+    "s": "sales",
+    "q": "Leads from the website should go to different queues depending on their country. What should the admin configure?",
+    "o": [
+     "Escalation rules",
+     "Duplicate rules",
+     "Sharing rules",
+     "Lead assignment rules"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Lead assignment rules route new leads to users or queues based on criteria such as country.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-033",
+    "s": "sales",
+    "q": "Marketing wants visitors to fill in a form on the company website and have the details captured automatically as Leads. Which feature fits?",
+    "o": [
+     "Web-to-Lead",
+     "Lead conversion",
+     "Data Import Wizard",
+     "Email-to-Case"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Web-to-Lead generates an HTML form that creates Lead records when submitted.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-034",
+    "s": "sales",
+    "q": "Marketing runs a webinar and wants to track which Leads and Contacts registered and attended, and how much pipeline it influenced. What should be used?",
+    "o": [
+     "A Campaign with Campaign Members and member statuses",
+     "An Opportunity team",
+     "A Chatter group",
+     "A custom Webinar object only"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Campaigns track members and their statuses (such as Registered and Attended) and connect to Opportunities to measure influence.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-035",
+    "s": "sales",
+    "q": "What determines an Opportunity's default Probability and Forecast Category?",
+    "o": [
+     "The account owner's role",
+     "The close date",
+     "Its Stage, based on the stage picklist settings",
+     "The opportunity amount"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Each Opportunity Stage value has a default probability and forecast category set in the Stage picklist.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-036",
+    "s": "sales",
+    "q": "An admin adds a new product to a custom price book, but it isn't offered. What must be done first?",
+    "o": [
+     "Add the product to a campaign",
+     "Activate forecasting",
+     "Create a quote",
+     "Give the product a price in the standard price book"
+    ],
+    "a": [
+     3
+    ],
+    "e": "A product needs a standard price in the standard price book before it can be added to custom price books.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-037",
+    "s": "sales",
+    "q": "Sales leadership wants reps to submit monthly forecasts based on their opportunities and roll them up through the management chain. Which feature fits?",
+    "o": [
+     "Path",
+     "Reporting snapshots",
+     "Collaborative Forecasts",
+     "Opportunity teams"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Collaborative Forecasts roll up opportunity amounts by forecast category through the forecast hierarchy, with adjustments by managers.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-038",
+    "s": "sales",
+    "q": "Several people (a rep, a sales engineer and a manager) work together on large deals and need defined roles and access on each Opportunity. What should be used?",
+    "o": [
+     "Queues",
+     "Opportunity Teams",
+     "Territories only",
+     "Public groups"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Opportunity Teams let users add teammates with roles and access levels to individual opportunities.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-039",
+    "s": "sales",
+    "q": "Reps need tips and key fields shown at each stage of the Opportunity sales process. Which feature provides this?",
+    "o": [
+     "Path with guidance for success",
+     "Compact layout",
+     "Kanban view",
+     "Validation rules"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Path shows the stages visually and can show key fields and guidance for success for each stage.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-040",
+    "s": "sales",
+    "q": "A custom 'Lead Source Detail' field on Lead must carry over to a custom field on Contact during conversion. What should the admin do?",
+    "o": [
+     "Map the Lead field to the Contact field in Lead field mapping",
+     "Create a formula on Contact",
+     "Use the Data Import Wizard",
+     "Nothing; custom fields map automatically by name"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Custom Lead fields must be mapped to Account, Contact or Opportunity fields in Map Lead Fields to carry over during conversion.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-041",
+    "s": "svc",
+    "q": "New cases about billing should go to the Billing queue, and all others to General Support. What should be configured?",
+    "o": [
+     "Case assignment rules",
+     "Auto-response rules",
+     "Escalation rules",
+     "Support processes"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Case assignment rules route cases to users or queues based on criteria.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-042",
+    "s": "svc",
+    "q": "High-priority cases not closed within 4 hours should be reassigned to a supervisor and a notification sent. Which feature fits?",
+    "o": [
+     "Duplicate rules",
+     "Assignment rules",
+     "Escalation rules",
+     "Workflow queues"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Escalation rules act on cases that meet criteria after a set time, reassigning them and sending notifications.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-043",
+    "s": "svc",
+    "q": "Customers send support requests to support@company.com. How can these emails create Cases automatically?",
+    "o": [
+     "Einstein Activity Capture",
+     "Email-to-Case",
+     "Web-to-Lead",
+     "Email templates"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Email-to-Case turns incoming emails to a routing address into Cases.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-044",
+    "s": "svc",
+    "q": "The website needs a simple 'Contact Support' form that creates Cases. Which feature fits?",
+    "o": [
+     "Experience Cloud only",
+     "Data Loader",
+     "Web-to-Lead",
+     "Web-to-Case"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Web-to-Case creates an HTML form that submits Cases.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-045",
+    "s": "svc",
+    "q": "Premium customers are promised a first response within 1 hour. How can the support team track this commitment on Cases?",
+    "o": [
+     "Record types",
+     "Queues",
+     "Case teams",
+     "Entitlements with milestones"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Entitlements define the support a customer is owed, and milestones track required steps such as first response time.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-046",
+    "s": "svc",
+    "q": "Support articles should be visible to customers only for the products they own. Which Knowledge feature controls article visibility by category?",
+    "o": [
+     "Data categories",
+     "Article numbers",
+     "Validation rules",
+     "Record types"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Data categories organize Knowledge articles and, with category visibility settings, control who can see which articles.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-047",
+    "s": "svc",
+    "q": "Incoming chats and cases should be pushed to available agents based on their capacity and skills. Which feature does this?",
+    "o": [
+     "Case assignment rules alone",
+     "Escalation rules",
+     "Queues alone",
+     "Omni-Channel"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Omni-Channel routes work items to agents in real time based on availability, capacity and (with skills-based routing) skills.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-048",
+    "s": "svc",
+    "q": "Customers who submit a case should immediately get an email confirming it was received. What should be set up?",
+    "o": [
+     "Case auto-response rules",
+     "Escalation rules",
+     "Support processes",
+     "Assignment rules"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Auto-response rules send automatic email replies to people who submit cases, using templates based on criteria.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-049",
+    "s": "svc",
+    "q": "Unassigned cases should sit in a shared list so any Tier 1 agent can pick one up. What should be used?",
+    "o": [
+     "A permission set",
+     "A public list view only",
+     "A role",
+     "A queue with Tier 1 agents as members"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Queues hold records until a member takes ownership. Queue members can see and accept records in the queue's list view.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-050",
+    "s": "svc",
+    "q": "Hardware cases need the statuses New, Diagnosing, Parts Ordered and Closed, while Software cases use different statuses. How should the admin set this up?",
+    "o": [
+     "Use a dependent picklist on Priority",
+     "Create two Case objects",
+     "Use a validation rule",
+     "Create support processes and assign them through Case record types"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Support processes define which Case Status values are available, and they are applied through record types.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-051",
+    "s": "prod",
+    "q": "A meeting involves three Contacts from the same account. The rep wants one Event linked to all three. What allows this?",
+    "o": [
+     "Event series",
+     "Chatter groups",
+     "Shared Activities",
+     "Public calendars"
+    ],
+    "a": [
+     2
+    ],
+    "e": "With Shared Activities enabled, a task or event can be related to multiple contacts.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-052",
+    "s": "prod",
+    "q": "Managers want to be notified in Chatter when an Opportunity's Amount changes. What should the admin set up?",
+    "o": [
+     "An email template",
+     "A report subscription",
+     "Feed tracking on the Opportunity Amount field",
+     "Field history tracking only"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Feed tracking posts field changes to the record's Chatter feed, which followers see.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-053",
+    "s": "prod",
+    "q": "Mobile users want to log a call and set its fields with one tap from an Account record. What should the admin create?",
+    "o": [
+     "A validation rule",
+     "A new page layout",
+     "A report",
+     "An object-specific quick action with predefined field values"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Quick actions let users create or update records quickly. Predefined values fill fields automatically.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-054",
+    "s": "prod",
+    "q": "Users need to create a Task from anywhere in Salesforce, not tied to a particular record. Which action type fits?",
+    "o": [
+     "Custom button on Account",
+     "Global action",
+     "Mass action",
+     "Object-specific action"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Global actions are available from anywhere, such as the global actions menu, and the new record isn't automatically related to another record.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-055",
+    "s": "prod",
+    "q": "Reps send the same follow-up email many times a week with the customer's name and account filled in. What should the admin provide?",
+    "o": [
+     "A validation rule",
+     "Lightning email templates with merge fields",
+     "A Chatter post",
+     "A report subscription"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Email templates with merge fields fill in record data automatically when the email is sent.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-056",
+    "s": "prod",
+    "q": "Reps want their Gmail or Outlook emails and calendar events added to related Salesforce records automatically. Which feature fits?",
+    "o": [
+     "Data Import Wizard",
+     "Einstein Activity Capture",
+     "Web-to-Lead",
+     "Email-to-Case"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Einstein Activity Capture syncs emails and events from connected Google or Microsoft accounts to related records.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-057",
+    "s": "prod",
+    "q": "An admin found an AppExchange app to install. What is the recommended approach?",
+    "o": [
+     "Install and test it in a sandbox first, then install in production",
+     "Install it straight to production for all users",
+     "Ask each user to install it",
+     "Copy its code by hand"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Testing packages in a sandbox first shows how they affect the org before production use.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-058",
+    "s": "prod",
+    "q": "Reps want to see their opportunities as cards they can drag between stages. Which list view display fits?",
+    "o": [
+     "Table",
+     "Split view",
+     "Calendar",
+     "Kanban"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Kanban shows records as cards grouped by a picklist field such as Stage, and users can drag cards to update them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-059",
+    "s": "prod",
+    "q": "Users want a notes panel and recent items available at the bottom of every page in the Sales app. What should the admin add?",
+    "o": [
+     "A global action",
+     "Utility bar items in the app",
+     "A compact layout",
+     "A home page component only"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The utility bar gives quick access to tools such as notes, history and recent items from anywhere in a Lightning app.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-060",
+    "s": "prod",
+    "q": "Some users only use Salesforce on their phones. How can the admin control the items they see in the mobile app's navigation menu?",
+    "o": [
+     "Configure the app's navigation items (and mobile navigation settings)",
+     "Change the compact layout",
+     "Edit the search layout",
+     "Use a permission set group"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Navigation items in Lightning apps (and the mobile navigation settings) control what appears in the mobile app's menu.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-061",
+    "s": "data",
+    "q": "An admin needs to import 20,000 Contacts and their Accounts from a spreadsheet, with duplicate checking, without installing any software. Which tool fits?",
+    "o": [
+     "Data Export Service",
+     "Data Import Wizard",
+     "Data Loader",
+     "Schema Builder"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The Data Import Wizard runs in the browser, handles up to 50,000 records at a time for supported objects, and can prevent duplicates.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-062",
+    "s": "data",
+    "q": "Which situation requires Data Loader instead of the Data Import Wizard?",
+    "o": [
+     "Importing Contacts with matching",
+     "Importing Campaign Members",
+     "Importing 100 Leads",
+     "Importing 500,000 records"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Data Loader handles large volumes (beyond 50,000 records), objects the wizard doesn't support, and deletes and exports.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-063",
+    "s": "data",
+    "q": "Reps keep creating Accounts that already exist. The admin wants to warn them when a similar Account name and website already exist. What should be configured?",
+    "o": [
+     "A matching rule and a duplicate rule",
+     "An assignment rule",
+     "A sharing rule",
+     "A validation rule"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Matching rules define how records are compared; duplicate rules decide whether to alert or block when matches are found.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-064",
+    "s": "data",
+    "q": "The company wants a scheduled weekly backup of all its data as CSV files. Which feature provides this?",
+    "o": [
+     "Recycle Bin",
+     "Data Export Service",
+     "Data Loader only",
+     "Reporting snapshots"
+    ],
+    "a": [
+     1
+    ],
+    "e": "The Data Export Service exports org data as CSV files, either now or on a weekly or monthly schedule depending on edition.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-065",
+    "s": "data",
+    "q": "A report must show Accounts that have no Opportunities. Which report feature does this most easily?",
+    "o": [
+     "A joined report",
+     "A bucket field",
+     "A cross filter: Accounts without Opportunities",
+     "A summary formula"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Cross filters can include or exclude records based on related objects, for example Accounts without Opportunities.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-066",
+    "s": "data",
+    "q": "Managers want Accounts grouped as Small, Medium or Large based on Annual Revenue in a report, without creating a new field on the object. What should be used?",
+    "o": [
+     "A dependent picklist",
+     "A validation rule",
+     "A bucket field",
+     "A formula field"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Bucket fields group values into categories within a report without changing the object.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-067",
+    "s": "data",
+    "q": "A report needs to show the win rate (Closed Won count ÷ total count) for each sales rep group. What should be added?",
+    "o": [
+     "A cross filter",
+     "A row-level formula",
+     "A summary formula",
+     "A bucket field"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Summary formulas calculate using grouped totals, such as a percentage of counts per grouping.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-068",
+    "s": "data",
+    "q": "Which report format allows grouping by both rows and columns, such as Stage by Close Month?",
+    "o": [
+     "List view",
+     "Summary",
+     "Tabular",
+     "Matrix"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Matrix reports group records by both rows and columns.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-069",
+    "s": "data",
+    "q": "Every sales manager should see a dashboard showing only their own team's numbers, without building separate dashboards. What should be configured?",
+    "o": [
+     "A separate dashboard per manager",
+     "A public report folder",
+     "A dynamic dashboard running as the logged-in user",
+     "A report snapshot"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Dynamic dashboards run as the person viewing them, so each user sees data according to their own access.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-070",
+    "s": "data",
+    "q": "A dashboard is set to run as a specific user (the VP). What data do viewers see?",
+    "o": [
+     "Only their own records",
+     "Only records they created",
+     "Data visible to the VP, regardless of the viewer's own access",
+     "No data unless they're admins"
+    ],
+    "a": [
+     2
+    ],
+    "e": "A dashboard's running user determines whose access is used to show the data to everyone who views it.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-071",
+    "s": "data",
+    "q": "A sales director wants a report emailed every Monday, but only when total pipeline is under target. What should be used?",
+    "o": [
+     "A report subscription with conditions",
+     "A cross filter",
+     "A Chatter post",
+     "A dashboard filter"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Report subscriptions send reports on a schedule and can include conditions that must be met.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-072",
+    "s": "data",
+    "q": "Auditors need to see who changed the Status field on Contracts and when, including old and new values. What should be enabled?",
+    "o": [
+     "Debug logs",
+     "Login History",
+     "Setup Audit Trail",
+     "Field history tracking on Contract Status"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Field history tracking records changes to selected fields, including the old value, new value, user and time.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-073",
+    "s": "data",
+    "q": "A rep has left the company and all of their Accounts must go to their replacement. What is the quickest declarative tool?",
+    "o": [
+     "Mass Transfer Records",
+     "Delete and re-import the accounts",
+     "Update each record by hand",
+     "Change the OWD"
+    ],
+    "a": [
+     0
+    ],
+    "e": "The Mass Transfer Records tool reassigns ownership of many records at once.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-074",
+    "s": "data",
+    "q": "A user deleted an important Account by mistake last week. How long do deleted records normally stay in the Recycle Bin?",
+    "o": [
+     "Forever",
+     "24 hours",
+     "15 days",
+     "90 days"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Deleted records stay in the Recycle Bin for 15 days, after which they are permanently removed.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-075",
+    "s": "data",
+    "q": "The team needs to test a data migration against a full copy of production data, including all records. Which sandbox type fits?",
+    "o": [
+     "Full sandbox",
+     "Developer Pro sandbox",
+     "Developer sandbox",
+     "Scratch org"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Full sandboxes copy all production data and metadata. Partial Copy sandboxes include a sample; Developer sandboxes include metadata only.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-076",
+    "s": "data",
+    "q": "Leadership wants to see how open pipeline changed week to week over the past quarter. Which feature captures this trend data?",
+    "o": [
+     "A reporting snapshot",
+     "Field-level security",
+     "A bucket field",
+     "A list view"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Reporting snapshots save report results into a custom object on a schedule, building history for trend reporting.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-077",
+    "s": "data",
+    "q": "Which TWO are true about custom report types?",
+    "o": [
+     "They are required to create any report",
+     "They define which related objects and fields are available in reports",
+     "They can include records 'with or without' related records",
+     "They change field-level security"
+    ],
+    "a": [
+     1,
+     2
+    ],
+    "e": "Custom report types set the primary object, related objects and available fields, and whether related records must exist. Standard report types cover many needs without them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-078",
+    "s": "auto",
+    "q": "When an Opportunity is saved, its Region field must be set from the Account's billing state. The update should be as fast as possible. Which flow type fits?",
+    "o": [
+     "A schedule-triggered flow",
+     "A record-triggered flow optimized for Fast Field Updates (before-save)",
+     "A screen flow",
+     "An approval process"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Before-save (Fast Field Updates) record-triggered flows update fields on the triggering record very efficiently, before it is saved.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-079",
+    "s": "auto",
+    "q": "When a Case is closed, a follow-up Task must be created for the case owner. Which flow setting fits?",
+    "o": [
+     "Record-triggered flow, Actions and Related Records (after-save)",
+     "Login flow",
+     "Screen flow",
+     "Fast Field Updates (before-save)"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Creating related records requires an after-save record-triggered flow.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-080",
+    "s": "auto",
+    "q": "Agents need a guided, step-by-step form for troubleshooting a device, with questions that change based on earlier answers. Which tool fits?",
+    "o": [
+     "Escalation rule",
+     "Report",
+     "Validation rule",
+     "Screen flow"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Screen flows show screens to users and branch based on their input.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-081",
+    "s": "auto",
+    "q": "Every night at 1 AM, Contracts that expired yesterday must have their status set to Expired. Which automation fits?",
+    "o": [
+     "Before-save record-triggered flow",
+     "Screen flow",
+     "Assignment rule",
+     "Schedule-triggered flow"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Schedule-triggered flows run at a set time and frequency on a batch of records that match conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-082",
+    "s": "auto",
+    "q": "Discounts over 20% must be approved by the rep's manager and then by Finance, with the record locked during approval. What should be used?",
+    "o": [
+     "A sharing rule",
+     "A validation rule",
+     "Path",
+     "An approval process with two steps"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Approval processes support multiple steps, approver selection and record locking while a request is pending.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-083",
+    "s": "auto",
+    "q": "An org still has old workflow rules and Process Builder processes. What does Salesforce recommend?",
+    "o": [
+     "Convert them to Apex triggers",
+     "Migrate them to Flow, for example with the Migrate to Flow tool",
+     "Keep building new ones",
+     "Replace them with validation rules"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Workflow rules and Process Builder are retired in favor of Flow. The Migrate to Flow tool helps convert them.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-084",
+    "s": "auto",
+    "q": "A record-triggered flow sometimes fails when an update hits a validation error, and users see an unhelpful error. How should the admin handle failures in the flow?",
+    "o": [
+     "Make the flow run in system mode",
+     "Turn off the validation rule",
+     "Add more decisions before the start",
+     "Add a fault path to the element that can fail"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Fault paths let the flow catch errors from elements like Update Records and respond, for example by logging or sending a notification.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-085",
+    "s": "auto",
+    "q": "Several flows need the same set of steps to calculate a shipping fee. How can the admin avoid rebuilding those steps each time?",
+    "o": [
+     "Build an autolaunched flow and call it as a subflow",
+     "Copy the elements into each flow",
+     "Use an email template",
+     "Use a formula field"
+    ],
+    "a": [
+     0
+    ],
+    "e": "A subflow (an autolaunched flow called from other flows) lets logic be built once and reused.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-086",
+    "s": "auto",
+    "q": "A flow loops over 500 records and has an Update Records element inside the loop. What is the main risk?",
+    "o": [
+     "Records are shared publicly",
+     "The loop runs only once",
+     "The flow becomes a screen flow",
+     "Hitting governor limits for DML statements"
+    ],
+    "a": [
+     3
+    ],
+    "e": "Database operations inside a loop can exceed governor limits. Best practice is to collect changes in a collection variable and update once after the loop.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-087",
+    "s": "auto",
+    "q": "Three days before an Opportunity's Close Date, the owner should receive a reminder. How can a record-triggered flow do this?",
+    "o": [
+     "Use Fast Field Updates",
+     "Use a duplicate rule",
+     "Add a scheduled path based on the Close Date",
+     "Use a screen flow"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Scheduled paths in record-triggered flows run actions at a time relative to a date field or the trigger time.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-088",
+    "s": "auto",
+    "q": "A flow should run only the first time a Case's Priority changes to High, not on every later edit. Which setting achieves this?",
+    "o": [
+     "Run when a record is updated to meet the condition requirements",
+     "Run only on create",
+     "Use a schedule-triggered flow",
+     "Run every time a record is updated and meets the condition"
+    ],
+    "a": [
+     0
+    ],
+    "e": "'Only when a record is updated to meet the condition requirements' fires when the record changes from not meeting to meeting the conditions.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-089",
+    "s": "auto",
+    "q": "Which flow element is used to set or change the value of a variable?",
+    "o": [
+     "Screen",
+     "Get Records",
+     "Decision",
+     "Assignment"
+    ],
+    "a": [
+     3
+    ],
+    "e": "The Assignment element sets or changes variable values, including adding records to collection variables.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-090",
+    "s": "auto",
+    "q": "Several record-triggered flows run on the Account object. Where can the admin see and set the order in which they run?",
+    "o": [
+     "Flow Trigger Explorer",
+     "Setup Audit Trail",
+     "Schema Builder",
+     "Debug logs only"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Flow Trigger Explorer shows the record-triggered flows for an object and their run order, which can be set with trigger order values.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-091",
+    "s": "auto",
+    "q": "In an approval process, which TWO can be chosen as the approver for a step?",
+    "o": [
+     "A queue",
+     "A report",
+     "A public list view",
+     "The submitter's manager (from the user's Manager field)"
+    ],
+    "a": [
+     0,
+     3
+    ],
+    "e": "Approvers can be a related user such as the manager, specific users, or a queue, among other options.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-092",
+    "s": "auto",
+    "q": "When a high-value Opportunity is marked Closed Won, the finance team must receive an email. What can a record-triggered flow use?",
+    "o": [
+     "A Send Email action (or an email alert)",
+     "A validation rule",
+     "A matching rule",
+     "A dependent picklist"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Flows can send emails with the Send Email action or by running an email alert.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-093",
+    "s": "af",
+    "q": "An admin is building an Agentforce agent. Which TWO building blocks define what the agent can help with and what it can do?",
+    "o": [
+     "Record types",
+     "Actions",
+     "Page layouts",
+     "Topics"
+    ],
+    "a": [
+     1,
+     3
+    ],
+    "e": "Agents are organized into topics (the jobs they handle, with instructions) and actions (what they can do, such as running a flow or prompt template).",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-094",
+    "s": "af",
+    "q": "Which Einstein Trust Layer feature hides sensitive data such as email addresses before a prompt is sent to the large language model?",
+    "o": [
+     "Data masking",
+     "Field history tracking",
+     "Login IP ranges",
+     "Sharing rules"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Data masking replaces sensitive values with placeholders before the prompt goes to the model, then restores them in the response.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-095",
+    "s": "af",
+    "q": "What does zero data retention in the Einstein Trust Layer mean?",
+    "o": [
+     "Salesforce deletes all records after 15 days",
+     "Reports are not stored",
+     "The external LLM provider does not keep prompts or responses after processing",
+     "Users can't save records"
+    ],
+    "a": [
+     2
+    ],
+    "e": "Under zero data retention, prompts and outputs are not stored or used for training by the third-party model provider.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-096",
+    "s": "af",
+    "q": "An admin wants AI to draft a summary of an Account using its fields and related records, shown on the record page. Which tool is used to build this?",
+    "o": [
+     "Prompt Builder",
+     "Report Builder",
+     "Schema Builder",
+     "Data Loader"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Prompt Builder creates prompt templates grounded with Salesforce data, which can be used on record pages, in flows and by agents.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-097",
+    "s": "af",
+    "q": "A customer-facing Agentforce Service Agent can't read Order records. What should the admin check first?",
+    "o": [
+     "The permissions assigned to the agent's running user",
+     "The Order page layout",
+     "The Recycle Bin",
+     "The admin's own profile"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Service agents run as an agent user. That user needs object and field access for the data its actions use.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-098",
+    "s": "af",
+    "q": "Why is grounding a prompt in Salesforce data important?",
+    "o": [
+     "It makes AI responses more relevant and accurate by giving the model real business context",
+     "It removes the need for permissions",
+     "It makes the model larger",
+     "It turns off the Trust Layer"
+    ],
+    "a": [
+     0
+    ],
+    "e": "Grounding adds relevant CRM data or knowledge to the prompt so responses are specific and accurate.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-099",
+    "s": "af",
+    "q": "Before activating an agent, the admin wants to type sample requests and see which topic and actions the agent chooses. Where can this be done?",
+    "o": [
+     "The Recycle Bin",
+     "A list view",
+     "The conversation preview in Agentforce Builder",
+     "Login History"
+    ],
+    "a": [
+     2
+    ],
+    "e": "The conversation preview in Agentforce Builder lets admins try requests and see the agent's reasoning, including the topic and actions selected.",
+    "src": "CertStack practice set"
+   },
+   {
+    "id": "platform-administrator-100",
+    "s": "af",
+    "q": "Sales reps want an AI assistant inside Salesforce that can answer questions about their records and take actions for them. Which type of agent fits?",
+    "o": [
+     "A reporting snapshot",
+     "An employee-facing Agentforce agent (for example Agentforce for Sales or an employee agent)",
+     "A Web-to-Lead form",
+     "An escalation rule"
+    ],
+    "a": [
+     1
+    ],
+    "e": "Employee-facing agents work inside Salesforce for internal users, using their access to answer questions and act on records.",
+    "src": "CertStack practice set"
    }
   ]
  }
