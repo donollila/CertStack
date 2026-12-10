@@ -16737,8 +16737,8 @@ window.CERTS = [
  {
   "id": "claude-architect-foundations",
   "vendor": "Anthropic",
-  "name": "Claude Architect - Foundations (CCAR-F)",
-  "full": "Claude Certified Architect - Foundations",
+  "name": "Claude Architect - Foundations (CCAR-F, formerly CCA-F)",
+  "full": "Claude Certified Architect - Foundations (previously coded CCA-F)",
   "examQuestions": 60,
   "examMinutes": 120,
   "passPct": 72,
