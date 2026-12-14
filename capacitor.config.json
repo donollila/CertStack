@@ -1,0 +1,10 @@
+{
+  "appId": "com.donollila.certstack",
+  "appName": "CertStack",
+  "webDir": "www",
+  "backgroundColor": "#0f1c2e",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0f1c2e"
+  }
+}

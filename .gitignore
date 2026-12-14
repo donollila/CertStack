@@ -1,1 +1,5 @@
 .DS_Store
+
+# iOS app build (generated)
+node_modules/
+www/
